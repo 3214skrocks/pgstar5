@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Project Info</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+<body>
+    <div class="container mt-5">
+        <h2 class="mb-4">Edit Project Information</h2>
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="guide_details">Guide Details</label>
+                <textarea name="guide_details" id="guide_details" class="form-control" rows="3" required>{{ form.guide_details.value }}</textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="co_guide_details">Co-Guide Details</label>
+                <textarea name="co_guide_details" id="co_guide_details" class="form-control" rows="3">{{ form.co_guide_details.value }}</textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="project_title">Project Title</label>
+                <input type="text" name="project_title" id="project_title" class="form-control" value="{{ form.project_title.value }}" required>
+            </div>
+
+            <div class="form-group">
+                <label for="synopsis">Synopsis</label>
+                <textarea name="synopsis" id="synopsis" class="form-control" rows="5">{{ form.synopsis.value }}</textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="research_proposal">Research Proposal</label>
+                <textarea name="research_proposal" id="research_proposal" class="form-control" rows="5">{{ form.research_proposal.value }}</textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="budgetary_provisions">Budgetary Provisions</label>
+                <input type="number" name="budgetary_provisions" id="budgetary_provisions" class="form-control" value="{{ form.budgetary_provisions.value }}">
+            </div>
+
+            <div class="form-group">
+                <label for="presentation_upload">Upload Presentation</label>
+                <input type="file" name="presentation_upload" id="presentation_upload" class="form-control-file">
+            </div>
+
+            <div class="form-group">
+                <label for="plagiarism_report">Upload Plagiarism Report</label>
+                <input type="file" name="plagiarism_report" id="plagiarism_report" class="form-control-file">
+            </div>
+
+            <div class="form-group">
+                <label for="other_docs">Upload Other Documents</label>
+                <input type="file" name="other_docs" id="other_docs" class="form-control-file">
+            </div>
+
+            <button type="submit" class="btn btn-primary">Save Changes</button>
+            <a href="{% url 'project_info_detail' project.pk %}" class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+</body>
+</html>

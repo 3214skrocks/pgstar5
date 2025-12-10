@@ -1,0 +1,116 @@
+{%  extends 'main.html' %}
+{% load extra %}
+{% block content %}
+{% load static %}
+<html lang="en">
+<script src="https://code.jquery.com/jquery-3.5.1.js"></script>
+
+
+<script>
+  $(function () {
+
+    $('#example1').DataTable({
+      'paging'      : true,
+      'lengthChange': true,
+      'searching'   : true,
+      'ordering'    : true,
+      'info'        : true,
+      'autoWidth'   : true
+    })
+  })
+
+
+
+
+
+</script>
+
+<section class="content">
+    <div class="row">
+        <div class="col-xs-12">
+            <div class="box box-primary">
+                <div class="box-header">
+                    <h3 class="box-title">Total Record</h3>
+                </div>
+                <div class="box-body">
+                    <center>
+                        <a class="btn btn-success" href="{% url 'add_record' %}">Add new record</a>
+                        <!--                        <a class="btn btn-warning" href="">Export records</a>-->
+                    </center>
+
+                    <br>
+
+
+                    <table class="table table-bordered table-condensed table-striped" id="example1">
+                        <thead class="bg-black">
+                        <tr>
+                            <th>ID</th>
+                            <th>File No</th>
+                            <th>Title</th>
+
+                            <th>Keyword</th>
+                            <th>Funding Agency</th>
+                            <th>View</th>
+                            <th>Update</th>
+                            <th>Delete</th>
+
+                        </tr>
+                        </thead>
+                        <tbody>
+                        {% for i in register|dictsortreversed:"id" %}
+
+                        <tr>
+
+                            <td>{{ i.id }}</td>
+                            <td>{{ i.file_number }}</td>
+
+                            <td>{{ i.title }}</td>
+                            <td>{{ i.keyword }}</td>
+                            <td>{{ i.funding_agency}}</td>
+
+                            <td>
+                                <a class="btn btn-primary" href="{% url 'view_record' i.id %}">View </a>
+
+                            </td>
+                            <td>
+                                <a class="btn btn-warning" href="{% url 'update_record' i.id %}">Update </a>
+
+
+                            </td>
+                            <td>
+
+
+                                <a class="btn btn-danger" href="">Delete </a>
+
+
+                            </td>
+                        </tr>
+                        {% endfor %}
+                        </tbody>
+                        <tfoot class="bg-black">
+                        <tr>
+                            <th>ID</th>
+                            <th>File No</th>
+                            <th>Title</th>
+
+                            <th>Keyword</th>
+                            <th>Funding Agency</th>
+                            <th>View</th>
+                            <th>Update</th>
+                            <th>Delete</th>
+                        </tr>
+                        </tfoot>
+                    </table>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+
+</section>
+
+</html>
+{% endblock %}

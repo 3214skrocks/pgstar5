@@ -1,0 +1,359 @@
+{%  extends 'main.html' %}
+{% load static %}
+{% block content %}
+{% load custom_tags %}
+
+{% for order in orders %}
+
+<html lang="en">
+<head>
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+
+  <script>
+			$(document).ready(function(){
+			$("[id*='Indi']").hide();
+			$("p:contains(ffff)").hide();
+			});
+
+
+
+
+
+
+
+
+
+
+
+  </script>
+
+</head>
+<body>
+
+<br>
+<!-- Form Name -->
+<div class="container">
+  <div class="container-fluid p-3 my-3 font-weight-bold bg-primary text-white form-row">Details of applicant</div>
+  <!-- Select Basic -->
+
+  <!-- Textarea -->
+  {% if order.Intended_claim != "" or order.Intended_claim == "None" %}
+  <div class="container-fluid p my border form-row" style='background-color:#def1f3'>
+    <label class="col-md-4 font-weight-bold control-label" for="Intended">3. Intended application/use of the
+                                                                          claim</label>
+    <div class="col-md">{{order.Intended_claim}}
+
+    </div>
+  </div>
+  {% endif %}
+
+  <!-- Textarea -->
+  {% if order.Novelty != "" or order.Novelty == "None" %}
+  <div class="container-fluid p my border form-row" style='background-color:#def1f3'>
+    <label class="col-md-4 font-weight-bold control-label" for="Novelty">4 .Novelty</label>
+    <div class="col-md">{{order.Novelty}}
+
+    </div>
+  </div>
+  {% endif %}
+
+  <!-- Textarea -->
+  {% if order.Preliminary_evidences != "" or order.Preliminary_evidences == "None" %}
+  <div class="container-fluid p my border form-row" style='background-color:#def1f3'>
+    <label class="col-md-4 font-weight-bold control-label" for="Preliminary">5. Preliminary supporting evidences, if
+                                                                             any</label>
+    <div class="col-md">{{order.Preliminary_evidences}}
+
+    </div>
+  </div>
+  {% endif %}
+  <!-- File Button -->
+  <!-- File Button -->
+  <div class="container-fluid p my border form-row" style='background-color:#def1f3'>
+    <label class="col-md-4 font-weight-bold control-label" for="Upload file1">Upload file</label>
+    <div class="col-md"><a class="btn btn-sm btn-success" href="/media/{{order.Upload_file1}}" target="_blank"> download
+                                                                                                                upload
+                                                                                                                1</a>
+    </div>
+  </div>
+
+  <!-- Textarea -->
+  {% if order.anyother_info != "" or order.anyother_info == "None" %}
+  <div class="container-fluid p my border form-row" style='background-color:#def1f3'>
+    <label class="col-md-4 font-weight-bold control-label" for="anyother">6. Any other information</label>
+    <div class="col-md">{{order.anyother_info}}
+
+    </div>
+  </div>
+  {% endif %}
+
+  <!-- File Button -->
+
+  <div class="container-fluid p my border form-row" style='background-color:#def1f3'>
+    <label class="col-md-4 font-weight-bold control-label" for="uploadfile2">Upload file</label>
+    <div class="col-md"><a class="btn btn-sm btn-success" href="/media/{{order.upload_file2}}" target="_blank">download
+                                                                                                               upload
+                                                                                                               2</a>
+    </div>
+  </div>
+  <!-- File Button -->
+
+  <!-- Form Name -->
+
+  <div class="container-fluid p-3 my-3 font-weight-bold bg-primary text-white form-row">Technical details of claim</div>
+
+  <!-- Select Basic -->
+
+  {% if order.claims != "Select from the list" or order.claims == "None"%}
+  <div class="container-fluid p my border form-row" style='background-color:#def1f3'>
+    <label class="col-md-4 font-weight-bold control-label" for="Category of Claim:">Category of Claim</label>
+    <div class="col-md">{{order.claims}}
+
+    </div>
+  </div>
+  {% endif %}
+
+  <!-- Select Basic -->
+
+  {% if order.Drugs != "Select from the list" or order.Drugs == "None" %}
+  <div class="container-fluid p my border form-row" style='background-color:#def1f3'>
+    <label class="col-md-4 font-weight-bold control-label" for="A. Drugs">A. Drugs</label>
+    <div class="col-md">{{order.Drugs}}
+
+    </div>
+  </div>
+  {% endif %}
+
+  <!-- Multiple Radios 1-------------------------------------------------------------------------------------------------------------------------------- -->
+  {% if order.allopathic != "Select from the list" or order.allopathic == "None" %}
+  <div class="container-fluid p my border form-row" style='background-color:#def1f3'>
+    <label class="col-md-4 font-weight-bold control-label" for="Allopathic">Allopathic</label>
+    <div class="col-md">{{order.allopathic}}
+
+    </div>
+  </div>
+  {% endif %}
+
+  <!-- Multiple Radios -->
+
+  {% if order.repurposed_Drugs != "Select from the list" or order.repurposed_Drugs == "None" %}
+  <div class="container-fluid p my border form-row" style='background-color:#def1f3'>
+    <label class="col-md-4 font-weight-bold control-label" for="repurpose">a. Repurposed Drugs</label>
+    <div class="col-md">{{order.repurposed_Drugs}}
+
+    </div>
+  </div>
+  {% endif %}
+
+  <!-- Multiple Radios   -->
+
+  <!-----------------------------------------------------------------comment------------------ ------------------------------------------------------------>
+  <!-- Multiple Radios 3 -->
+
+  {% if order.plant_herbal_ayush != "Select from the list" or order.plant_herbal_ayush == "None"%}
+  <div class="container-fluid p my border form-row" style='background-color:#def1f3'>
+    <label class="col-md-4 font-weight-bold control-label" for="PBF">3. Plant based formulation</label>
+    <div class="col-md">{{order.plant_herbal_ayush}}
+
+    </div>
+  </div>
+  {% endif %}
+
+  <!-- Select Basic -------------------------------------------------------------------------------------------------------------------------------------------->
+  <!-- Multiple Radios 4 -->
+
+  <!-- --------------------- ------------------------------------------------------------------------------------------------------------------------------------>
+
+  <!-----------------------------------------------------------------comment------------------ ------------------------------------------------------------>
+  <!-- Multiple Radios -->
+
+  {% if order.disinfectants_Sanitizers != "Select from the list" or order.disinfectants_Sanitizers == "None" %}
+  <div class="container-fluid p my border form-row" style='background-color:#def1f3'>
+    <label class="col-md-4 font-weight-bold control-label " for="disinfectants">B. Various form of disinfectants
+                                                                                / Sanitizers</label>
+    <div class="col-md">{{order.disinfectants_Sanitizers}}
+
+    </div>
+  </div>
+  {% endif %}
+
+  <!-- --------------------- -->
+
+  {% if order.devices != "Select from the list" or order.devices == "None"%}
+  <div class="container-fluid p my border form-row" style='background-color:#def1f3'>
+    <label class="col-md-4 font-weight-bold control-label" for="C. Devices">C. Devices</label>
+    <div class="col-md">{{order.devices}}
+
+    </div>
+  </div>
+  {% endif %}
+
+  {% if order.sterilize_Equipment != "Select from the list" or order.sterilize_Equipment == "None" %}
+  <div class="container-fluid p my border form-row" style='background-color:#def1f3'>
+    <label class="col-md-4 font-weight-bold control-label" for="Sterilize ">1. Sterilize Equipment</label>
+    <div class="col-md">{{order.sterilize_Equipment}}
+
+    </div>
+  </div>
+  {% endif %}
+
+  <!-- Multiple Radios -->
+
+  {% if order.medical_Devices != "Select from the list" or order.medical_Devices == "None" %}
+  <div class="container-fluid p my border form-row" style='background-color:#def1f3'>
+    <label class="col-md-4 font-weight-bold control-label" for="Medical">2. Medical Devices</label>
+    <div class="col-md">{{order.medical_Devices}}
+
+    </div>
+  </div>
+  {% endif %}
+
+  <!-----------------------------------------------------------------comment------------------ ------------------------------------------------------------>
+  <!-- Text input-->
+
+  {% if order.other_Devices != "" or order.other_Devices == "None"%}
+  <div class="container-fluid p my border form-row" style='background-color:#def1f3'>
+    <label class="col-md-4 font-weight-bold control-label" for="Other Devices">3. Other Devices</label>
+    <div class="col-md">{{order.other_Devices}}
+
+    </div>
+  </div>
+  {% endif %}
+
+  <!-----------------------------------------------------------------comment------------------ ------------------------------------------------------------>
+  <!-- Multiple Radios -->
+
+  {% if order.protective_Equipment != "Select from the list" or order.protective_Equipment == "None"%}
+  <div class="container-fluid p my border form-row" style='background-color:#def1f3'>
+    <label class="col-md-4 font-weight-bold control-label" for="Equipment">D. Protective Equipment</label>
+    <div class="col-md">{{order.protective_Equipment}}
+
+    </div>
+  </div>
+  {% endif %}
+  <!-----------------------------------------------------------------comment------------------ ------------------------------------------------------------>
+  <!-- Text input-->
+  {% if order.others_equipment != "" or order.others_equipment == "None" %}
+  <div class="container-fluid p my border form-row" style='background-color:#def1f3'>
+    <label class="col-md-4 font-weight-bold  control-label" for="Others">Others</label>
+    <div class="col-md">{{order.others_equipment}}
+
+    </div>
+  </div>
+  {% endif %}
+
+  <!-----------------------------------------------------------------comment------------------ ------------------------------------------------------------>
+  <!-- Multiple Radios -->
+
+  {% if order.technology != "Select from the list" or order.technology == "None" %}
+  <div class="container-fluid p my border form-row" style='background-color:#def1f3'>
+    <label class="col-md-4 font-weight-bold control-label" for="Technology">E. Technology </label>
+
+    <div class="col-md">{{order.technology}}
+
+    </div>
+  </div>
+  {% endif %}
+
+  <!-----------------------------------------------------------------comment------------------ ------------------------------------------------------------>
+
+  {% if order.other_technology != "" and order.other_technology != "None" %}
+  <div class="container-fluid p my border form-row" style='background-color:#def1f3'>
+    <label class="col-md-4 font-weight-bold control-label" for="technologies">Other technologies</label>
+    <div class="col-md">{{order.other_technology}}
+
+    </div>
+  </div>
+  {% endif %}
+  <!-----------------------------------------------------------------comment------------------ ------------------------------------------------------------>
+
+  <!-----------------------------------------------------------------comment------------------ ------------------------------------------------------------>
+  <!-----------------------------------------------------------------comment------------------ ------------------------------------------------------------>
+
+  {% if order.novel_Strategies != "Select from the list" or order.novel_Strategies != "None" %}
+  <div class="container-fluid p my border form-row" style='background-color:#def1f3'>
+    <label class="col-md-4 font-weight-bold control-label" for="Technology">F. Novel Ideas/Strategies:</label>
+    <div class="col-md">{{order.novel_Strategies}}
+
+    </div>
+  </div>
+  {% endif %}
+
+  <!-- --------------------- -->
+
+  <!-----------------------------------------------------------------comment------------------ ------------------------------------------------------------>
+  <!-- Button -->
+  <!-----------------------------------------------------------------comment------------------ ------------------------------------------------------------>
+  <br>
+  <button class="mx-auto btn btn-warning " onclick="window.print()">Print this page</button>
+
+  {% if request.user|has_group:"admin" %}
+
+  <td><a class="btn btn btn-danger" href="{% url 'delete_claim' order.id  %}">Delete</a></td>
+  <br>
+  <hr>
+
+  <div class="row">
+    <div class="col-md-7">
+      <div class="container ">
+        <h4> Update Claim </h4>
+        <form action="" method="POST">
+          {% csrf_token %}
+
+          {{ form.management_form }}
+
+          {% for field in form %}
+          {{ field.label }}
+          {{field}}
+
+          {% endfor %}
+
+          <input class="btn btn btn-info" name="Update claim" type="submit">
+
+        </form>
+
+      </div>
+    </div>
+  </div>
+</div>
+{% elif request.user|has_group:"nodal" %}
+
+  <br>
+  <hr>
+
+  <div class="row">
+    <div class="col-md-7">
+      <div class="container ">
+        <h4> Update Claim </h4>
+        <form action="" method="POST">
+          {% csrf_token %}
+
+          {{ form.management_form }}
+
+          {% for field in form %}
+          {{ field.label }}
+          {{field}}
+
+          {% endfor %}
+
+          <br>
+
+          <input class="btn btn btn-info" name="Update claim" type="submit">
+
+        </form>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endif %}
+
+<br>
+<hr>
+</body>
+
+{% endfor %}
+
+{% endblock %}

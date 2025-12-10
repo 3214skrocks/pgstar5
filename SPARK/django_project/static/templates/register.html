@@ -1,0 +1,153 @@
+{% load static %}
+{% load custom_tags %}
+{% load custom_tags %}
+{% load extra %}{% load add_attr %}
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>RDRDB</title>
+    <!-- Tell the browser to be responsive to screen width -->
+    <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
+    <!-- Bootstrap 3.3.7 -->
+    <link rel="stylesheet" href="{% static 'bower_components/bootstrap/dist/css/bootstrap.min.css' %}">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="{% static 'bower_components/font-awesome/css/font-awesome.min.css' %}">
+    <!-- Ionicons -->
+    <link rel="stylesheet" href="{% static 'bower_components/Ionicons/css/ionicons.min.css' %}">
+    <!-- Theme style -->
+    <link rel="stylesheet" href="{% static 'dist/css/AdminLTE.min.css' %}">
+    <!-- AdminLTE Skins. Choose a skin from the css/skins
+    folder instead of downloading all of them to reduce the load. -->
+    <link rel="stylesheet" href="{% static 'dist/css/skins/_all-skins.min.css' %} ">
+    <link rel="stylesheet" href="{% static 'bower_components/datatables.net-bs/css/dataTables.bootstrap.min.css' %} ">
+    <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
+    <!--[if lt IE 9]>
+    <script src="https://oss.maxcdn.com/html5shiv/3.7.3/html5shiv.min.js"></script>
+    <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
+    <![endif]-->
+    <!-- Google Font -->
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,600,700,300italic,400italic,600italic">
+</head>
+<body class="hold-transition register-page">
+<div class="register-box">
+    <div class="register-logo">
+        <a href="../../index2.html"><b>REGISTER</b></a>
+    </div>
+
+    <div class="register-box-body">
+        <b><p class="login-box-msg">Register yourself</p></b>
+
+        <form method="POST" data-district-url="{% url 'load_district' %}" id="personForm" action="">
+
+
+            {% csrf_token %}
+            {{ form.management_form }}
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group has-feedback">
+                        <label class="col-md font-weight-bolder text-dark text-left">{{form1.username.label}}</label>
+                        {{form1.username}}
+                        <span class="glyphicon glyphicon-user form-control-feedback"></span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group has-feedback">
+                        <label class="col-md font-weight-bolder text-dark text-left">{{form1.email.label}}</label>
+                        {{form1.email}}
+                        <span class="glyphicon glyphicon-envelope form-control-feedback"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group has-feedback">
+                        <label class="col-md font-weight-bolder text-dark text-left">{{form1.password1.label}}</label>
+                        {{form1.password1}}
+                        <span class="glyphicon glyphicon-lock form-control-feedback"></span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group has-feedback">
+                        <label class="col-md font-weight-bolder text-dark text-left">{{form1.password2.label}}</label>
+                        {{form1.password2}}
+                        <span class="glyphicon glyphicon-log-in form-control-feedback"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group has-feedback">
+                        <label class="col-md font-weight-bolder text-dark text-left">{{form2.first_name.label}}</label>
+                        {{form2.first_name}}
+                        <span class="glyphicon glyphicon-text-color form-control-feedback"></span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group has-feedback">
+                        <label class="col-md font-weight-bolder text-dark text-left">{{form2.last_name.label}}</label>
+                        {{form2.last_name}}
+                        <span class="glyphicon glyphicon-text-color form-control-feedback"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group has-feedback">
+                        <label class="col-md font-weight-bolder text-dark text-left">{{form2.institute.label}}</label>
+                        {{form2.institute|addclass:'form-control coinveg'}}
+<!--                        <span class="glyphicon glyphicon-list form-control-feedback"></span>-->
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group has-feedback">
+                        <label class="col-md font-weight-bolder text-dark text-left">{{form2.mobile.label}}</label>
+                        {{form2.mobile}}
+                        <span class="glyphicon glyphicon-phone form-control-feedback"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-8">
+
+                </div>
+                <!-- /.col -->
+                <div class="col-xs-4">
+                    <button type="submit" class="btn btn-primary btn-block btn-flat">Register</button>
+                </div>
+                <!-- /.col -->
+            </div>
+        </form>
+
+
+        {{form.errors}}
+        <a href="{% url 'login' %}" class="text-center">Already have an account?</a>
+    </div>
+    <!-- /.form-box -->
+</div>
+
+<script>
+
+
+			//Query All input fields
+			var form_fields = document.getElementsByTagName('input')
+			form_fields[1].placeholder='Username...';
+			form_fields[2].placeholder='Email...';
+			form_fields[3].placeholder='Enter password...';
+			form_fields[4].placeholder='Re-enter Password...';
+			form_fields[4].placeholder='Re-enter Password...';
+			form_fields[5].placeholder='First Name...';
+			form_fields[6].placeholder='Last Name...';
+			form_fields[7].placeholder='Mobile No...';
+
+
+
+			for (var field in form_fields){
+			form_fields[field].className += ' form-control'
+			}
+
+
+</script>
+</body>
+</html>

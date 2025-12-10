@@ -1,0 +1,293 @@
+{% load static %} {% load custom_tags %}
+
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <title>PGSTAR-CCRAS</title>
+    <!-- Tell the browser to be responsive to screen width -->
+    <meta
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"
+      name="viewport"
+    />
+    <!-- Bootstrap 3.3.7 -->
+    <link
+      rel="stylesheet"
+      href="{% static 'bower_components/bootstrap/dist/css/bootstrap.min.css' %}"
+    />
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="{% static 'bower_components/font-awesome/css/font-awesome.min.css' %}"
+    />
+    <!-- Ionicons -->
+    <link
+      rel="stylesheet"
+      href="{% static 'bower_components/Ionicons/css/ionicons.min.css' %}"
+    />
+    <!-- Theme style -->
+    <link rel="stylesheet" href="{% static 'dist/css/AdminLTE.min.css' %}" />
+    <!-- AdminLTE Skins. Choose a skin from the css/skins folder instead of downloading all of them to reduce the load. -->
+    <link
+      rel="stylesheet"
+      href="{% static 'dist/css/skins/_all-skins.min.css' %}"
+    />
+    <link
+      rel="stylesheet"
+      href="{% static 'bower_components/bootstrap-datepicker/dist/css/bootstrap-datepicker.min.css' %}"
+    />
+    <link
+      rel="stylesheet"
+      href="{% static 'bower_components/bootstrap-daterangepicker/daterangepicker.css' %}"
+    />
+    <link
+      rel="stylesheet"
+      href="{% static 'bower_components/datatables.net-bs/css/dataTables.bootstrap.min.css' %}"
+    />
+    <!-- Google Font -->
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,600,700,300italic,400italic,600italic"
+    />
+  </head>
+
+  <body class="hold-transition skin-purple layout-fixed sidebar-mini">
+    <!-- Site wrapper -->
+    <div class="wrapper">
+      <!-- Main Header -->
+      <header class="main-header">
+        <!-- Logo -->
+        <a href="{% url 'info' %}" class="logo">
+          <span class="text-md">CCRAS PG-STAR </span>
+        </a>
+        <!-- Header Navbar -->
+        <nav class="navbar navbar-static-top">
+          <!-- Sidebar toggle button -->
+          <a
+            href="#"
+            class="sidebar-toggle"
+            data-toggle="push-menu"
+            role="button"
+          >
+            <span class="sr-only">Toggle navigation</span>
+          </a>
+          <div class="navbar-custom-menu">
+            <ul class="nav navbar-nav">
+              <!-- User Account -->
+              <li class="dropdown user user-menu">
+                <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                  <span class="hidden-xs"
+                    >Logged In as: {{ request.user }}</span
+                  >
+                </a>
+                <ul class="dropdown-menu">
+                  <li class="user-footer">
+                    <div class="pull-left">
+                      <a
+                        href="{% url 'password_reset' %}"
+                        class="btn btn-default btn-flat"
+                        >Change Password</a
+                      >
+                    </div>
+                    <div class="pull-right">
+                      <a
+                        href="{% url 'logout' %}"
+                        class="btn btn-default btn-flat"
+                        >Sign out</a
+                      >
+                    </div>
+                  </li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </nav>
+      </header>
+
+      <!-- Left side column -->
+      <aside class="main-sidebar">
+        <!-- Sidebar -->
+        <section class="sidebar">
+          <!-- Sidebar user panel -->
+          <div class="user-panel">
+            <div class="pull-left info">
+              <p>
+                {{ request.user }}
+                <i class="fa fa-circle text-success"></i> Online
+              </p>
+            </div>
+            <br />
+          </div>
+
+          <!-- Sidebar menu -->
+          <ul class="sidebar-menu" data-widget="tree">
+            <li class="header">MAIN NAVIGATION</li>
+
+            <li class="treeview">
+              <a href="#">
+                <i class="fa fa-dashboard"></i> <span>Project</span>
+                <span class="pull-right-container">
+                  <i class="fa fa-angle-left pull-right"></i>
+                </span>
+              </a>
+              <ul class="treeview-menu">
+                {% if request.user|has_group:'Student' %}
+                <li>
+                  <a href="{% url 'Project1' %}"
+                    ><i class="fa fa-circle-o"></i> Submit Project
+                  </a>
+                </li>
+                <li>
+                  <a href="{% url 'StudentProject1' %}"
+                    ><i class="fa fa-circle-o"></i> View Project
+                  </a>
+                </li>
+
+                {% endif %} {% if request.user|has_group:'Guide' %}
+                <li>
+                  <a href="{% url 'StudentGuide' %}"
+                    ><i class="fa fa-circle-o"></i> View submitted projects</a
+                  >
+                </li>
+                {% endif %} {% if request.user|has_group:'Reviewer' %}
+                <li>
+                  <a href="{% url 'ReviewerRemarks' %}"
+                    ><i class="fa fa-circle-o"></i> View Proposals for review
+                  </a>
+                </li>
+                <li>
+                  <a
+                    target="_blank"
+                    href="{% static 'pdf/Guidelines for Evaluation of Proposal-1.pdf' %}"
+                    ><i class="fa fa-circle-o"></i> Reviewer Guidelines
+                  </a>
+                </li>
+                {% endif %} {% if request.user|has_group:'admin' %}
+                <li>
+                  <a href="{% url 'Remarks' %}"
+                    ><i class="fa fa-circle-o"></i> View submitted projects</a
+                  >
+                </li>
+                <li>
+                  <a href="{% url 'reviewer_list' %}"
+                    ><i class="fa fa-circle-o"></i> Reviewer List
+                  </a>
+                </li>
+                <li>
+                  <a href="{% url 'college-list' %}"
+                    ><i class="fa fa-circle-o"></i> College List
+                  </a>
+                </li>
+                {% endif %}
+              </ul>
+            </li>
+          </ul>
+        </section>
+      </aside>
+
+      <!-- Content Wrapper -->
+      <div class="content-wrapper">
+        <!-- Content Header -->
+        <!-- Main content -->
+        <section class="content">{% block content %} {% endblock %}</section>
+        <!-- /.content -->
+      </div>
+
+      <!-- Footer -->
+      <footer class="main-footer">
+        <div class="pull-right hidden-xs"><b>Version</b> 1.1.1</div>
+        <strong>Copyright &copy; 2023 <a href="#">CCRAS</a>.</strong> All rights
+        reserved. Designed and managed by IT Team CCRAS
+      </footer>
+
+      <!-- Control Sidebar -->
+      <aside class="control-sidebar control-sidebar-dark">
+        <ul class="nav nav-tabs nav-justified control-sidebar-tabs">
+          <li>
+            <a href="#control-sidebar-home-tab" data-toggle="tab"
+              ><i class="fa fa-home"></i
+            ></a>
+          </li>
+          <li>
+            <a href="#control-sidebar-settings-tab" data-toggle="tab"
+              ><i class="fa fa-gears"></i
+            ></a>
+          </li>
+        </ul>
+        <!-- Tab panes -->
+      </aside>
+      <div class="control-sidebar-bg"></div>
+    </div>
+
+    <!-- jQuery 3 -->
+    <script src="{% static 'bower_components/jquery/dist/jquery.min.js' %}"></script>
+    <!-- Bootstrap 3.3.7 -->
+    <script src="{% static 'bower_components/bootstrap/dist/js/bootstrap.min.js' %}"></script>
+    <!-- SlimScroll -->
+    <script src="{% static 'bower_components/jquery-slimscroll/jquery.slimscroll.min.js' %}"></script>
+    <!-- FastClick -->
+    <script src="{% static 'bower_components/fastclick/lib/fastclick.js' %}"></script>
+    <!-- AdminLTE App -->
+    <script src="{% static 'dist/js/adminlte.min.js' %}"></script>
+    <script src="{% static 'plugins/input-mask/jquery.inputmask.js' %}"></script>
+    <script src="{% static 'plugins/input-mask/jquery.inputmask.date.extensions.js' %}"></script>
+    <script src="{% static 'plugins/input-mask/jquery.inputmask.extensions.js' %}"></script>
+    <!-- AdminLTE for demo purposes -->
+    <script src="{% static 'dist/js/demo.js' %}"></script>
+    <script src="{% static 'bower_components/datatables.net/js/jquery.dataTables.min.js' %}"></script>
+    <script src="{% static 'bower_components/datatables.net-bs/js/dataTables.bootstrap.min.js' %}"></script>
+    <script src="{% static 'bower_components/moment/min/moment.min.js' %}"></script>
+    <script src="{% static 'bower_components/bootstrap-daterangepicker/daterangepicker.js' %}"></script>
+    <!-- bootstrap datepicker -->
+    <script src="{% static 'bower_components/bootstrap-datepicker/dist/js/bootstrap-datepicker.min.js' %}"></script>
+    <!-- bootstrap color picker -->
+    <script src="{% static 'bower_components/bootstrap-colorpicker/dist/js/bootstrap-colorpicker.min.js' %}"></script>
+    <!-- bootstrap time picker -->
+    <script src="{% static 'plugins/timepicker/bootstrap-timepicker.min.js' %}"></script>
+    <!-- SlimScroll -->
+    <script src="{% static 'bower_components/jquery-slimscroll/jquery.slimscroll.min.js' %}"></script>
+    <!-- iCheck 1.0.1 -->
+    <script src="{% static 'plugins/iCheck/icheck.min.js' %}"></script>
+    <!-- Select2 -->
+    <link
+      rel="stylesheet"
+      href="{% static 'bower_components/select2/dist/css/select2.min.css' %}"
+    />
+    <script src="{% static 'bower_components/select2/dist/js/select2.full.min.js' %}"></script>
+    <script>
+      $(function () {
+        // Initialize Select2 Elements
+        $(".select2").select2();
+
+        // Date picker
+        $("#datepicker").datepicker({
+          autoclose: true,
+        });
+
+        // DataTables
+        $("#example1").DataTable();
+        $("#example2").DataTable({
+          paging: true,
+          lengthChange: false,
+          searching: false,
+          ordering: true,
+          info: true,
+          autoWidth: false,
+        });
+
+        // Input masks
+        $("[data-mask]").inputmask();
+
+        // Colorpicker
+        $(".my-colorpicker1").colorpicker();
+        $(".my-colorpicker2").colorpicker();
+
+        // Timepicker
+        $(".timepicker").timepicker({
+          showInputs: false,
+        });
+      });
+    </script>
+  </body>
+</html>

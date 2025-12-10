@@ -1,0 +1,74 @@
+{%  extends 'main.html' %} {% load static %} {% block content %} {% load extra %}{% load add_attr %}
+<style>
+	ul,li {
+	list-style-type: none;
+	list-style-position: outside;
+	margin: 4;
+	padding: 0;
+	}
+
+</style>
+<form method="POST" id="personForm" action="" novalidate>
+    {% csrf_token %}
+    {% if form1.errors %}
+    {% for field in form1 %}
+    {% for error in field.errors %}
+    <div class="alert alert-danger">
+        <strong>{{field.label}} --------- {{ error|escape }}</strong>
+    </div>
+    {% endfor %}
+    {% endfor %}
+    {% endif %}
+    <br>
+
+    <section class="content">
+
+        <div class="row">
+            <div class="col-xs-12">
+                <div class="box box-primary">
+                    <div class="box-header with-border">
+                        <h3 class="box-title">Add record</h3>
+                    </div>
+                    <div class="box-body">
+                        {% for i in form1 %}
+                        <div class="row ">
+
+                            <div class="col-md-3 id_sample_source_0">
+                                <label class="col-md font-weight-bolder text-dark text-left">{{i.label}}</label>
+
+                            </div>
+                            <div class="col-md-3 id_sample_source_0">
+                                {{i|addclass:'form-control '}}
+                                {{i.errors}}
+
+                            </div>
+
+
+
+                        </div>
+                        <br>
+                        {% endfor %}
+
+                    </div>
+                </div>
+            </div>
+            <br>
+            <center>
+                <button class="btn btn-primary" type="submit" id="submit1">Submit</button>
+            </center>
+            <br>
+        </div>
+
+        <!-- /.modal -->
+    </section>
+
+</form>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+<script>
+	$(function () {
+    //Initialize Select2 Elements
+    $('.select2').select2()
+	})
+
+</script>
+{% endblock %}

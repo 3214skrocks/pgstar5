@@ -1,0 +1,1369 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+  <title>PG-Star</title>
+  <meta content="" name="description">
+  <meta content="" name="keywords">
+
+  <!-- Favicons -->
+  <link href="assets/img/favicon.png" rel="icon">
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Raleway:300,300i,400,400i,500,500i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="{% static 'Lumia/assets/vendor/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet">
+  <link href="{% static 'Lumia/assets/vendor/bootstrap-icons/bootstrap-icons.css' %}"" rel="stylesheet">
+  <link href="{% static 'Lumia/assets/vendor/boxicons/css/boxicons.min.css' %}" rel="stylesheet">
+  <link href="{% static 'Lumia/assets/vendor/glightbox/css/glightbox.min.css' %}" rel="stylesheet">
+  <link href="{% static 'Lumia/assets/vendor/swiper/swiper-bundle.min.css' %}" rel="stylesheet">
+
+  <!-- Template Main CSS File -->
+  <link href="{% static 'Lumia/assets/css/style.css' %}" rel="stylesheet">
+
+  <!-- =======================================================
+  * Template Name: Lumia
+  * Updated: May 30 2023 with Bootstrap v5.3.0
+  * Template URL: https://bootstrapmade.com/lumia-bootstrap-business-template/
+  * Author: BootstrapMade.com
+  * License: https://bootstrapmade.com/license/
+  ======================================================== -->
+     <style>
+        .blink {
+            animation: blinker 1s linear infinite;
+            background-color: yellow;
+            padding: 2px 5px;
+        }
+        @keyframes blinker {
+            50% { opacity: 0; }
+        }
+          .marquee-container {
+          background-color: #fffae6;
+          color: red; /* Text color changed to red */
+          padding: 10px 0;
+          border: 1px solid #ffeeba;
+          border-radius: 5px;
+          font-family: Arial, sans-serif;
+          font-size: 16px;
+          overflow: hidden;
+          white-space: nowrap;
+        }
+        .marquee-text {
+          display: inline-block;
+          padding-left: 100%;
+          animation: scroll-left 25s linear infinite; /* Slower speed */
+        }
+        @keyframes scroll-left {
+          0% {
+            transform: translateX(0);
+          }
+          100% {
+            transform: translateX(-100%);
+          }
+        }
+    </style>
+</head>
+
+<body>
+
+  <!-- ======= Header ======= -->
+  <header id="header" class="fixed-top d-flex align-items-center">
+    <div class="container d-flex align-items-center">
+	
+		<div class="logo me-auto">
+	  
+			<div>
+				<a href="{% url 'info3'%}"><img alt="" src="{% static 'ccras blue logo.png' %}"></a>
+			</div>
+		</div>
+
+      <div class="logo me-auto">
+		<div>
+
+			<h1><a href="{% url 'info3'%}">PG-Star</a></h1>
+		
+		</div>
+	  
+
+		
+        <!-- Uncomment below if you prefer to use an image logo -->
+        <!-- <a href="index.html"><img src="assets/img/logo.png" alt="" class="img-fluid"></a>-->
+      </div>
+		
+
+
+      <nav id="navbar" class="navbar order-last order-lg-0">
+        <ul>
+          <li><a class="nav-link scrollto active" href="#hero">Home</a></li>
+          <li>
+    <!-- Direct link to the PDF -->
+    <a class="nav-link scrollto" 
+       <a href="{% static 'pdf/FinalSchemesession4.pdf' %}" target="_blank">
+       About
+    </a>
+  </li>
+          <li><a class="nav-link scrollto" href="#services">Scholarship</a></li>
+		  <!---
+          <li><a class="nav-link scrollto " href="#portfolio">Portfolio</a></li>
+          <li><a class="nav-link scrollto" href="#testimonials">Testimonials</a></li>
+		 
+          <li class="dropdown"><a href="#"><span>Downloads</span> <i class="bi bi-chevron-down"></i></a>
+            <ul>
+              <li><a href="#">Drop Down 1</a></li>
+              <li class="dropdown"><a href="#"><span>Downloads</span> <i class="bi bi-chevron-right"></i></a>
+                <ul>
+                  <li><a href="#">Deep Drop Down 1</a></li>
+                  <li><a href="#">Deep Drop Down 2</a></li>
+                  <li><a href="#">Deep Drop Down 3</a></li>
+                  <li><a href="#">Deep Drop Down 4</a></li>
+                  <li><a href="#">Deep Drop Down 5</a></li>
+                </ul>
+              </li>
+              <li><a href="#">Drop Down 2</a></li>
+              <li><a href="#">Drop Down 3</a></li>
+              <li><a href="#">Drop Down 4</a></li>
+            </ul>
+          </li>
+		  --->
+          <li><a class="nav-link scrollto" href="#contact">Contact</a></li>
+            <li><a class="nav-link scrollto" href="{% static 'pdf/FAQCCRASPGSTARSession4.pdf' %}" target="_blank">FAQ</a></li>
+		  <li><a class="nav-link scrollto" href="#">Registration Closed</a></li>
+
+             <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                      Login
+                    </a>
+                    <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                      <li><a class="dropdown-item" href="https://pgstar2.ccras.org.in/login/">Login(Session 03)</a></li>
+                      <li><a class="dropdown-item" href="https://pgstar.ccras.org.in/login/">Login(Session 02)</a></li>
+                      <li><hr class="dropdown-divider"></li>
+                      <li><a class="dropdown-item" href="https://pgstar1.ccras.org.in/login/">Login(Session 01)</a></li>
+                    </ul>
+                  </li>
+
+          
+		  
+          <!-- <li><a class="nav-link scrollto" href="{% static 'pdf/Reviewerflow12.pdf' %}" target="_blank">Reviewer Guidelines</li> -->
+		  
+        </ul>
+        <i class="bi bi-list mobile-nav-toggle"></i>
+      </nav><!-- .navbar -->
+		<!----
+
+      <div class="header-social-links d-flex align-items-center">
+        <a href="#" class="twitter"><i class="bi bi-twitter"></i></a>
+        <a href="#" class="facebook"><i class="bi bi-facebook"></i></a>
+        <a href="#" class="instagram"><i class="bi bi-instagram"></i></a>
+        <a href="#" class="linkedin"><i class="bi bi-linkedin"></i></i></a>
+      </div>
+		---->
+    </div>
+  </header><!-- End Header -->
+
+  <!-- ======= Hero Section ======= -->
+  <section id="hero" class="d-flex flex-column justify-content-center align-items-center">
+    <div class="container text-center text-md-left" data-aos="fade-up">
+      <h1>Welcome to <span>CCRAS-PG STAR</span></h1>
+      <h2>SCHEME FOR TRAINING IN AYURVEDA RESEARCH FOR POST-GRADUATE SCHOLARS (PG-STAR) SESSION-4.0</h2>
+      <a href="#about" class="btn-get-started scrollto">Get Started</a>
+    </div>
+  </section><!-- End Hero -->
+
+  <br>
+    <div>
+          <div>
+             
+			 <!-- <center><h3 style="color:Tomato;"> <b>Selected Candidates for Scheme <span class="text-primary">PG-STAR 2023-24</span>.<a href="/static/Result.pdf" target="_blank" > Click here </center></b></h3>
+        --></div>
+       <div>
+              <!-- <center><h3 style="color:Tomato;"> <b>The students selected in PG STAR Session 1 (admission batch 2021-22) can now log on to <a href="https://pgstar1.ccras.org.in/" target="_blank" > Click here </center></a></b></h3>
+              <br>
+         <div class="blinking-notification" style="text-align: center; padding: 20px;">
+    <h3 style="color:Tomato; margin-bottom: 20px;">
+        <b>
+            Selected Candidates for
+            <span class="text-primary">PG STAR Session 02</span>
+        </b>
+    </h3>
+    <h3>
+        <a href="/static/Results of PG STAR Session 02.pdf" target="_blank" style="text-decoration: none; color: blue;">
+            Click here
+        </a>
+    </h3>
+    <h3 style="margin-top: 20px;">
+        <b style="color: red;">Corrigendum:</b> 
+        <a href="/static/Corrigendum to Result Notice.pdf" target="_blank" style="text-decoration: none; color: blue;">
+            Click here
+        </a>
+    </h3>
+</div>
+<div style="text-align: center; margin-top: 20px;">
+    <h3>
+        <b style="color: red;">Notice:</b> 
+        <a href="/static/Notice (PG STAR Programme).pdf" target="_blank" style="text-decoration: none; color: blue;">
+            Click here
+        </a>
+    </h3>
+</div>
+
+
+</div>
+
+
+<style>
+    @keyframes blinker {
+        50% {
+            opacity: 0;
+        }
+    }
+
+    .blinking-notification {
+        animation: blinker 1s linear infinite;
+    }
+</style>-->
+
+
+<h3 style="text-align:center;">
+  <a href="{% static 'Result of PG STAR Session 3.0.pdf' %}" target="_blank" style="color: red;">
+    Result of PG-STAR Session 3.0 (PG Admission Batch 2023-24)
+  </a>
+</h3>
+     <h3 style="text-align:center;">
+  <a href="{% static 'Corrigendum to PG STAR Session 3.0 Results.pdf' %}" target="_blank" style="color: red;">
+    Corrigendum to PG STAR Session 3.0 Results
+  </a>
+</h3>                                                                                           
+  <!---
+ <div class="marquee-container">
+    <div class="marquee-text">
+      Last date for the submission of undertaking/acceptance, declaration, and other essential documents has been extended till 11th June 2025 (Wednesday) up to 5:00 PM. All colleges/candidates are requested to resume emailing from Monday to Wednesday.
+    </div>
+  </div>-->
+<!---
+ 
+<section id="what-we-do" class="what-we-do">
+    <div class="container">
+
+
+
+          <div class="section-title">
+					
+                     <div class="col-md-12 font-weight" style="text-align: justify;" >
+                          <div class="alert alert-primary" role="alert">
+                              <p class="text-primary"><b>
+                            <strong style="color:Tomato;" >Attention! </strong>There is an extension in the timeline of the program due to the following reasons:-
+
+                                  <li><i class="bx bx-check-double"></i> <b>Extension of registration date.</b></li>
+                                  <li><i class="bx bx-check-double"></i> <b>Some students have submitted projects in non-compliance format, and the desired format was received later on.</b></li>
+                                  Hence the timeline has been extended and updated timeline has been posted in the portal.
+
+                              </b></p>
+                          </div>
+                      </div>
+					 
+           
+
+
+                      <div class="col-md-12 font-weight" style="text-align: justify;" >
+                          <div class="alert alert-warning">
+                              <p class="text-primary"><b>
+						
+                            <strong style="color:Tomato;" >Attention! </strong>Kindly go through the Notice and do the needfulby October 9th, 2023.
+                                   <b style="color:Tomato;"></b></b></p>
+							
+                          </div>
+                      </div>
+
+          </div>
+    </div>
+</section>
+---> 
+
+
+
+    <!--
+          <div class="section-title">
+		 
+              <h2 style="color:Tomato;"><b>Important Notices</b></h2> 
+
+              <div class="col-md-12 class="fw-normal" style="text-align: justify;">
+                  <ul style="text-align:justify">
+                      <li class="fw-normal" style="text-align: justify;"> 
+                          <h5 > Registration and Project submission for PG-Star Programme has been  <b style="color:Tomato;">closed.</b></h5>
+                      </li>
+                       <li class="fw-normal" style="text-align: justify;">
+                           <h5 ><p style="text-align: justify;"> If the Screening Committee of the college is not getting quality
+                              proposals within 10% of total PG seats of their college, the Committee may recommend up to a maximum limit
+                              of three students under one guide but the total number of recommended proposal will not exceed in any case
+                              more than 10% of their total PG Seats. No student or Guide can register or submit application without approval
+                              of the Screening Committee which should also be forwarded by the Head of the Institute and any such Invalid
+                              Application will be deemed disqualified without any notification and these proposals will not be considered by Council. </p>
+                           </h5>
+                       </li>
+                       <li class="fw-normal" style="text-align: justify;">
+                           <h5> If the Screening Committee of the college has recommended and the college has forwarded more than
+                               the maximum limit
+                                  of 10% of the total PG seats of their college, the Head of the institution should send the list
+                               of the <b style="color:Tomato;" >top 10% of submitted projects for financial assistance</b> for research contingency to be considered
+                                  under PG-STAR scheme.
+                           </h5>
+
+                       </li>
+                      <li class="fw-normal" style="text-align: justify;">
+                          <h5 > If the college fails to do so, the <b style="color:Tomato;">top 10% of projects selected on the basis of First Come, First Served</b>
+                            will be deemed to be taken as the final projects from the college under the zone of consideration.
+                          </h5>
+                      </li>
+                      <li class="fw-normal" style="text-align: justify;">
+                          <h5 > Queries/Concerns regarding the scheme/submission of application will <b style="color:Tomato;" >ONLY</b> be entertained through <b>e-mail</b>.
+                                <br>Kindly contact us on : <b style="color:Tomato;">pgstar.ayu@ccras.nic.in </b> for any Query.
+                          </h5>
+
+                       </li>
+                  </ul>
+              </div>
+          </div>
+-->
+
+
+   
+  <center>
+    <b>
+   <!--<div id="registration-message" class="message" style = "color:blue">
+        Registration will be closed in: <span id="registration-timer" style = "color:red">00:00:00</span>
+    </div>
+    <div id="submission-message" class="message" style = "color:blue">
+        Project submission will start in: <span id="submission-timer" style = "color:red">00:00:00</span>
+    </div></b> </center>
+    <script src="timer.js"></script>-->
+     <!-- <div id="" class="" style = "color:red">
+         <span id="" style = "color:red"> The last date of proposal submission will be 20-06-2024</span>
+    </div>
+      <div id="" class="" style = "color:red">
+         <span id="" style = "color:blue"> Registration is now open exclusively for Guide till 20-06-2024</span>
+    </div>
+    <div id="" class="" style = "color:blue">
+        <span id="" style = "color:red"> Submission of Recommendation Letter will not be entertained now beyond dated 15-06-2024.</span>
+    </div>
+          <b>
+          <!--  <marquee behavior="scroll" direction="left" style="color:blue;">
+                <span class="blink" style = "color:red;">New:</span> The link for submitting the Application Form and uploading Research Proposal and other essential documents will be provided through E-mail shortly to the students nominated by their Head of Institution via a Recommendation Letter. Students registered from the colleges who fail to provide the Recommendation Letter by today evening up to 5:00 pm will not be permitted to submit their proposals.
+                       </marquee> -->
+        </b>
+    </b> </center>
+
+
+
+  <main id="main">
+
+    <!-- ======= What We Do Section ======= -->
+    <section id="what-we-do" class="what-we-do">
+      <div class="container">
+        <div class="section-title">
+<b>
+          <h2>ABOUT PG – STAR SCHEME</h2>
+		  <div class="" style="text-align: justify;">
+		  
+			
+The  Central  Council  for  Research  in  Ayurvedic  Sciences  (CCRAS) has  initiated “SCHEME FOR TRAINING IN AYURVEDA RESEARCH FOR PG SCHOLARS (PG- STAR)” 
+for Ayurveda Post Graduate Scholars pursuing their MD/MS(Ayu) courses. Currently a total of ~ 4600 scholars are pursuing MD/MS degree in various branches in NCISM / GoI affiliated / recognized colleges/institutes.
+ This scheme aims at facilitating MD/MS Scholars by providing them financial and technical support. This scheme is primarily aimed at promoting good quality research 
+ in Ayurveda students pursuing post-graduation courses as well as to improve visibility and accessibility of their research work to larger research audience. 
+ The research proposal which are dynamic and catering to national health needs will be given priorities. The area may be prioritized as – literary research, fundamental 
+ concepts as applied to current health care, standardization / validation of the quality of Ayurveda drugs, assessment of safety of the drugs, techno innovation, Ayurveda 
+ interventions in public health care and role of Ayurveda as a standalone or adjuvants treatment in National Health programme etc
+ <a href="{% static 'pdf/FinalSchemesession4.pdf' %}" target="_blank"> Read More</a>
+       
+.</div>
+        </div>
+      </b>
+<br>
+        <div class="row">
+          <div class="col-lg-4 col-md-6 d-flex align-items-stretch  mt-4 mt-md-0">
+            <div class="icon-box">
+              <div class="icon"><i class="bx bxl-dribbble"></i></div>
+              <!--<h4><a href="" target="_blank"><b>SUBMISSION GUIDELINES</b></a></h4>-->
+               <h4><a href="{% static 'pdf/Submission Guidelines PG STAR Session3.pdf' %}" target="_blank"><b>SUBMISSION GUIDELINES</b></a></h4>
+               <p>Guidelines for Project Submission</p>
+			  
+                <p class="text-primary">Kindly read and follow the <b>SUBMISSION GUIDELINES</b> before applying</p>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6 d-flex align-items-stretch mt-4 mt-md-0">
+            <div class="icon-box">
+              <div class="icon"><i class="bx bx-file"></i></div>
+              <!--<h4><a href="{% static 'pdf/Reviewer Guidelines 02.pdf' %}" target="_blank">--> REVIEWER GUIDELINES</b></a></h4> 
+             <!-- <h4><a href="" target="_blank">REVIEWER GUIDELINES</b></a></h4>-->
+              <p>Guidelines for Reviewing the Research proposals</p>
+			  <p class="text-primary"> Only for registered reviewers</p>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6 d-flex align-items-stretch mt-4 mt-lg-0">
+            <div class="icon-box">
+              <div class="icon"><i class="bx bx-tachometer"></i></div>
+             <h4><a href="{% url 'form'%}" target="_blank"><b>Essential Downloads</b></a></h4>
+                 <p> Annexures for students,Guides and Reviewers</p>
+                <p class="text-primary"><!---In the first phase of the process (till 30th June)<b>ONLY ATTESTATION FORM</b> is required for project submission</p>
+                    --> 
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section><!-- End What We Do Section -->
+
+    <!-- ======= About Section ======= -->
+    <section id="about" class="about">
+      <div class="container">
+
+        <div class="row">
+          <div class="col-lg-6">
+            <img src="{% static 'Lumia/assets/img/about.jpg' %}" class="img-fluid" alt="">
+          </div>
+          <div class="col-lg-6 pt-4 pt-lg-0">
+		  <h3>ELIGIBILITY</h3>
+		  <b><div class="col-md-12 " style="text-align: justify;">
+   Ayurveda medical post-graduate scholars of admission batch 2023-24 (from NCISM/GoI recognized Colleges/Institutions) who have received approval for their  MD/MS dissertation synopsis by the respective affiliated universities and who wish to avail CCRAS’s financial assistance for pursuing their thesis work.
+    PG-STAR is open to Indian nationals only. The applicant should be an Indian citizen
+	</div> </b>
+			<br>
+		  <!---
+            <h3>About The Scheme</h3>
+            <div class="col-md-12 " style="text-align: justify;">
+              CCRAS has initiated the STUDENTSHIP PROGRAM FOR AYURVEDA RESEARCH KEN
+			(SPARK) for Undergraduate Scholars of Ayurveda, AYUSH Ph.D. Fellowship scheme to
+			meritorious post graduates of AYUSH system and CCRAS Post -Doctoral Fellowship Scheme
+			for PhD scholars of AYUSH to identify promising young researchers with innovative ideas.
+			Now, the Council intends to initiate “SCHEME FOR TRAINING IN AYURVEDA
+			RESEARCHFOR PG SCHOLARS (PG-STAR)” for Ayurveda MD/MS Scholars. Currently a
+			total of ~ 4000 scholars are pursuing MD/MS(Ayurved) degree in various branches. This scheme aims at
+			facilitating MD/MS Scholars by providing them financial and technical support.This scheme is
+
+			primarily aimed at promoting good quality research in Ayurveda students pursuing post-
+			graduation courses as well as to improve visibility and accessibility of their research work to
+
+			larger research audience.&nbsp;&nbsp;<a href="{% static 'pdf/PG STAR _for website.pdf' %}" target="_blank"> Read More</a>
+            </div>
+			<br>
+			--->
+			
+            <ul>
+              <li><i class="bx bx-check-double"></i><b>Number of Scholarships: 100 per year</b>
+</li>
+              <li><i class="bx bx-check-double"></i> <b>Amount of Scholarship- Up to Rs 1,00,000/- per scholar</b></li>
+            </ul>
+			<div>
+		</div>
+		<br>
+		<!----
+		 <div class="row">
+            <div class="row icon-boxes">
+              <div class="col-md-12>
+                <i class="bx bx-receipt"></i>
+                <h4>Corporis voluptates sit</h4>
+                <p>Consequuntur sunt aut quasi enim aliquam quae harum pariatur laboris nisi ut aliquip</p>
+              </div>
+              <div class="col-md-6 mt-4 mt-md-0">
+                <i class="bx bx-cube-alt"></i>
+                <h4>Ullamco laboris nisi</h4>
+                <p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt</p>
+              </div>
+            </div>
+			
+			--->
+          </div>
+        </div>
+
+      </div>
+    </section><!-- End About Section -->
+
+    <!-- ======= Skills Section ======= -->
+	<!---
+    <section id="skills" class="skills">
+      <div class="container">
+
+        <div class="row skills-content">
+
+          <div class="col-lg-6">
+
+            <div class="progress">
+              <span class="skill">HTML <i class="val">100%</i></span>
+              <div class="progress-bar-wrap">
+                <div class="progress-bar" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"></div>
+              </div>
+            </div>
+
+            <div class="progress">
+              <span class="skill">CSS <i class="val">90%</i></span>
+              <div class="progress-bar-wrap">
+                <div class="progress-bar" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
+              </div>
+            </div>
+
+            <div class="progress">
+              <span class="skill">JavaScript <i class="val">75%</i></span>
+              <div class="progress-bar-wrap">
+                <div class="progress-bar" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"></div>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="col-lg-6">
+
+            <div class="progress">
+              <span class="skill">PHP <i class="val">80%</i></span>
+              <div class="progress-bar-wrap">
+                <div class="progress-bar" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div>
+              </div>
+            </div>
+
+            <div class="progress">
+              <span class="skill">WordPress/CMS <i class="val">90%</i></span>
+              <div class="progress-bar-wrap">
+                <div class="progress-bar" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
+              </div>
+            </div>
+
+            <div class="progress">
+              <span class="skill">Photoshop <i class="val">55%</i></span>
+              <div class="progress-bar-wrap">
+                <div class="progress-bar" role="progressbar" aria-valuenow="55" aria-valuemin="0" aria-valuemax="100"></div>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+	--->
+	<!-- End Skills Section -->
+<br>
+<br>
+    <!-- ======= Counts Section ======= -->
+    <section id="counts" class="counts">
+      <div class="container">
+
+        <div class="row">
+
+          <div class="col-lg-3 col-6">
+            <div class="count-box">
+              <i class="bi bi-emoji-smile"></i>
+               <span data-purecounter-start="0" data-purecounter-end="{{ student_count }}" data-purecounter-duration="1" class="purecounter"></span>
+                <p><b>Total Number of Registrations</b></p>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-6">
+            <div class="count-box">
+              <i class="bi bi-journal-richtext"></i>
+             
+             <span data-purecounter-start="0" data-purecounter-end="{{ project_count }}" data-purecounter-duration="1" class="purecounter"></span>
+
+                <p><b>Number of Projects Submitted</b></p>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-6 mt-5 mt-lg-0">
+            <div class="count-box">
+              <i class="bi bi-headset"></i>
+              <span data-purecounter-start="0" data-purecounter-end="100" data-purecounter-duration="1" class="purecounter"></span>
+                <p><b>Scholarships to be Offered</b></p>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-6 mt-5 mt-lg-0">
+            <div class="count-box">
+              <i class="bi bi-people"></i>
+              <span data-purecounter-start="0" data-purecounter-end="156" data-purecounter-duration="1" class="purecounter"></span>
+                <p><b>Number of Institutes</b></p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section><!-- End Counts Section -->
+	
+<!-- 
+	<section  class="what-we-do">
+      <div class="container">
+
+        <div class="section-title">
+          <h2>ELIGIBILITY</h2>
+		  <div class="col-md-12 " style="text-align: justify;">
+		  <p class="text-primary">
+		  <li class="" style="text-align: justify;">
+				Ayurveda medical post-graduates of admission batch 2022-23 who have completed their 1st year MD/MS course work (from NCISM/GoI recognized Colleges/Institutes) and 
+			    who wish to avail CCRAS financial assistance for pursuing their research project. 
+			
+		<li class="" style="text-align: justify;">
+            	PG-STAR is open to Indian nationals only. The applicant should be an Indian citizen.
+			
+</div>
+
+        </div>
+
+        
+
+      </div> -->
+    </section>
+	
+	<section  class="what-we-do">
+      <div class="container">
+
+        <div class="section-title">
+          <h2>APPLICATION TIMELINE</h2>
+             <div class="col-md-12 font-weight" style="text-align: justify;" >
+                          <!---<div class="alert alert-warning">-->
+                              <p class="text-primary"><b>
+                           <!--- <strong style="color:Tomato;" >Attention! </strong>Due to delay in review process and closing of office due to G20 summit, the timeline has been extended as follows. </b></p>
+							-->
+                          </div>
+             </div>
+		  <div class="col-md-12 " style="text-align: justify;">
+						<li class="" style="text-align: justify;">
+							Registration:- 20th December,2024 - 3rd January,2025  <!---<span class="text-primary">  (<b>ONLY ATTESTATION FORM</b> is required for project submission in this Phase)</span>
+<---                             -->
+						</li>
+						<li class=" " style="text-align: justify;">
+							Submission of proposals by the candidates nominated by the respective colleges:- 6th January,2025 – 20th January,2025
+						<li class="" style="text-align: justify;">
+							 Internal scrutiny of the proposals:- 21st January,2025 – 10th February,2025
+						</li>
+						<li class="" style="text-align: justify;">
+							Technical review of the proposals :- 11th February,2025 – 10th March,2025
+
+						</li>
+						<li class="" style="text-align: justify; color: red;">
+                            Final Evaluation & Declaration of Merit List :- 29 May 2025
+                        </li>
+
+						<li class="" style="text-align: justify;">
+							 Receipt of Acceptance letter & Declaration :- By 06th June,2025
+								<!---<span class="text-primary">(e-mail duly signed and stamped copy of Annexure I, VII & VIII at  <b style="color:Tomato;">pgstar.ayu@ccras.nic.in</b>)</span> -->
+						</li>
+					  <li class="" style="text-align: justify;">
+							Release of First Installment:- Will be updated soon.
+						
+						<li class="" style="text-align: justify;">
+							1st Interim Progress Report Submission :- Will be updated soon.
+						
+						<li class="" style="text-align: justify;">
+							2nd Interim Progress Report Submission :- Will be updated soon.
+						
+						<li class="" style="text-align: justify;">
+							Final Report Submission :-  Will be updated soon.
+						
+						<li class="" style="text-align: justify;">
+							Evaluation of Final Report :-  Will be updated soon.
+						
+						<li class="" style="text-align: justify;">
+							Release of Second installment :- Will be updated soon.
+						
+						<li class="" style="text-align: justify;">
+							Submission of Final Utilization Certificate and Statement of Expenditure :- Will be updated soon.
+						
+						<li class="" style="text-align: justify;">
+							Release of Certificates :-  Will be updated soon.
+						
+			
+			
+			</div>
+        </div>
+
+        
+
+      </div>
+    </section>
+	
+	
+	
+	<section  class="what-we-do">
+      <div class="container">
+
+        <div class="section-title">
+          <h2>GENERAL INSTRUCTIONS</h2>
+		  <div class="col-md-12 " style="text-align: justify;">
+		  <ul style="text-align:justify">
+						<li class="" style="text-align: justify;">
+							There is a fully online application for this programme. Hard copies shall neither be accepted
+							nor entertained.
+						</li>
+						<li class="" style="text-align: justify;">
+							Interested Candidates and their respective guides are required to register on CCRAS PG-STAR website 
+							in the month of December and those candidates recommended/ nominated by the head of the respective college or institute 
+							only can submit the application form and proposal online which will be evaluated by the Council. 
+						<li class="" style="text-align: justify;">
+							 Research proposals endorsed by the head of the respective college or institute, following scrutiny
+							 through an internal screening mechanism based on 10% of the total sanctioned PG strength of the institute
+							 should be submitted in the specified format as per the scheme guidelines, provided that the proposals are 
+							 approved by the respective affiliated universities
+						</li>
+						<li class="" style="text-align: justify;">
+							 Only readable PDF files can be uploaded on CCRAS website and other formats viz. MS Word, JPEG etc. will not be accepted.
+						</li>
+						<li class="" style="text-align: justify;">
+							Students/Guides are requested to submit PG-STAR applications well in advance and not to wait for the last date to avoid the last-minute rush.
+						</li>
+						<li class="" style="text-align: justify;">
+                            Only two students can submit the approved synopsis as per scheme format in PG – STAR under one guide.
+						</li>
+						<li>
+							Information such as Name of the Scholar/Guide/College/University, Address/ Contact details or any other identity should be removed from the PG – STAR 
+							proposal before online submission failing which such proposals will be deemed rejected. Provide only the reference PG – STAR ID for identification on 
+							the top of the proposal.
+						</li>
+						<li class="" style="text-align: justify;">
+							Students must submit the budgetary provisions of their research proposal in the prescribed format as per the scheme for obtaining financial assistance 
+							from the Council up to Rs.1,00,000/- provided no changes in the total demand will be entertained in the future.
+						</li>
+						<li class="" style="text-align: justify;">
+                            Selections for “PG-STAR” will be made by technical evaluation of the research plan by a panel of experts in the CCRAS. Selection would be made on the basis of merit. The decision of the Council in regard to selection of students will be final.
+						</li>
+						<li class="" style="text-align: justify;">
+							All correspondence will be sent on e-mail and /or College address only.
+						</li>
+						<li class="" style="text-align: justify;">
+							For any further clarifications applicant may contact on given e-mail and the PG – STAR ID in all the e-mail correspondence must be quoted for quick reference.
+						</li>
+						<li class="" style="text-align: justify;">
+							After completion of the project under “PG-STAR”, CCRAS and Ministry of AYUSH shall not be responsible to provide / ensure any kind of paid or honorary, 
+							part or full-time employment to the student in the Council or Ministry.
+						</li>
+                        <li style="color: red; text-align: justify;">
+                           Ayurveda medical post-graduate scholars are permitted to submit their Approved synopsis of MD/MS curriculum only to avail CCRAS’s financial assistance under PG STAR programme to pursue their thesis work.
+                     </li>
+                  <li style="color: red; text-align: justify;">
+                         The submission of research projects other than their approved thesis work of the MD/MS curriculum neither entertained nor accepted.
+                  </li>
+                   <li style="color: red; text-align: justify;">
+                        The institutions and candidates who fail to abide the rules and regulations of the scheme may face disciplinary action, including potential withdrawal from the programme, refund of all amount disbursed to date and blacklisting of the particular college for future sessions.
+                  </li>
+					</ul></div>
+			
+			
+			</div>
+        </div>
+
+        
+
+      </div>
+    </section>
+	
+	
+	
+
+    <!-- ======= Services Section ======= -->
+    <section id="services" class="services section-bg">
+      <div class="container">
+
+        <div class="section-title">
+          <h2>Scholarships</h2>
+          <p><b>Research Area wise tentative distribution of scholarships</b></p>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6">
+            <div class="icon-box">
+              <i class="bi bi-briefcase"></i>
+              <h4><a href="#">Clinical Research</a></h4>
+              <p><b>50 Scholarships  </b></p>
+            </div>
+          </div>
+          <div class="col-md-6 mt-4 mt-lg-0">
+            <div class="icon-box">
+              <i class="bi bi-card-checklist"></i>
+              <h4><a href="#">Pharmacological Research </a></h4>
+              <p><b>10 Scholarships  </b></p>
+				
+            </div>
+          </div>
+          <div class="col-md-6 mt-4">
+            <div class="icon-box">
+              <i class="bi bi-bar-chart"></i>
+              <h4><a href="#">Pharmaceutical Research / Drug Standardization / Techno innovation</a></h4>
+              <p><b>20 Scholarships  </b></p>
+            </div>
+          </div>
+          <div class="col-md-6 mt-4">
+            <div class="icon-box">
+              <i class="bi bi-binoculars"></i>
+              <h4><a href="#"> Literary Research</a></h4>
+              <p><b>10 Scholarships  </b></p>
+            </div>
+          </div>
+          <div class="col-md-6 mt-4">
+            <div class="icon-box">
+              <i class="bi bi-brightness-high"></i>
+              <h4><a href="#">Fundamental Research</a></h4>
+              <p><b>10 Scholarships   </b></p>
+            </div>
+          </div>
+		  <!--
+          <div class="col-md-6 mt-4">
+            <div class="icon-box">
+              <i class="bi bi-calendar4-week"></i>
+              <h4><a href="#">Eiusmod Tempor</a></h4>
+              <p>Et harum quidem rerum facilis est et expedita distinctio. Nam libero tempore, cum soluta nobis est eligendi</p>
+            </div>
+          </div>
+		  --->
+        </div>
+
+      </div>
+    </section><!-- End Services Section -->
+
+    <!-- ======= Portfolio Section ======= -->
+	<!---
+    <section id="portfolio" class="portfolio">
+      <div class="container">
+
+        <div class="section-title">
+          <h2>Portfolio</h2>
+          <p>Sit sint consectetur velit quisquam cupiditate impedit suscipit</p>
+        </div>
+
+        <div class="row">
+          <div class="col-lg-12">
+            <ul id="portfolio-flters">
+              <li data-filter="*" class="filter-active">All</li>
+              <li data-filter=".filter-app">App</li>
+              <li data-filter=".filter-card">Card</li>
+              <li data-filter=".filter-web">Web</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="row portfolio-container">
+
+          <div class="col-lg-4 col-md-6 portfolio-item filter-app wow fadeInUp">
+            <div class="portfolio-wrap">
+              <figure>
+                <img src="assets/img/portfolio/portfolio-1.jpg" class="img-fluid" alt="">
+                <a href="assets/img/portfolio/portfolio-1.jpg" data-gallery="portfolioGallery" class="link-preview portfolio-lightbox" title="Preview"><i class="bx bx-plus"></i></a>
+                <a href="portfolio-details.html" class="link-details" title="More Details"><i class="bx bx-link"></i></a>
+              </figure>
+
+              <div class="portfolio-info">
+                <h4><a href="portfolio-details.html">App 1</a></h4>
+                <p>App</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6 portfolio-item filter-web wow fadeInUp" data-wow-delay="0.1s">
+            <div class="portfolio-wrap">
+              <figure>
+                <img src="assets/img/portfolio/portfolio-2.jpg" class="img-fluid" alt="">
+                <a href="assets/img/portfolio/portfolio-2.jpg" class="link-preview portfolio-lightbox" data-gallery="portfolioGallery" title="Preview"><i class="bx bx-plus"></i></a>
+                <a href="portfolio-details.html" class="link-details" title="More Details"><i class="bx bx-link"></i></a>
+              </figure>
+
+              <div class="portfolio-info">
+                <h4><a href="portfolio-details.html">Web 3</a></h4>
+                <p>Web</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6 portfolio-item filter-app wow fadeInUp" data-wow-delay="0.2s">
+            <div class="portfolio-wrap">
+              <figure>
+                <img src="assets/img/portfolio/portfolio-3.jpg" class="img-fluid" alt="">
+                <a href="assets/img/portfolio/portfolio-3.jpg" class="link-preview portfolio-lightbox" data-gallery="portfolioGallery" title="Preview"><i class="bx bx-plus"></i></a>
+                <a href="portfolio-details.html" class="link-details" title="More Details"><i class="bx bx-link"></i></a>
+              </figure>
+
+              <div class="portfolio-info">
+                <h4><a href="portfolio-details.html">App 2</a></h4>
+                <p>App</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6 portfolio-item filter-card wow fadeInUp">
+            <div class="portfolio-wrap">
+              <figure>
+                <img src="assets/img/portfolio/portfolio-4.jpg" class="img-fluid" alt="">
+                <a href="assets/img/portfolio/portfolio-4.jpg" class="link-preview portfolio-lightbox" data-gallery="portfolioGallery" title="Preview"><i class="bx bx-plus"></i></a>
+                <a href="portfolio-details.html" class="link-details" title="More Details"><i class="bx bx-link"></i></a>
+              </figure>
+
+              <div class="portfolio-info">
+                <h4><a href="portfolio-details.html">Card 2</a></h4>
+                <p>Card</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6 portfolio-item filter-web wow fadeInUp" data-wow-delay="0.1s">
+            <div class="portfolio-wrap">
+              <figure>
+                <img src="assets/img/portfolio/portfolio-5.jpg" class="img-fluid" alt="">
+                <a href="assets/img/portfolio/portfolio-5.jpg" class="link-preview portfolio-lightbox" data-gallery="portfolioGallery" title="Preview"><i class="bx bx-plus"></i></a>
+                <a href="portfolio-details.html" class="link-details" title="More Details"><i class="bx bx-link"></i></a>
+              </figure>
+
+              <div class="portfolio-info">
+                <h4><a href="portfolio-details.html">Web 2</a></h4>
+                <p>Web</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6 portfolio-item filter-app wow fadeInUp" data-wow-delay="0.2s">
+            <div class="portfolio-wrap">
+              <figure>
+                <img src="assets/img/portfolio/portfolio-6.jpg" class="img-fluid" alt="">
+                <a href="assets/img/portfolio/portfolio-6.jpg" class="link-preview portfolio-lightbox" data-gallery="portfolioGallery" title="Preview"><i class="bx bx-plus"></i></a>
+                <a href="portfolio-details.html" class="link-details" title="More Details"><i class="bx bx-link"></i></a>
+              </figure>
+
+              <div class="portfolio-info">
+                <h4><a href="portfolio-details.html">App 3</a></h4>
+                <p>App</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6 portfolio-item filter-card wow fadeInUp">
+            <div class="portfolio-wrap">
+              <figure>
+                <img src="assets/img/portfolio/portfolio-7.jpg" class="img-fluid" alt="">
+                <a href="assets/img/portfolio/portfolio-7.jpg" class="link-preview portfolio-lightbox" data-gallery="portfolioGallery" title="Preview"><i class="bx bx-plus"></i></a>
+                <a href="portfolio-details.html" class="link-details" title="More Details"><i class="bx bx-link"></i></a>
+              </figure>
+
+              <div class="portfolio-info">
+                <h4><a href="portfolio-details.html">Card 1</a></h4>
+                <p>Card</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6 portfolio-item filter-card wow fadeInUp" data-wow-delay="0.1s">
+            <div class="portfolio-wrap">
+              <figure>
+                <img src="assets/img/portfolio/portfolio-8.jpg" class="img-fluid" alt="">
+                <a href="assets/img/portfolio/portfolio-8.jpg" class="link-preview portfolio-lightbox" data-gallery="portfolioGallery" title="Preview"><i class="bx bx-plus"></i></a>
+                <a href="portfolio-details.html" class="link-details" title="More Details"><i class="bx bx-link"></i></a>
+              </figure>
+
+              <div class="portfolio-info">
+                <h4><a href="portfolio-details.html">Card 3</a></h4>
+                <p>Card</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6 portfolio-item filter-web wow fadeInUp" data-wow-delay="0.2s">
+            <div class="portfolio-wrap">
+              <figure>
+                <img src="assets/img/portfolio/portfolio-9.jpg" class="img-fluid" alt="">
+                <a href="assets/img/portfolio/portfolio-9.jpg" class="link-preview portfolio-lightbox" data-gallery="portfolioGallery" title="Preview"><i class="bx bx-plus"></i></a>
+                <a href="portfolio-details.html" class="link-details" title="More Details"><i class="bx bx-link"></i></a>
+              </figure>
+
+              <div class="portfolio-info">
+                <h4><a href="portfolio-details.html">Web 1</a></h4>
+                <p>Web</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section><!-- End Portfolio Section -->
+				
+    <!-- ======= Testimonials Section ======= -->
+	
+	<!---
+    <section id="testimonials" class="testimonials section-bg">
+      <div class="container">
+
+        <div class="section-title">
+          <h2>Testimonials</h2>
+          <p>Necessitatibus eius consequatur ex aliquid fuga eum quidem</p>
+        </div>
+
+        <div class="testimonials-slider swiper" data-aos="fade-up" data-aos-delay="100">
+          <div class="swiper-wrapper">
+
+            <div class="swiper-slide">
+              <div class="testimonial-item">
+                <p>
+                  <i class="bx bxs-quote-alt-left quote-icon-left"></i>
+                  Proin iaculis purus consequat sem cure digni ssim donec porttitora entum suscipit rhoncus. Accusantium quam, ultricies eget id, aliquam eget nibh et. Maecen aliquam, risus at semper.
+                  <i class="bx bxs-quote-alt-right quote-icon-right"></i>
+                </p>
+                <img src="assets/img/testimonials/testimonials-1.jpg" class="testimonial-img" alt="">
+                <h3>Saul Goodman</h3>
+                <h4>Ceo &amp; Founder</h4>
+              </div>
+            </div><!-- End testimonial item -->
+			
+			
+			<!---
+            <div class="swiper-slide">
+              <div class="testimonial-item">
+                <p>
+                  <i class="bx bxs-quote-alt-left quote-icon-left"></i>
+                  Export tempor illum tamen malis malis eram quae irure esse labore quem cillum quid cillum eram malis quorum velit fore eram velit sunt aliqua noster fugiat irure amet legam anim culpa.
+                  <i class="bx bxs-quote-alt-right quote-icon-right"></i>
+                </p>
+                <img src="assets/img/testimonials/testimonials-2.jpg" class="testimonial-img" alt="">
+                <h3>Sara Wilsson</h3>
+                <h4>Designer</h4>
+              </div>
+            </div><!-- End testimonial item -->
+	<!---
+            <div class="swiper-slide">
+              <div class="testimonial-item">
+                <p>
+                  <i class="bx bxs-quote-alt-left quote-icon-left"></i>
+                  Enim nisi quem export duis labore cillum quae magna enim sint quorum nulla quem veniam duis minim tempor labore quem eram duis noster aute amet eram fore quis sint minim.
+                  <i class="bx bxs-quote-alt-right quote-icon-right"></i>
+                </p>
+                <img src="assets/img/testimonials/testimonials-3.jpg" class="testimonial-img" alt="">
+                <h3>Jena Karlis</h3>
+                <h4>Store Owner</h4>
+              </div>
+            </div><!-- End testimonial item -->
+	<!---
+            <div class="swiper-slide">
+              <div class="testimonial-item">
+                <p>
+                  <i class="bx bxs-quote-alt-left quote-icon-left"></i>
+                  Fugiat enim eram quae cillum dolore dolor amet nulla culpa multos export minim fugiat minim velit minim dolor enim duis veniam ipsum anim magna sunt elit fore quem dolore labore illum veniam.
+                  <i class="bx bxs-quote-alt-right quote-icon-right"></i>
+                </p>
+                <img src="assets/img/testimonials/testimonials-4.jpg" class="testimonial-img" alt="">
+                <h3>Matt Brandon</h3>
+                <h4>Freelancer</h4>
+              </div>
+            </div><!-- End testimonial item -->
+	<!---
+            <div class="swiper-slide">
+              <div class="testimonial-item">
+                <p>
+                  <i class="bx bxs-quote-alt-left quote-icon-left"></i>
+                  Quis quorum aliqua sint quem legam fore sunt eram irure aliqua veniam tempor noster veniam enim culpa labore duis sunt culpa nulla illum cillum fugiat legam esse veniam culpa fore nisi cillum quid.
+                  <i class="bx bxs-quote-alt-right quote-icon-right"></i>
+                </p>
+                <img src="assets/img/testimonials/testimonials-5.jpg" class="testimonial-img" alt="">
+                <h3>John Larson</h3>
+                <h4>Entrepreneur</h4>
+              </div>
+            </div><!-- End testimonial item -->
+
+          </div>
+          <div class="swiper-pagination"></div>
+        </div>
+
+      </div>
+    </section>
+			
+	
+	<!-- End Testimonials Section -->
+			
+    <!-- ======= Team Section ======= -->
+	
+	<!---
+    <section id="team" class="team">
+      <div class="container">
+
+        <div class="section-title">
+          <h2>Team</h2>
+          <p>Sit sint consectetur velit quos quisquam cupiditate nemo qui</p>
+        </div>
+
+        <div class="row">
+          <div class="col-lg-4 col-md-6 d-flex align-items-stretch">
+            <div class="member">
+              <img src="assets/img/team/team-1.jpg" alt="">
+              <h4>Walter White</h4>
+              <span>Chief Executive Officer</span>
+              <p>
+                Magni qui quod omnis unde et eos fuga et exercitationem. Odio veritatis perspiciatis quaerat qui aut aut aut
+              </p>
+              <div class="social">
+                <a href=""><i class="bi bi-twitter"></i></a>
+                <a href=""><i class="bi bi-facebook"></i></a>
+                <a href=""><i class="bi bi-instagram"></i></a>
+                <a href=""><i class="bi bi-linkedin"></i></a>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6 d-flex align-items-stretch">
+            <div class="member">
+              <img src="assets/img/team/team-2.jpg" alt="">
+              <h4>Sarah Jhinson</h4>
+              <span>Product Manager</span>
+              <p>
+                Repellat fugiat adipisci nemo illum nesciunt voluptas repellendus. In architecto rerum rerum temporibus
+              </p>
+              <div class="social">
+                <a href=""><i class="bi bi-twitter"></i></a>
+                <a href=""><i class="bi bi-facebook"></i></a>
+                <a href=""><i class="bi bi-instagram"></i></a>
+                <a href=""><i class="bi bi-linkedin"></i></a>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6 d-flex align-items-stretch">
+            <div class="member">
+              <img src="assets/img/team/team-3.jpg" alt="">
+              <h4>William Anderson</h4>
+              <span>CTO</span>
+              <p>
+                Voluptas necessitatibus occaecati quia. Earum totam consequuntur qui porro et laborum toro des clara
+              </p>
+              <div class="social">
+                <a href=""><i class="bi bi-twitter"></i></a>
+                <a href=""><i class="bi bi-facebook"></i></a>
+                <a href=""><i class="bi bi-instagram"></i></a>
+                <a href=""><i class="bi bi-linkedin"></i></a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+	--->
+	<!-- End Team Section -->
+		
+    <!-- ======= Contact Section ======= -->
+    <section id="contact" class="contact section-bg">
+      <div class="container">
+
+        <div class="section-title">
+          <h2>Contact</h2>
+          
+        </div>
+
+        <div class="row mt-5 justify-content-center">
+
+          <div class="col-lg-10">
+
+            <div class="info-wrap">
+              <div class="row">
+                <div class="col-lg-4 info">
+                  <i class="bi bi-geo-alt"></i>
+                  <h4>Our Address</h4>
+                  <p>Education Cell, CCRAS, 61-65, opp. 'D' Block, Institutional Area, Janakpuri, New Delhi - 110058</p>
+                </div>
+
+                <div class="col-lg-4 info mt-4 mt-lg-0">
+                  <i class="bi bi-envelope"></i>
+                  <h4>Email Us</h4>
+                  <p><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="91e1f6e2e5f0e3bff0e8e4d1f2f2e3f0e2bffff8f2bff8ff">[email&#160;protected]</a></p>
+                </div>
+
+                <div class="col-lg-4 info mt-4 mt-lg-0">
+                  <i class="bi bi-phone"></i>
+                  <h4>Call:</h4>
+                  <p>Telephone : 011-28525959</p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+		<!---
+        <div class="row mt-5 justify-content-center">
+          <div class="col-lg-10">
+            <form action="forms/contact.php" method="post" role="form" class="php-email-form">
+              <div class="row">
+                <div class="col-md-6 form-group">
+                  <input type="text" name="name" class="form-control" id="name" placeholder="Your Name" required>
+                </div>
+                <div class="col-md-6 form-group mt-3 mt-md-0">
+                  <input type="email" class="form-control" name="email" id="email" placeholder="Your Email" required>
+                </div>
+              </div>
+              <div class="form-group mt-3">
+                <input type="text" class="form-control" name="subject" id="subject" placeholder="Subject" required>
+              </div>
+              <div class="form-group mt-3">
+                <textarea class="form-control" name="message" rows="5" placeholder="Message" required></textarea>
+              </div>
+              <div class="my-3">
+                <div class="loading">Loading</div>
+                <div class="error-message"></div>
+                <div class="sent-message">Your message has been sent. Thank you!</div>
+              </div>
+              <div class="text-center"><button type="submit">Send Message</button></div>
+            </form>
+          </div>
+
+        </div>
+		
+		--->
+
+      </div>
+    </section><!-- End Contact Section -->
+
+  </main><!-- End #main -->
+
+  <!-- ======= Footer ======= -->
+  <!---
+  <footer id="footer">
+
+    <div class="footer-top">
+      <div class="container">
+        <div class="row">
+
+          <div class="col-lg-3 col-md-6 footer-contact">
+            <h3>Lumia</h3>
+            <p>
+              A108 Adam Street <br>
+              New York, NY 535022<br>
+              United States <br><br>
+              <strong>Phone:</strong> +1 5589 55488 55<br>
+              <strong>Email:</strong> info@example.com<br>
+            </p>
+          </div>
+
+          <div class="col-lg-2 col-md-6 footer-links">
+            <h4>Useful Links</h4>
+            <ul>
+              <li><i class="bx bx-chevron-right"></i> <a href="#">Home</a></li>
+              <li><i class="bx bx-chevron-right"></i> <a href="#">About us</a></li>
+              <li><i class="bx bx-chevron-right"></i> <a href="#">Services</a></li>
+              <li><i class="bx bx-chevron-right"></i> <a href="#">Terms of service</a></li>
+              <li><i class="bx bx-chevron-right"></i> <a href="#">Privacy policy</a></li>
+            </ul>
+          </div>
+
+          <div class="col-lg-3 col-md-6 footer-links">
+            <h4>Our Services</h4>
+            <ul>
+              <li><i class="bx bx-chevron-right"></i> <a href="#">Web Design</a></li>
+              <li><i class="bx bx-chevron-right"></i> <a href="#">Web Development</a></li>
+              <li><i class="bx bx-chevron-right"></i> <a href="#">Product Management</a></li>
+              <li><i class="bx bx-chevron-right"></i> <a href="#">Marketing</a></li>
+              <li><i class="bx bx-chevron-right"></i> <a href="#">Graphic Design</a></li>
+            </ul>
+          </div>
+
+          <div class="col-lg-4 col-md-6 footer-newsletter">
+            <h4>Join Our Newsletter</h4>
+            <p>Tamen quem nulla quae legam multos aute sint culpa legam noster magna</p>
+            <form action="" method="post">
+              <input type="email" name="email"><input type="submit" value="Subscribe">
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </div>
+	--->			
+    <div class="container d-md-flex py-4">
+
+      <div class="me-md-auto text-center text-md-start">
+        <div class="copyright">
+          &copy; Copyright <strong><span>CCRAS</span></strong>. All Rights Reserved
+        </div>
+        <div class="credits">
+          <!-- All the links in the footer should remain intact. -->
+          <!-- You can delete the links only if you purchased the pro version. -->
+          <!-- Licensing information: https://bootstrapmade.com/license/ -->
+          <!-- Purchase the pro version with working PHP/AJAX contact form: https://bootstrapmade.com/lumia-bootstrap-business-template/ -->
+          Designed by <a href="{% url 'info3'%}">IT Team CCRAS</a>
+        </div>
+      </div>
+	  <!---
+      <div class="social-links text-center text-md-right pt-3 pt-md-0">
+        <a href="#" class="twitter"><i class="bx bxl-twitter"></i></a>
+        <a href="#" class="facebook"><i class="bx bxl-facebook"></i></a>
+        <a href="#" class="instagram"><i class="bx bxl-instagram"></i></a>
+        <a href="#" class="google-plus"><i class="bx bxl-skype"></i></a>
+        <a href="#" class="linkedin"><i class="bx bxl-linkedin"></i></a>
+      </div>
+	  
+	  --->
+    </div>
+  </footer><!-- End Footer -->
+
+  <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Vendor JS Files -->
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="{% static 'Lumia/assets/vendor/purecounter/purecounter_vanilla.js' %}"></script>
+  <script src="{% static 'Lumia/assets/vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+  <script src="{% static 'Lumia/assets/vendor/glightbox/js/glightbox.min.js' %}"></script>
+  <script src="{% static 'Lumia/assets/vendor/isotope-layout/isotope.pkgd.min.js' %}"></script>
+  <script src="{% static 'Lumia/assets/vendor/swiper/swiper-bundle.min.js' %}"></script>
+  <script src="{% static 'Lumia/assets/vendor/waypoints/noframework.waypoints.js' %}"></script>
+  <script src="{% static 'Lumia/assets/vendor/php-email-form/validate.js' %}"></script>
+
+  <!-- Template Main JS File -->
+  <script src="{% static 'Lumia/assets/js/main.js' %}"></script>
+<script>
+  
+  // Set the date we're counting down to for registration close
+const registrationCloseDate = new Date("June 5, 2024 18:00:00").getTime();
+
+// Set the date we're counting down to for project submission start
+const submissionStartDate = new Date("June 6, 2024 18:00:00").getTime();
+
+// Update the count downs every 1 second
+const x = setInterval(function() {
+    // Get today's date and time
+    const now = new Date().getTime();
+
+    // Calculate distance for registration close
+    const registrationDistance = registrationCloseDate - now;
+    const submissionDistance = submissionStartDate - now;
+
+    // Time calculations for days, hours, minutes and seconds for registration close
+    const registrationDays = Math.floor(registrationDistance / (1000 * 60 * 60 * 24));
+    const registrationHours = Math.floor((registrationDistance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const registrationMinutes = Math.floor((registrationDistance % (1000 * 60 * 60)) / (1000 * 60));
+    const registrationSeconds = Math.floor((registrationDistance % (1000 * 60)) / 1000);
+
+    // Time calculations for days, hours, minutes and seconds for submission start
+    const submissionDays = Math.floor(submissionDistance / (1000 * 60 * 60 * 24));
+    const submissionHours = Math.floor((submissionDistance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const submissionMinutes = Math.floor((submissionDistance % (1000 * 60 * 60)) / (1000 * 60));
+    const submissionSeconds = Math.floor((submissionDistance % (1000 * 60)) / 1000);
+
+    // Output the result in elements with id="registration-timer" and "submission-timer"
+    if (registrationDistance >= 0) {
+        document.getElementById("registration-timer").innerHTML = registrationDays + "d " + registrationHours + "h "
+        + registrationMinutes + "m " + registrationSeconds + "s ";
+    } else {
+        clearInterval(x);
+        document.getElementById("registration-message").innerHTML = "Registration Closed";
+    }
+
+    if (submissionDistance >= 0) {
+        document.getElementById("submission-timer").innerHTML = submissionDays + "d " + submissionHours + "h "
+        + submissionMinutes + "m " + submissionSeconds + "s ";
+    } else {
+        document.getElementById("submission-message").innerHTML = "Project Submission Started";
+    }
+}, 1000);
+  
+ </script>
+
+</body>
+
+</html>

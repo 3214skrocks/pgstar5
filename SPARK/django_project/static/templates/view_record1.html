@@ -1,0 +1,180 @@
+ {% load static %}  {% load extra %}{% load add_attr %}
+	<head>
+		<meta charset="utf-8">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<title>
+			Dashboard</title>
+		<!-- Tell the browser to be responsive to screen width -->
+		<meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
+		<!-- Bootstrap 3.3.7 -->
+		<link rel="stylesheet" href="{% static 'bower_components/bootstrap/dist/css/bootstrap.min.css' %}">
+		<!-- Font Awesome -->
+		<link rel="stylesheet" href="{% static 'bower_components/font-awesome/css/font-awesome.min.css' %}">
+		<!-- Ionicons -->
+		<link rel="stylesheet" href="{% static 'bower_components/Ionicons/css/ionicons.min.css' %}">
+		<!-- Theme style -->
+		<link rel="stylesheet" href="{% static 'dist/css/AdminLTE.min.css' %}">
+		<!-- AdminLTE Skins. Choose a skin from the css/skins
+		folder instead of downloading all of them to reduce the load. -->
+		<link rel="stylesheet" href="{% static 'dist/css/skins/_all-skins.min.css' %} ">
+		<link rel="stylesheet"
+		href="{% static 'bower_components/bootstrap-datepicker/dist/css/bootstrap-datepicker.min.css' %}">
+		<link rel="stylesheet" href="{% static 'bower_components/bootstrap-daterangepicker/daterangepicker.css' %}">
+		<link rel="stylesheet" href="{% static 'bower_components/datatables.net-bs/css/dataTables.bootstrap.min.css' %} ">
+		<!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
+		<!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
+		<!--[if lt IE 9]>
+			<script src="https://oss.maxcdn.com/html5shiv/3.7.3/html5shiv.min.js"></script>
+			<script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
+		<![endif]-->
+		<!-- Google Font -->
+		<link rel="stylesheet"
+		href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,600,700,300italic,400italic,600italic">
+	</head>
+
+<form method="POST" id="personForm" action="" data-lab-url="{% url 'principal_inv' %}"
+data-lab1-url="{% url 'co_principal_inv' %}" novalidate>
+
+    <br>
+    <section class="content">
+        <div class="row">
+            <div class="col-xs-12">
+                <div class="box box-primary">
+                    <div class="box-header with-border">
+                        <h3 class="box-title">View record</h3>
+					</div>
+                    <div class="box-body">
+                        <div class="row ">
+                            <div class="col-xs-6 id_sample_source_0">
+                                <label class="col-md font-weight-bolder text-dark text-left">Title</label>
+                                {{form1.title}}
+                                {{form1.title.errors}}
+							</div>
+                            <div class="col-xs-6 id_sample_source_0 id_tick_other">
+                                <label class="col-md font-weight-bolder text-dark text-left">File number</label>
+                                {{form1.file_number}}
+                                {{form1.file_number.errors}}
+							</div>
+						</div>
+                        <br>
+                        <div class="row">
+                            <div class="col-xs-6">
+                                <label class="col-md font-weight-bolder text-dark text-left">Funding agency</label>
+                                {{form1.funding_agency}}
+                                {{form1.funding_agency.errors}}
+							</div>
+                            <div class="col-xs-6">
+                                <label class="col-md font-weight-bolder text-dark text-left">Start date</label>
+                                {{form1.start_date}}
+                                {{form1.start_date.errors}}
+							</div>
+						</div>
+                        <br>
+                        <div class="row">
+                            <div class="col-xs-6">
+                                <label class="col-md font-weight-bolder text-dark text-left">End Date</label>
+                                {{form1.end_date}}
+                                {{form1.end_date.errors}}
+							</div>
+                            <div class="col-xs-6">
+                                <label class="col-md font-weight-bolder text-dark text-left">Duration
+								{{form1.duration.label}}</label>
+                                {{form1.duration}}
+                                {{form1.duration.errors}}
+							</div>
+						</div>
+                        <br>
+                        <div class="row">
+                            <div class="col-xs-6">
+                                <label class="col-md font-weight-bolder text-dark text-left">Disease category</label>
+                                {{form1.disease_category}}
+                                {{form1.disease_category.errors}}
+                                <br>
+
+							</div>
+                            <div class="col-xs-6">
+                                <label class="col-md font-weight-bolder text-dark text-left">Type of study</label>
+                                {{form1.type_study}}
+                                {{form1.type_study.errors}}
+							</div>
+						</div>
+                        <br>
+                        <div class="row">
+                            <div class="col-xs-6">
+                                <label class="col-md font-weight-bolder text-dark text-left">Type of data</label>
+                                {{form1.type_date}}
+                                {{form1.type_date.errors}}
+							</div>
+                            <div class="col-xs-6">
+                                <label class="col-md font-weight-bolder text-dark text-left">Aims of objective</label>
+                                {{form1.aims_objective}}
+                                {{form1.aims_objective.errors}}
+							</div>
+						</div>
+                        <br>
+                        <div class="row">
+                            <div class="col-xs-6">
+                                <label class="col-md font-weight-bolder text-dark text-left">Keyword</label>
+                                {{form1.keyword}}
+                                {{form1.keyword.errors}}
+							</div>
+                            <div class="col-xs-6">
+                                <label class="col-md font-weight-bolder text-dark text-left">Description</label>
+                                {{form1.description}}
+                                {{form1.description.errors}}
+							</div>
+						</div>
+                        <br>
+						<div class="row">
+                            <div class="col-xs-6">
+                                <label class="col-md font-weight-bolder text-dark text-left">Total Sanctioned budget</label>
+                                {{form1.total_sanction_budget}}
+                                {{form1.total_sanction_budget.errors}}
+							</div>
+
+						</div>
+                        <br>
+						<hr style="border-width: 5px; border-top-color: rgb(217, 37, 80);">
+                        <div class="row">
+                            <div class="col-xs-6 id_sample_source_0 ">
+                                <label class="col-md font-weight-bolder text-dark text-left">Principle Investigator</label>
+                                {{form1.principal_inv}}
+                                {{form1.principal_inv.errors}}
+								<br>
+
+							</div>
+                            <!--                            <p id="demo"></p>-->
+						</div>
+
+                        <hr style="border-width: 5px; border-top-color: rgb(217, 37, 80);">
+
+
+                        <div id="pet_form3">
+                            {% for form in formset1 %}
+
+                            <div class="image-form2 ">
+                                <div class="row ">
+                                    <div class="col-xs-6 ">
+                                        <label class="col-md font-weight-bolder text-dark text-left">CoPrincipal Investigator</label>
+                                        {{form.coinv}}
+                                        {{form.coinv.errors}}
+									</div>
+								</div>
+
+
+                                <hr style="border-width: 5px; border-top-color: rgb(217, 37, 80);">
+							</div>
+                            {% endfor %}
+
+						</div>
+					</div>
+				</div>
+			</div>
+            <br>
+
+            <br>
+		</div>
+        <!-- /.modal -->
+	</section>
+</form>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>

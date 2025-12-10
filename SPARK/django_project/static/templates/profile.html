@@ -1,0 +1,196 @@
+{%  extends 'main.html' %}
+{% block content %}
+{% load static %}
+{% load extra %}
+{% load custom_tags %}
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<body>
+	<section class="content">
+    <div class="row">
+        <div class="col-xs-12">
+            <div class="box box-primary">
+                <div class="box-header">
+<!--                    <h3 class="box-title">Total  Record</h3>-->
+                </div>
+                <div class="box-body">
+	<br>
+	{% if prof1 == 0%}
+	{% else %}
+	<center>  <a class="btn btn-primary" href="{% url 'update_profile' prof.id %}">Edit Profile</a>
+		<a class="btn btn-warning" href="{% url 'add_CHC_PHC'  %}">Add CHC/PHC</a>
+	<a class="btn btn-success" href="{% url 'add_hospital'  %}">Add Hospital</a></center>
+	<!--  <a class="btn btn-success" href="{% url 'add_stock'  %}">Add stock</a>-->
+	{% endif %}
+	<form action="" class="post-form" method="POST">
+		{% csrf_token %}
+		<div class="container">
+			<br>
+			<br>
+			&nbsp &nbsp {{prof.media}}
+			<!--    &nbsp &nbsp {{prof.user}}-->
+			<!-- <div class="row"> -->
+			<div class="container" >
+				<br>
+				<div class="row">
+					<div class="col-md-6">
+						<label class="col-sm font-weight-bolder text-dark text-left">Name of the Principal Investigator</label>
+						<!-- <div class="col-md-6"> -->
+							&nbsp &nbsp {{prof.principal_invest_name|default_if_none:""}}
+						<!-- </div> -->
+					</div>
+					<div class="col-md-6">
+						<label class="col-sm font-weight-bolder text-dark text-left">Department name</label>
+						<!-- <div class="col-md-6"> -->
+							&nbsp &nbsp {{prof.dept_name|default_if_none:""}}
+						<!-- </div> -->
+					</div>
+				</div>
+
+				<div class="row">
+					<div class="col-md-6">
+						<label class="col-sm font-weight-bolder text-dark text-left">Name of institute</label>
+						<!-- <div class="col-md-6"> -->
+							&nbsp &nbsp {{prof.institute_name|default_if_none:""}}
+						<!-- </div> -->
+					</div>
+				</div>
+
+				<div class="row">
+					<div class="col-md-6">
+						<label class="col-sm font-weight-bolder text-dark text-left">E-mail</label>
+						<!-- <div class="col-md-6"> -->
+							&nbsp &nbsp {{prof.email|default_if_none:""}}
+						<!-- </div> -->
+					</div>
+					<div class="col-md-6">
+						<label class="col-sm font-weight-bolder text-dark text-left">Mobile</label>
+						<!-- <div class="col-md-6"> -->
+							&nbsp &nbsp {{prof.mobile|default_if_none:""}}
+						<!-- </div> -->
+					</div>
+				</div>
+
+				<div class="row">
+					<div class="col-md-6">
+						<label class="col-sm font-weight-bolder text-dark text-left">Staff detail</label>
+						<!-- <div class="col-md-6"> -->
+							&nbsp &nbsp {{prof.staff_det1|default_if_none:""}}
+						<!-- </div> -->
+					</div>
+					<div class="col-md-6">
+						<label class="col-sm font-weight-bolder text-dark text-left">Date of joining</label>
+						<!-- <div class="col-md-6"> -->
+							&nbsp &nbsp {{prof.staff_det1_date|default_if_none:""}}
+						<!-- </div> -->
+					</div>
+				</div>
+
+				<div class="row">
+					<div class="col-md-6">
+						<label class="col-sm font-weight-bolder text-dark text-left">Staff detail</label>
+						<!-- <div class="col-md-6"> -->
+							&nbsp &nbsp {{prof.staff_det2|default_if_none:""}}
+						<!-- </div> -->
+					</div>
+					<div class="col-md-6">
+						<label class="col-sm font-weight-bolder text-dark text-left">Date of joining</label>
+						<!-- <div class="col-md-6"> -->
+							&nbsp &nbsp {{prof.staff_det2_date|default_if_none:""}}
+						<!-- </div> -->
+					</div>
+				</div>
+
+				<div class="row">
+					<div class="col-md-6">
+						<label class="col-sm font-weight-bolder text-dark text-left">Address</label>
+						<!-- <div class="col-md-6"> -->
+							&nbsp &nbsp {{prof.address|default_if_none:""}}
+						<!-- </div> -->
+					</div>
+				</div>
+
+				<div class="row">
+					<div class="col-md-6">
+						<label class="col-sm font-weight-bolder text-dark text-left">State</label>
+						<!-- <div class="col-md-6"> -->
+							&nbsp &nbsp {{prof.state|default_if_none:""}}
+						<!-- </div> -->
+					</div>
+					<div class="col-md-6">
+						<label class="col-sm font-weight-bolder text-dark text-left">District</label>
+						<!-- <div class="col-md-6"> -->
+							&nbsp &nbsp {{prof.district|default_if_none:""}}
+						<!-- </div> -->
+					</div>
+				</div>
+
+				<div class="row">
+					<div class="col-md-6">
+						<label class="col-sm font-weight-bolder text-dark text-left">Fund recieve date</label>
+						<!-- <div class="col-md-6"> -->
+							&nbsp &nbsp {{prof.fund_recieve_date|default_if_none:""}}
+						<!-- </div> -->
+					</div>
+					<div class="col-md-6">
+						<label class="col-sm font-weight-bolder text-dark text-left">Institutional Ethical Clearance</label>
+						<!-- <div class="col-md-6"> -->
+							&nbsp &nbsp {{prof.iec_clearance|default_if_none:""}}
+						<!-- </div> -->
+					</div>
+				</div>
+				<div class="id_iec_clearance">
+					<div class="row">
+						<div class="col-md-6">
+							<label class="col-sm font-weight-bolder text-dark text-left">Upload file</label>
+							<!-- <div class="col-md-6"> -->
+								&nbsp &nbsp {{prof.upload_clearance|default_if_none:""}}
+							<!-- </div> -->
+						</div>
+						<div class="col-md-6">
+							<label class="col-sm font-weight-bolder text-dark text-left">If no when</label>
+							<!-- <div class="col-md-6"> -->
+								&nbsp &nbsp {{prof.no_when|default_if_none:""}}
+							<!-- </div> -->
+						</div>
+					</div>
+				</div>
+				<br>
+			</div>
+			<br>
+		</div>
+	</form>
+	<div class="container">
+        <h3>Name of CHC/PHC</h3>
+        <br>
+        <div class="container">
+            &nbsp &nbsp {{ formset1.management_form }}
+			{% for i in formset1 %}
+			<ul>
+				<li>&nbsp &nbsp {{i}}</li>
+			</ul>
+			{% endfor %}
+		</div>
+	</div>
+    <br>
+    <div class="container">
+        <h3>Name of Hospital</h3>
+        <br>
+        <div class="container">
+			{% for i in formset2 %}
+			<ul>
+				<li>&nbsp &nbsp {{i}}</li>
+			</ul>
+			{% endfor %}
+		</div>
+	</div>
+	       </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+</body>
+{% endblock %}

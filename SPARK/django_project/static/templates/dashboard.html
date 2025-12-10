@@ -1,0 +1,208 @@
+{%  extends 'main.html' %}
+{% block content %}
+{% load custom_tags %}
+
+<br>
+
+<br>
+
+{% if request.user|has_group:"superuser" %}
+<div id="layoutAuthentication_content">
+  <main>
+    <div class="container">
+
+      <div class="row">
+
+        <div class="col-md">
+          <div class="card card-body bg-info">
+            <h5>Total Women Researcher</h5>
+            <hr>
+            <h1 style="text-align: center;padding: 10px">{{total1}}</h1>
+          </div>
+        </div>
+
+        <div class="col-md">
+          <div class="card card-body bg-warning">
+            <h5>Total Women Researcher (Regular Scientist)</h5>
+            <hr>
+            <h1 style="text-align: center;padding: 10px">{{total_reg1}}</h1>
+          </div>
+        </div>
+      </div>
+
+      <hr>
+      <div class="row">
+
+        <div class="col-md">
+          <div class="card card-body bg-secondary ">
+            <h5>Total Women Researcher (Project Scientist)</h5>
+            <hr>
+            <h1 style="text-align: center;padding: 10px">{{total_prj1}}</h1>
+          </div>
+        </div>
+
+        <div class="col-md">
+          <div class="card card-body  bg-success">
+            <h5>Total Women Researcher (Scheme)</h5>
+            <hr>
+            <h1 style="text-align: center;padding: 10px">{{total_scheme1}}</h1>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+</div>
+<br>
+
+{% elif request.user|has_group:"Head_institute" %}
+<div id="layoutAuthentication_content">
+  <main>
+    <div class="container">
+
+      <div class="row">
+
+        <div class="col-md">
+          <div class="card card-body bg-info">
+            <h5>Total Women Researcher</h5>
+            <hr>
+            <h1 style="text-align: center;padding: 10px">{{total}}</h1>
+          </div>
+        </div>
+
+        <div class="col-md">
+          <div class="card card-body bg-warning">
+            <h5>Total Women Researcher (Regular Scientist)</h5>
+            <hr>
+            <h1 style="text-align: center;padding: 10px">{{total_reg}}</h1>
+          </div>
+        </div>
+      </div>
+
+      <hr>
+      <div class="row">
+
+        <div class="col-md">
+          <div class="card card-body bg-secondary ">
+            <h5>Total Women Researcher (Project Scientist)</h5>
+            <hr>
+            <h1 style="text-align: center;padding: 10px">{{total_prj}}</h1>
+          </div>
+        </div>
+
+        <div class="col-md">
+          <div class="card card-body  bg-success">
+            <h5>Total Women Researcher (Scheme)</h5>
+            <hr>
+            <h1 style="text-align: center;padding: 10px">{{total_scheme}}</h1>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+</div>
+<br>
+{% elif request.user|has_group:"secretary" %}
+<div id="layoutAuthentication_content">
+  <main>
+    <div class="container">
+
+      <div class="row">
+
+        <div class="col-md">
+          <div class="card card-body bg-info">
+            <h5>Total Women Researcher</h5>
+            <hr>
+            <h1 style="text-align: center;padding: 10px">{{total1}}</h1>
+          </div>
+        </div>
+
+        <div class="col-md">
+          <div class="card card-body bg-warning">
+            <h5>Total Women Researcher (Regular Scientist)</h5>
+            <hr>
+            <h1 style="text-align: center;padding: 10px">{{total_reg1}}</h1>
+          </div>
+        </div>
+      </div>
+
+      <hr>
+      <div class="row">
+
+        <div class="col-md">
+          <div class="card card-body bg-secondary ">
+            <h5>Total Women Researcher (Project Scientist)</h5>
+            <hr>
+            <h1 style="text-align: center;padding: 10px">{{total_prj1}}</h1>
+          </div>
+        </div>
+
+        <div class="col-md">
+          <div class="card card-body  bg-success">
+            <h5>Total Women Researcher (Scheme)</h5>
+            <hr>
+            <h1 style="text-align: center;padding: 10px">{{total_scheme1}}</h1>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+</div>
+<br>
+{% else %}
+<div id="layoutAuthentication_content">
+  <main>
+    <div class="container">
+
+      <div class="row">
+
+        <div class="col-md">
+          <div class="card card-body bg-info">
+            <h5>Total Women Researcher</h5>
+            <hr>
+            <h1 style="text-align: center;padding: 10px">{{total}}</h1>
+          </div>
+        </div>
+
+        <div class="col-md">
+          <div class="card card-body bg-warning">
+            <h5>Total Women Researcher (Regular Scientist)</h5>
+            <hr>
+            <h1 style="text-align: center;padding: 10px">{{total_reg}}</h1>
+          </div>
+        </div>
+      </div>
+
+      <hr>
+      <div class="row">
+
+        <div class="col-md">
+          <div class="card card-body bg-secondary ">
+            <h5>Total Women Researcher (Project Scientist)</h5>
+            <hr>
+            <h1 style="text-align: center;padding: 10px">{{total_prj}}</h1>
+          </div>
+        </div>
+
+        <div class="col-md">
+          <div class="card card-body  bg-success">
+            <h5>Total Women Researcher (Scheme)</h5>
+            <hr>
+            <h1 style="text-align: center;padding: 10px">{{total_scheme}}</h1>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+</div>
+<br>
+{% endif %}
+{% endblock %}
+

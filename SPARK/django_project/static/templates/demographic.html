@@ -1,0 +1,2202 @@
+{%  extends 'main.html' %} {% load static %} {% block content %} {% load extra %}
+<!--<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>-->
+<style>
+	ul,li {
+	list-style-type: none;
+	list-style-position: outside;
+	margin: 4;
+	padding: 0;
+	}
+</style>
+<form method="POST" data-district-url="" data-phc-url=""
+data-districtone-url="{% url 'load_district' %}" data-districttwo-url="{% url 'load_district' %}"
+id="personForm" action="">
+    {% csrf_token %}
+    {% if form1.errors %}
+    {% for field in form1 %}
+    {% for error in field.errors %}
+    <div class="alert alert-danger">
+        <strong>{{field.label}} --------- {{ error|escape }}</strong>
+    </div>
+    {% endfor %}
+    {% endfor %}
+    {% endif %}
+    <br>
+    <div class="box-body">
+        <div class="box-group" id="accordion">
+            <!---- box start ----->
+            <div class="box box-info box-solid">
+                <div class="box-header with-border">
+                    <h3 class="box-title">FACTORS</h3>
+                    <div class="box-tools pull-right">
+                        <button type="button" class="btn btn-box-tool" data-widget="collapse"><i
+                            class="fa fa-minus"></i>
+                        </button>
+                    </div>
+                    <!-- /.box-tools -->
+                </div>
+                <!-- /.box-header -->
+                <div class="box-body" style="">
+                    <div class="row ">
+                        <div class="col-md-3">
+                            <label class="col-md font-weight-bolder text-dark text-left">Precipitating Factors</label>
+                            {{form1.PF}}
+                        </div>
+                        <div class="col-md-3">
+                            <label class="col-md font-weight-bolder text-dark text-left">Maintaining Factors</label>
+                            {{form1.MF}}
+                        </div>
+                        <div class="col-md-3">
+                            <label class="col-md font-weight-bolder text-dark text-left" for="id_tick_other">Aggravating
+                            Factors</label>
+                            {{form1.AF}}
+                        </div>
+                        <div class="col-md-3">
+                            <label class="col-md font-weight-bolder text-dark text-left" for="id_tick_other">Aggravating
+                            Factors</label>
+                            {{form1.ProtectingF}}
+                        </div>
+                    </div>
+                    <br>
+                    <br>
+                </div>
+                <!-- /.box-body -->
+            </div>
+            <!---- box end ----->
+        </div>
+    </div>
+    <!---- box start ----->
+    <div class="box box-info box-solid">
+        <div class="box-header with-border">
+            <h3 class="box-title">TREATMENT HISTORY OF CURRENT ILLNESS</h3>
+            <div class="box-tools pull-right">
+                <button type="button" class="btn btn-box-tool" data-widget="collapse"><i
+                    class="fa fa-minus"></i>
+                </button>
+            </div>
+            <!-- /.box-tools -->
+        </div>
+        <!-- /.box-header -->
+        <div class="box-body" style="">
+            <div class="row ">
+                <div class="col-md-3">
+                    <label class="col-md font-weight-bolder text-dark text-left">Is this your 1st
+                    Consultation </label>
+                </div>
+            </div>
+            <div class="row ">
+                <div class="col-md-3">
+                    <label class="col-md font-weight-bolder text-dark text-left">If NO, please provide the
+                    details of previous consultations </label>
+                </div>
+            </div>
+            <div class="row ">
+                <div class="col-md-3">
+                    <label class="col-md font-weight-bolder text-dark text-left">Nature of Consultation</label>
+                </div>
+                <div class="col-md-3">
+                    <label class="col-md font-weight-bolder text-dark text-left">Treatment protocol</label>
+                </div>
+                <div class="col-md-3">
+                    <label class="col-md font-weight-bolder text-dark text-left" for="id_tick_other">Response to
+                    treatment</label>
+                </div>
+                <div class="col-md-3">
+                    <label class="col-md font-weight-bolder text-dark text-left" for="id_tick_other">Reason for
+                    Discontinuation</label>
+                </div>
+            </div>
+            <br>
+            <div class="row ">
+                <div class="col-md-3">
+                    <label class="col-md font-weight-bolder text-dark text-left">Psychiatrist</label>
+                </div>
+                <div class="col-md-3">
+                    <label class="col-md font-weight-bolder text-dark text-left"></label>
+                    {{form1.Psychiatrist_Treatmentprotocol|addclass:'form-control'}}
+                </div>
+                <div class="col-md-3">
+                    <label class="col-md font-weight-bolder text-dark text-left" for="id_tick_other"></label>
+                    {{form1.Psychiatrist_Responsetotreatment|addclass:'form-control'}}
+                </div>
+                <div class="col-md-3">
+                    <label class="col-md font-weight-bolder text-dark text-left" for="id_tick_other"></label>
+                    {{form1.Psychiatrist_ReasonforDiscontinuation|addclass:'form-control'}}
+                </div>
+            </div>
+            <br>
+            <div class="row ">
+                <div class="col-md-3">
+                    <label class="col-md font-weight-bolder text-dark text-left">Clinical Psychologist</label>
+                </div>
+                <div class="col-md-3">
+                    <label class="col-md font-weight-bolder text-dark text-left"></label>
+                    {{form1.ClinicalPsychologist_Treatmentprotocol|addclass:'form-control'}}
+                </div>
+                <div class="col-md-3">
+                    <label class="col-md font-weight-bolder text-dark text-left" for="id_tick_other"></label>
+                    {{form1.ClinicalPsychologist_Responsetotreatment|addclass:'form-control'}}
+                </div>
+                <div class="col-md-3">
+                    <label class="col-md font-weight-bolder text-dark text-left" for="id_tick_other"></label>
+                    {{form1.ClinicalPsychologist_ReasonforDiscontinuation|addclass:'form-control'}}
+                </div>
+            </div>
+            <br>
+            <div class="row ">
+                <div class="col-md-3">
+                    <label class="col-md font-weight-bolder text-dark text-left">Counselor</label>
+                </div>
+                <div class="col-md-3">
+                    <label class="col-md font-weight-bolder text-dark text-left"></label>
+                    {{form1.Counselor_Treatmentprotocol|addclass:'form-control'}}
+                </div>
+                <div class="col-md-3">
+                    <label class="col-md font-weight-bolder text-dark text-left" for="id_tick_other"></label>
+                    {{form1.Counselor_Responsetotreatment|addclass:'form-control'}}
+                </div>
+                <div class="col-md-3">
+                    <label class="col-md font-weight-bolder text-dark text-left" for="id_tick_other"></label>
+                    {{form1.Counselor_ReasonforDiscontinuation|addclass:'form-control'}}
+                </div>
+            </div>
+            <br>
+            <div class="row ">
+                <div class="col-md-3">
+                    <label class="col-md font-weight-bolder text-dark text-left">Other Medical Professional
+                    (pediatrician/Neurologist etc)</label>
+                </div>
+                <div class="col-md-3">
+                    <label class="col-md font-weight-bolder text-dark text-left"></label>
+                    {{form1.OtherMedicalProfessional_Treatmentprotocol|addclass:'form-control'}}
+                </div>
+                <div class="col-md-3">
+                    <label class="col-md font-weight-bolder text-dark text-left" for="id_tick_other"></label>
+                    {{form1.OtherMedicalProfessional_Responsetotreatment|addclass:'form-control'}}
+                </div>
+                <div class="col-md-3">
+                    <label class="col-md font-weight-bolder text-dark text-left" for="id_tick_other"></label>
+                    {{form1.OtherMedicalProfessional_ReasonforDiscontinuation|addclass:'form-control'}}
+                </div>
+            </div>
+            <br>
+            <div class="row ">
+                <div class="col-md-3">
+                    <label class="col-md font-weight-bolder text-dark text-left">Faith Healers</label>
+                </div>
+                <div class="col-md-3">
+                    <label class="col-md font-weight-bolder text-dark text-left"></label>
+                    {{form1.FaithHealers_Treatmentprotocol|addclass:'form-control'}}
+                </div>
+                <div class="col-md-3">
+                    <label class="col-md font-weight-bolder text-dark text-left" for="id_tick_other"></label>
+                    {{form1.FaithHealers_Responsetotreatment|addclass:'form-control'}}
+                </div>
+                <div class="col-md-3">
+                    <label class="col-md font-weight-bolder text-dark text-left" for="id_tick_other"></label>
+                    {{form1.FaithHealers_ReasonforDiscontinuation|addclass:'form-control'}}
+                </div>
+            </div>
+            <br>
+            <div class="row ">
+                <div class="col-md-3">
+                    <label class="col-md font-weight-bolder text-dark text-left">Homeopathy</label>
+                </div>
+                <div class="col-md-3">
+                    <label class="col-md font-weight-bolder text-dark text-left"></label>
+                    {{form1.Homeopathy_Treatmentprotocol|addclass:'form-control'}}
+                </div>
+                <div class="col-md-3">
+                    <label class="col-md font-weight-bolder text-dark text-left" for="id_tick_other"></label>
+                    {{form1.Homeopathy_Responsetotreatment|addclass:'form-control'}}
+                </div>
+                <div class="col-md-3">
+                    <label class="col-md font-weight-bolder text-dark text-left" for="id_tick_other"></label>
+                    {{form1.Homeopathy_ReasonforDiscontinuation|addclass:'form-control'}}
+                </div>
+            </div>
+            <br>
+            <div class="row ">
+                <div class="col-md-3">
+                    <label class="col-md font-weight-bolder text-dark text-left">Ayurvedic</label>
+                </div>
+                <div class="col-md-3">
+                    <label class="col-md font-weight-bolder text-dark text-left"></label>
+                    {{form1.Ayurvedic_Treatmentprotocol|addclass:'form-control'}}
+                </div>
+                <div class="col-md-3">
+                    <label class="col-md font-weight-bolder text-dark text-left" for="id_tick_other"></label>
+                    {{form1.Ayurvedic_Responsetotreatment|addclass:'form-control'}}
+                </div>
+                <div class="col-md-3">
+                    <label class="col-md font-weight-bolder text-dark text-left" for="id_tick_other"></label>
+                    {{form1.Ayurvedic_ReasonforDiscontinuation|addclass:'form-control'}}
+                </div>
+            </div>
+            <br>
+            <div class="row ">
+                <div class="col-md-3">
+                    <label class="col-md font-weight-bolder text-dark text-left">Others</label>
+                </div>
+                <div class="col-md-3">
+                    <label class="col-md font-weight-bolder text-dark text-left"></label>
+                    {{form1.Others_Treatmentprotocol|addclass:'form-control'}}
+                </div>
+                <div class="col-md-3">
+                    <label class="col-md font-weight-bolder text-dark text-left" for="id_tick_other"></label>
+                    {{form1.Others_Responsetotreatment|addclass:'form-control'}}
+                </div>
+                <div class="col-md-3">
+                    <label class="col-md font-weight-bolder text-dark text-left" for="id_tick_other"></label>
+                    {{form1.Others_ReasonforDiscontinuation|addclass:'form-control'}}
+                </div>
+            </div>
+            <br>
+        </div>
+        <!-- /.box-body -->
+    </div>
+    <!---- box end ----->
+    <!---- box start ----->
+    <div class="box box-info box-solid">
+        <div class="box-header with-border">
+            <h3 class="box-title">NEGATIVE HISTORY/ COMORBIDITY</h3>
+            <div class="box-tools pull-right">
+                <button type="button" class="btn btn-box-tool" data-widget="collapse"><i
+                    class="fa fa-minus"></i>
+                </button>
+            </div>
+            <!-- /.box-tools -->
+        </div>
+        <!-- /.box-header -->
+        <div class="box-body" style="">
+            <div class="box-group" id="accordion">
+                <div class="panel box box-primary">
+                    <div class="box-header with-border">
+                        <h4 class="box-title">
+                            <a data-toggle="collapse" data-parent="#accordion" href="#collapseOne" aria-expanded="false" class="collapsed">
+                                ORGANIC CONDITIONS
+                            </a>
+                        </h4>
+                    </div>
+                    <div id="collapseOne" class="panel-collapse collapse" aria-expanded="false" style="height: 0px;">
+                        <div class="box-body">
+                            <div class="row ">
+                                <div class="col-md-3">
+                                    <label class="col-sm font-weight-bolder text-dark text-left">1. High Fever</label>
+                                    {{form2.organic_conditions_1|addclass:'form-control'}}
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="col-sm font-weight-bolder text-dark text-left">2. Clouding of
+                                    Consciousness</label>
+                                    {{form2.organic_conditions_2|addclass:'form-control'}}
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="col-sm font-weight-bolder text-dark text-left" for="id_tick_other">3. Loss of
+                                    Consciousness</label>
+                                    {{form2.organic_conditions_3|addclass:'form-control'}}
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="col-sm font-weight-bolder text-dark text-left" for="id_tick_other">4.
+                                    Seizures</label>
+                                    {{form2.organic_conditions_4|addclass:'form-control'}}
+                                </div>
+                            </div>
+                            <div class="row ">
+                                <div class="col-md-3">
+                                    <label class="col-sm font-weight-bolder text-dark text-left" for="id_tick_other">5. Head
+                                    Injury</label>
+                                    {{form2.organic_conditions_5|addclass:'form-control'}}
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="col-sm font-weight-bolder text-dark text-left" for="id_tick_other">6. Alcohol
+                                    or Drug Abuse/Dependence</label>
+                                    {{form2.organic_conditions_6|addclass:'form-control'}}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- end of organic condition -->
+                <div class="panel box box-danger">
+                    <div class="box-header with-border">
+                        <h4 class="box-title">
+                            <a data-toggle="collapse" data-parent="#accordion" href="#collapseTwo" class="collapsed" aria-expanded="false">
+                                PERVASIVE DEVELOMENTAL DISORDER
+                            </a>
+                        </h4>
+                    </div>
+                    <div id="collapseTwo" class="panel-collapse collapse" aria-expanded="false" style="height: 0px;">
+                        <div class="box-body">
+                            <div class="row ">
+                                <div class="col-md-3">
+                                    <label class="col-sm font-weight-bolder text-dark text-left">1. Avoids looking at others in
+                                    the eye? </label>
+                                    {{form2.pervasive_developmental_disorder_1|addclass:'form-control'}}
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="col-sm font-weight-bolder text-dark text-left">2. Does not usually respond
+                                    when people talk to him/her?</label>
+                                    {{form2.pervasive_developmental_disorder_2|addclass:'form-control'}}
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="col-sm font-weight-bolder text-dark text-left" for="id_tick_other">3. Has
+                                    difficulty in making friends with other children?</label>
+                                    {{form2.pervasive_developmental_disorder_3|addclass:'form-control'}}
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="col-sm font-weight-bolder text-dark text-left" for="id_tick_other">4. Child
+                                    does not show much interest in toys or plays much with toys?</label>
+                                    {{form2.pervasive_developmental_disorder_4|addclass:'form-control'}}
+                                </div>
+                            </div>
+                            <div class="row ">
+                                <div class="col-md-3">
+                                    <label class="col-sm font-weight-bolder text-dark text-left" for="id_tick_other">5. Child
+                                    shows little affection towards parents or towards other familiar people? </label>
+                                    {{form2.pervasive_developmental_disorder_5|addclass:'form-control'}}
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="col-sm font-weight-bolder text-dark text-left" for="id_tick_other">6. Child
+                                    shows little interest in things around him/her? </label>
+                                    {{form2.pervasive_developmental_disorder_6|addclass:'form-control'}}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- End of PERVASIVE DEVELOMENTAL DISORDER-->
+                <div class="panel box box-success">
+                    <div class="box-header with-border">
+                        <h4 class="box-title">
+                            <a data-toggle="collapse" data-parent="#accordion" href="#collapseThree" class="collapsed" aria-expanded="false">
+                                ACADEMIC PROBLEMS
+                            </a>
+                        </h4>
+                    </div>
+                    <div id="collapseThree" class="panel-collapse collapse" aria-expanded="false">
+                        <div class="box-body">
+                            <div class="row ">
+                                <div class="col-md-3">
+                                    <label class="col-sm font-weight-bolder text-dark text-left">1. Overall academic functioning
+                                    is lower than his/her age level? </label>
+                                    {{form2.academic_problems_1|addclass:'form-control'}}
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="col-sm font-weight-bolder text-dark text-left">2. Has difficulty in
+                                    comprehending what he/she reads? </label>
+                                    {{form2.academic_problems_2|addclass:'form-control'}}
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="col-sm font-weight-bolder text-dark text-left" for="id_tick_other">3. Tends to
+                                    forget easily what he/she has learnt? </label>
+                                    {{form2.academic_problems_3|addclass:'form-control'}}
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="col-sm font-weight-bolder text-dark text-left" for="id_tick_other">4. Has
+                                    difficulty in completing class work or copying from the black-board? </label>
+                                    {{form2.academic_problems_4|addclass:'form-control'}}
+                                </div>
+                            </div>
+                            <div class="row ">
+                                <div class="col-md-3">
+                                    <label class="col-sm font-weight-bolder text-dark text-left">5. Makes too many spelling
+                                    errors while writing? </label>
+                                    {{form2.academic_problems_5|addclass:'form-control'}}
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="col-sm font-weight-bolder text-dark text-left">6. Has tendency to write
+                                    letters/numbers in reversal? </label>
+                                    {{form2.academic_problems_6|addclass:'form-control'}}
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="col-sm font-weight-bolder text-dark text-left">7. Tends to avoid
+                                    writing? </label>
+                                    {{form2.academic_problems_7|addclass:'form-control'}}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- End of  ACADEMIC PROBLEMS -->
+            <hr>
+            <div class="panel box box-primary">
+                <div class="box-header with-border">
+                    <h4 class="box-title">
+                        <a data-toggle="collapse" data-parent="#accordion" href="#collapsefour" aria-expanded="false" class="collapsed">
+                            ADHD ISSUES
+                        </a>
+                    </h4>
+                </div>
+                <div id="collapsefour" class="panel-collapse collapse" aria-expanded="false" style="height: 0px;">
+                    <div class="box-body">
+                        <div class="row ">
+                            <div class="col-md-3">
+                                <label class="col-sm font-weight-bolder text-dark text-left">1. Fail to finish things he/she
+                                has started? </label>
+                                {{form2.adhd_issues_1|addclass:'form-control'}}
+                            </div>
+                            <div class="col-md-3">
+                                <label class="col-sm font-weight-bolder text-dark text-left">2. Has difficulty in
+                                concentrating or in paying attention to any task/activity for long? </label>
+                                {{form2.adhd_issues_2|addclass:'form-control'}}
+                            </div>
+                            <div class="col-md-3">
+                                <label class="col-sm font-weight-bolder text-dark text-left" for="id_tick_other">3. Is
+                                restless, hyperactive, as in not being able to sit still? </label>
+                                {{form2.adhd_issues_3|addclass:'form-control'}}
+                            </div>
+                            <div class="col-md-3">
+                                <label class="col-sm font-weight-bolder text-dark text-left" for="id_tick_other">4. Tends to
+                                shift from one activity to another rather quickly? </label>
+                                {{form2.adhd_issues_4|addclass:'form-control'}}
+                            </div>
+                        </div>
+                        <div class="row ">
+                            <div class="col-md-3">
+                                <label class="col-sm font-weight-bolder text-dark text-left">5. Is impulsive or tends to act
+                                without thinking? </label>
+                                {{form2.adhd_issues_5|addclass:'form-control'}}
+                            </div>
+                            <div class="col-md-3">
+                                <label class="col-sm font-weight-bolder text-dark text-left">6. Tends to get hurt a lot/is
+                                accident-prone? </label>
+                                {{form2.adhd_issues_6|addclass:'form-control'}}
+                            </div>
+                            <div class="col-md-3">
+                                <label class="col-sm font-weight-bolder text-dark text-left">7. Movements poorly coordinated
+                                or clumsy? </label>
+                                {{form2.adhd_issues_7|addclass:'form-control'}}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- End of ADHD ISSUES -->
+            <div class="panel box box-danger">
+                <div class="box-header with-border">
+                    <h4 class="box-title">
+                        <a data-toggle="collapse" data-parent="#accordion" href="#collapseFive" class="collapsed" aria-expanded="false">
+                            OPPOSITIONAL DEFIANT DISORDER
+                        </a>
+                    </h4>
+                </div>
+                <div class="row ">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">1. Is disobedient/ argues a
+                        lot? </label>
+                        {{form2.oppositional_defiant_disorder_1|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">2. Has frequent anger
+                        outbursts, throws frequent temper tantrums? </label>
+                        {{form2.oppositional_defiant_disorder_2|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left" for="id_tick_other">3. Is
+                        irritable, sulks a lot, and is stubborn / uncooperative? </label>
+                        {{form2.oppositional_defiant_disorder_3|addclass:'form-control'}}
+                    </div>
+                </div>
+                <hr>
+                <div class="row ">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">AGGRESSIVE & RULE-BREAKING
+                        BEHVIOUR </label>
+                    </div>
+                </div>
+                <div class="row ">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">1. Tends to destroy toys/things
+                        belonging to his/her family or other children? </label>
+                        {{form2.aggressive_behaviour_1|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">2. Does not seem to feel guilty
+                        after misbehaving? </label>
+                        {{form2.aggressive_behaviour_2|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left" for="id_tick_other">3. Hits
+                        others, bullies or uses abusive language? </label>
+                        {{form2.aggressive_behaviour_3|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left" for="id_tick_other">4. Gets
+                        into frequent fights with other children or individuals? </label>
+                        {{form2.aggressive_behaviour_4|addclass:'form-control'}}
+                    </div>
+                </div>
+                <div class="row ">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">5. Tends to lie, steal, and
+                        cheat? </label>
+                        {{form2.aggressive_behaviour_5|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">6. Prefers being with older
+                        kids? </label>
+                        {{form2.aggressive_behaviour_6|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left" for="id_tick_other">7.
+                        Punishment has not been able to change his/her behavior? </label>
+                        {{form2.aggressive_behaviour_7|addclass:'form-control'}}
+                    </div>
+                </div>
+                <hr>
+                <div class="row ">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">ANGER </label>
+                    </div>
+                </div>
+                <div class="row ">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">1. Feeling more irritated,
+                        grouchy, angry than usual </label>
+                        {{form2.anger_1|addclass:'form-control'}}
+                    </div>
+                </div>
+                <div class="row ">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">SOMATIC PROBLEMS </label>
+                    </div>
+                </div>
+                <div class="row ">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">1. Gets nightmares? </label>
+                        {{form2.somantic_problems_1|addclass:'form-control'}}
+                    </div>
+                </div>
+                <div class="row ">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">2. Has any physical problems
+                        without any medical cause: </label>
+                        {{form2.somantic_problems_2|addclass:'form-control'}}
+                    </div>
+                </div>
+                <div class="row ">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">• Headaches </label>
+                        {{form2.somantic_problems_2_a|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">• Stomachaches </label>
+                        {{form2.somantic_problems_2_b|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">• Nausea, vomiting, throwing
+                        up </label>
+                        {{form2.somantic_problems_2_c|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">• Frequent fainting
+                        spells </label>
+                        {{form2.somantic_problems_2_d|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">• Others </label>
+                        {{form2.somantic_problems_2_e|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">Describe: </label>
+                        {{form2.somantic_problems_2_e_des|addclass:'form-control'}}
+                    </div>
+                </div>
+                <div class="row ">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">ANXIETY PROBLEMS </label>
+                    </div>
+                </div>
+                <div class="row ">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">1. (Child) gets too upset when
+                        separated from parents? </label>
+                        {{form2.anxiety_problems_1|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">2. Tends to cling to adults or
+                        is too dependent? </label>
+                        {{form2.anxiety_problems_2|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">3. (Child) does not want to
+                        sleep alone? </label>
+                        {{form2.anxiety_problems_3|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">4. Has excessive fear of
+                        certain animals, situations or places? </label>
+                        {{form2.anxiety_problems_4|addclass:'form-control'}}
+                    </div>
+                </div>
+                <div class="row ">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">5. Generally, feeling nervous,
+                        or on edge </label>
+                        {{form2.anxiety_problems_5|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">6. Generally, seems to worry a
+                        lot? </label>
+                        {{form2.anxiety_problems_6|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">7. Seems to panic for no good
+                        reason? </label>
+                        {{form2.anxiety_problems_7|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">8. Avoids situations that makes
+                        one anxious </label>
+                        {{form2.anxiety_problems_8|addclass:'form-control'}}
+                    </div>
+                </div>
+                <div class="row ">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">REPETITIVE THOUGHTS AND
+                        BEHAVIOUR </label>
+                    </div>
+                </div>
+                <div class="row ">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">1. Unpleasant thoughts, urges,
+                        or images that repeatedly enter your mind </label>
+                        {{form2.repetitive_thoughts_1|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">2. Feeling driven to perform
+                        certain behavior and mental acts over and over again </label>
+                        {{form2.repetitive_thoughts_2|addclass:'form-control'}}
+                    </div>
+                </div>
+                <div class="row ">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">AFFECTIVE PROBLEMS </label>
+                    </div>
+                </div>
+                <div class="row ">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">1. Little interest or pleasure
+                        in doing things previously found pleasurable </label>
+                        {{form2.affective_problems_1|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">2. Bursts into crying
+                        frequently? </label>
+                        {{form2.affective_problems_2|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">3. Has trouble getting to sleep
+                        or gets up tired after good night’s sleep? </label>
+                        {{form2.affective_problems_3|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">4. Seems to have restless sleep
+                        during night? </label>
+                        {{form2.affective_problems_4|addclass:'form-control'}}
+                    </div>
+                </div>
+                <div class="row ">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">5. Generally, seems to be
+                        lethargic/ underactive /over tired? </label>
+                        {{form2.affective_problems_5|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">6. Seems to be over eating or
+                        is not eating well? </label>
+                        {{form2.affective_problems_6|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">7. Seems to be irritable most
+                        of the time? </label>
+                        {{form2.affective_problems_7|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">8. Seems generally unhappy, sad
+                        or depressed? </label>
+                        {{form2.affective_problems_8|addclass:'form-control'}}
+                    </div>
+                </div>
+                <div class="row ">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">9. Feelings of hopelessness,
+                        helplessness and worthlessness </label>
+                        {{form2.affective_problems_9|addclass:'form-control'}}
+                    </div>
+                </div>
+                <div class="row ">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">SUICIDAL
+                        IDEATIONS/ATTEMPTS/DELIBERATE SELF-HARM BEHAVIOUR </label>
+                    </div>
+                </div>
+                <div class="row ">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">1. Thoughts of actually hurting
+                        yourself </label>
+                        {{form2.suicidal_ideations_1|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">2. Has tried to harm
+                        oneself </label>
+                        {{form2.suicidal_ideations_2|addclass:'form-control'}}
+                    </div>
+                </div>
+                <div class="row ">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">MANIA </label>
+                    </div>
+                </div>
+                <div class="row ">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">1. Sleeping less than usual but
+                        still have a lot of energy </label>
+                        {{form2.mania_1|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">2. Starting/planning lots more
+                        projects/work than usual or doing risky things than usual </label>
+                        {{form2.mania_2}}
+                    </div>
+                </div>
+                <div class="row ">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">SUBSTANCE USE </label>
+                    </div>
+                </div>
+                <div class="row ">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">1. Has often/regularly
+                        alcoholic beverages (beer, wine, liquor etc.) </label>
+                        {{form2.sustance_use_1|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">2. Drink at least 4 drinks of
+                        any kind of alcohol in a single day </label>
+                        {{form2.sustance_use_2|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">3. Smokes cigarette, a cigar,
+                        or pipe, or use chewed stuff or chewing tobacco </label>
+                        {{form2.sustance_use_3|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">4. Use drugs like marijuana,
+                            cocaine or crack, club drugs (like ecstasy), hallucinogens
+                            (like LSD), heroin, inhalants or solvents (like glue) or methamphetamine (like speed).
+                        </label>
+                        {{form2.sustance_use_4|addclass:'form-control'}}
+                    </div>
+                </div>
+                <div class="row ">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">5. Use any medicine without
+                            doctor’s prescription (like painkillers, stimulants,
+                            sedatives, steroids)
+                        </label>
+                        {{form2.sustance_use_5|addclass:'form-control'}}
+                    </div>
+                </div>
+                <div class="row ">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">OTHER PROBLEMS </label>
+                    </div>
+                </div>
+                <div class="row ">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">1. Chews on things that are not
+                        edible? </label>
+                        {{form2.other_problems_1|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">2. Tends to act too young for
+                        his/her age? </label>
+                        {{form2.other_problems_2|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">3. Feels/ complains about no
+                        one loving him/her? </label>
+                        {{form2.other_problems_3|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">4. Day dream or gets lost in
+                        his/her thoughts? </label>
+                        {{form2.other_problems_4|addclass:'form-control'}}
+                    </div>
+                </div>
+                <div class="row ">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">5. Feels suspicious, feels that
+                        others are out to get him/her? </label>
+                        {{form2.other_problems_5|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">6. Demands a lot of
+                        attention? </label>
+                        {{form2.other_problems_6|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">7. Bite his/her fingernails or
+                        indulge in thumb sucking? </label>
+                        {{form2.other_problems_7|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">8. Wet self during the day or
+                        wets the bed at night?</label>
+                        {{form2.other_problems_8|addclass:'form-control'}}
+                    </div>
+                </div>
+                <div class="row ">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">9. Plays with own private parts
+                        too much? </label>
+                        {{form2.other_problems_9|addclass:'form-control'}}
+                    </div>
+                </div>
+                <div class="row ">
+                    <div class="col-md-6">
+                        <label class="col-sm font-weight-bolder text-dark text-left"><h3>Please indicate whether the
+                        child currently has any of the following problems.</h3></label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">A. Respiratory </label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">Frequent colds </label>
+                        {{form2.respiratory_1|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">Chronic cough </label>
+                        {{form2.respiratory_2|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">Asthma </label>
+                        {{form2.respiratory_3|addclass:'form-control'}}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">B. Cardio Vascular</label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">Shortness of breath </label>
+                        {{form2.cardio_vascular_1|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">Dizziness with physical
+                        excretion: </label>
+                        {{form2.cardio_vascular_2|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">Activity limitation due to
+                        Heart Condition: </label>
+                        {{form2.cardio_vascular_3|addclass:'form-control'}}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">C. Gastro intestinal </label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">Excessive Vomiting: </label>
+                        {{form2.gastro_intestinal_1|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">Frequent Diarrhea: </label>
+                        {{form2.gastro_intestinal_2|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">Constipation: </label>
+                        {{form2.gastro_intestinal_3|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">Frequent Stomach Pain: </label>
+                        {{form2.gastro_intestinal_4|addclass:'form-control'}}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">D. Musculoskeletal </label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">Muscle Pain: </label>
+                        {{form2.musculoskeletal_1|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">Clumsy Walk: </label>
+                        {{form2.musculoskeletal_2|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">Poor Posture: </label>
+                        {{form2.musculoskeletal_3|addclass:'form-control'}}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">E. Other </label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">Accident Prone: </label>
+                        {{form2.other_1|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">Bites Nails: </label>
+                        {{form2.other_2|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">Sucks Thumb: </label>
+                        {{form2.other_3|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">Grinds Teeth: </label>
+                        {{form2.other_4|addclass:'form-control'}}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">Has Tics / Twitches: </label>
+                        {{form2.other_5|addclass:'form-control'}}
+                    </div>
+                </div>
+            </div>
+            <!-- /.box-body -->
+            <!---- box end ----->
+        </div>
+        <!---- box start ----->
+        <div class="box box-info box-solid">
+            <div class="box-header with-border">
+                <h3 class="box-title">PAST MEDICAL/ PSYCHIATRIC HISTORY</h3>
+                <div class="box-tools pull-right">
+                    <button type="button" class="btn btn-box-tool" data-widget="collapse"><i
+                        class="fa fa-minus"></i>
+                    </button>
+                </div>
+                <!-- /.box-tools -->
+            </div>
+            <!-- /.box-header -->
+            <div class="box-body" style="">
+                <div class="row ">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">NatureofConsultation</label>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">Treatmentprotocol</label>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left" for="id_tick_other">Responsetotreatment</label>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left"
+                        for="id_tick_other">Outcome</label>
+                    </div>
+                </div>
+                <br>
+                <div class="row ">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left"></label>
+                        {{form3.NatureofConsultation|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left"></label>
+                        {{form3.Treatmentprotocol|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left"
+                        for="id_tick_other"></label>
+                        {{form3.Responsetotreatment|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left"
+                        for="id_tick_other"></label>
+                        {{form3.Outcome|addclass:'form-control'}}
+                    </div>
+                </div>
+                <br>
+            </div>
+        </div>
+        <div class="box box-info box-solid">
+            <div class="box-header with-border">
+                <h3 class="box-title">PERSONAL HISTORY CHILD:</h3>
+                <div class="box-tools pull-right">
+                    <button type="button" class="btn btn-box-tool" data-widget="collapse"><i
+                        class="fa fa-minus"></i>
+                    </button>
+                </div>
+                <!-- /.box-tools -->
+            </div>
+            <!-- /.box-header -->
+            <div class="box-body" style="">
+                <div class="row ">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left"><h4>F. Mother’s
+                        Pregnancy Details:</h4></label>
+                    </div>
+                </div>
+                <div class="row ">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">a. Prenatal
+                        Factors: </label>
+                    </div>
+                </div>
+                <div class="row ">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">General Health </label>
+                        {{form3.MothersPregnancyDetails_PrenatalFactors_a|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">Infection </label>
+                        {{form3.MothersPregnancyDetails_PrenatalFactors_b|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">Other </label>
+                        {{form3.MothersPregnancyDetails_PrenatalFactors_b_Other|addclass:'form-control'}}
+                    </div>
+                </div>
+                <div class="row ">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">b. Perinatal
+                        Factors: </label>
+                    </div>
+                </div>
+                <div class="row ">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">Pregnancy
+                        term: </label>
+                        {{form3.MothersPregnancyDetails_PerinatalFactors_a|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">Full Term: </label>
+                        {{form3.MothersPregnancyDetails_PerinatalFactors_b|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">Premature: </label>
+                        {{form3.MothersPregnancyDetails_PerinatalFactors_c|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">Delivery: </label>
+                        {{form3.MothersPregnancyDetails_PerinatalFactors_d|addclass:'form-control'}}
+                    </div>
+                </div>
+                <div class="row ">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">Normal: </label>
+                        {{form3.MothersPregnancyDetails_PerinatalFactors_e|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">Caesarean: </label>
+                        {{form3.MothersPregnancyDetails_PerinatalFactors_f|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">Induced: </label>
+                        {{form3.MothersPregnancyDetails_PerinatalFactors_g|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">Complications: </label>
+                        {{form3.MothersPregnancyDetails_PerinatalFactors_h|addclass:'form-control'}}
+                    </div>
+                </div>
+                <div class="row ">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">Prolonged
+                        labor: </label>
+                        {{form3.MothersPregnancyDetails_PerinatalFactors_i|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">Placenta
+                        Previa: </label>
+                        {{form3.MothersPregnancyDetails_PerinatalFactors_j|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">Cord around
+                        neck: </label>
+                        {{form3.MothersPregnancyDetails_PerinatalFactors_k|addclass:'form-control'}}
+                    </div>
+                </div>
+                <div class="row ">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">c. Post Natal: </label>
+                    </div>
+                </div>
+                <div class="row ">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">Child at
+                        birth: </label>
+                        {{form3.MothersPregnancyDetails_PostNatal_Childatbirth|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">Birth Cry: </label>
+                        {{form3.MothersPregnancyDetails_PostNatal_BirthCry|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">Birth Weight: </label>
+                        {{form3.MothersPregnancyDetails_PostNatal_BirthWeight|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">Other
+                        Complication: </label>
+                        {{form3.MothersPregnancyDetails_PostNatal_OtherComplication|addclass:'form-control'}}
+                    </div>
+                </div>
+                <div class="row ">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">Respiratory
+                        distress: </label>
+                        {{form3.MothersPregnancyDetails_PostNatal_Respiratorydistress|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">Jaundice: </label>
+                        {{form3.MothersPregnancyDetails_PostNatal_Jaundice|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">Convulsion: </label>
+                        {{form3.MothersPregnancyDetails_PostNatal_Convulsion|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">Injury: </label>
+                        {{form3.MothersPregnancyDetails_PostNatal_Injury|addclass:'form-control'}}
+                    </div>
+                </div>
+                <div class="row ">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">Others: </label>
+                        {{form3.MothersPregnancyDetails_PostNatal_Others|addclass:'form-control'}}
+                    </div>
+                </div>
+                <div class="row ">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">d. Immunization
+                        Status: </label>
+                    </div>
+                    <div class="row ">
+                        <div class="col-md-3">
+                            <label class="col-sm font-weight-bolder text-dark text-left"> </label>
+                            {{form3.MothersPregnancyDetails_ImmunizationStatus|addclass:'form-control'}}
+                        </div>
+                    </div>
+                    <div class="box-body" style="">
+                        <div class="row ">
+                            <div class="col-md-4">
+                                <label class="col-sm font-weight-bolder text-dark text-left"><h4>G.
+                                Developmental History: (Mention at the age attained)</h4></label>
+                            </div>
+                        </div>
+                        <div class="row ">
+                            <div class="col-md-3">
+                                <label class="col-sm font-weight-bolder text-dark text-left">a.
+                                Motor </label>
+                            </div>
+                        </div>
+                        <div class="row ">
+                            <div class="col-md-3">
+                                <label class="col-sm font-weight-bolder text-dark text-left">i.
+                                Gross: </label>
+                            </div>
+                        </div>
+                        <div class="row ">
+                            <div class="col-md-3">
+                                <label class="col-sm font-weight-bolder text-dark text-left">Head
+                                Control:</label>
+                                {{form3.DevelopmentalHistory_Motor_Gross_HeadControl_Bymonths|addclass:'form-control'}}
+                            </div>
+                            <div class="col-md-3">
+                                <label class="col-sm font-weight-bolder text-dark text-left">Sitting
+                                Independently: </label>
+                                {{form3.DevelopmentalHistory_Motor_Gross_SittingIndependently|addclass:'form-control'}}
+                            </div>
+                            <div class="col-md-3">
+                                <label class="col-sm font-weight-bolder text-dark text-left">Walk
+                                independently: </label>
+                                {{form3.DevelopmentalHistory_Motor_Gross_Walkindependently|addclass:'form-control'}}
+                            </div>
+                            <div class="col-md-3">
+                                <label class="col-sm font-weight-bolder text-dark text-left">Running: </label>
+                                {{form3.DevelopmentalHistory_Motor_Gross_Running|addclass:'form-control'}}
+                            </div>
+                        </div>
+                        <div class="row ">
+                            <div class="col-md-3">
+                                <label class="col-sm font-weight-bolder text-dark text-left">Jump with two
+                                feet:</label>
+                                {{form3.DevelopmentalHistory_Motor_Gross_Jumpwithtwofeet|addclass:'form-control'}}
+                            </div>
+                            <div class="col-md-3">
+                                <label class="col-sm font-weight-bolder text-dark text-left">Climbs up/down
+                                stairs alternating feet: </label>
+                                {{form3.DevelopmentalHistory_Motor_Gross_Climbsupdownstairs|addclass:'form-control'}}
+                            </div>
+                            <div class="col-md-3">
+                                <label class="col-sm font-weight-bolder text-dark text-left">Throws and
+                                catch a ball: </label>
+                                {{form3.DevelopmentalHistory_Motor_Gross_Throwsandcatchaball|addclass:'form-control'}}
+                            </div>
+                        </div>
+                        <div class="row ">
+                            <div class="col-md-3">
+                                <label class="col-sm font-weight-bolder text-dark text-left">ii.
+                                Fine: </label>
+                            </div>
+                        </div>
+                        <div class="row ">
+                            <div class="col-md-3">
+                                <label class="col-sm font-weight-bolder text-dark text-left">Reach & grasp
+                                objects:</label>
+                                {{form3.DevelopmentalHistory_Motor_Fine_Reachgraspobjects|addclass:'form-control'}}
+                            </div>
+                            <div class="col-md-3">
+                                <label class="col-sm font-weight-bolder text-dark text-left">Pincer
+                                grip: </label>
+                                {{form3.DevelopmentalHistory_Motor_Fine_Pincergrip|addclass:'form-control'}}
+                            </div>
+                            <div class="col-md-3">
+                                <label class="col-sm font-weight-bolder text-dark text-left">Tripod
+                                grip: </label>
+                                {{form3.DevelopmentalHistory_Motor_Fine_Tripodgrip|addclass:'form-control'}}
+                            </div>
+                        </div>
+                        <div class="row ">
+                            <div class="col-md-3">
+                                <label class="col-sm font-weight-bolder text-dark text-left">b.
+                                Communication: </label>
+                            </div>
+                        </div>
+                        <div class="row ">
+                            <div class="col-md-3">
+                                <label class="col-sm font-weight-bolder text-dark text-left">i. Receptive
+                                speech: </label>
+                            </div>
+                        </div>
+                        <div class="row ">
+                            <div class="col-md-3">
+                                <label class="col-sm font-weight-bolder text-dark text-left">Understanding
+                                commands (‘come here’, ‘no’, ‘shhh’):</label>
+                                {{form3.DevelopmentalHistory_Communication_Receptivespeech_a|addclass:'form-control'}}
+                            </div>
+                            <div class="col-md-3">
+                                <label class="col-sm font-weight-bolder text-dark text-left">Following
+                                instructions (one step): </label>
+                                {{form3.DevelopmentalHistory_Communication_Receptivespeech_b|addclass:'form-control'}}
+                            </div>
+                            <div class="col-md-3">
+                                <label class="col-sm font-weight-bolder text-dark text-left">Following
+                                instructions (multi-step): </label>
+                                {{form3.DevelopmentalHistory_Communication_Receptivespeech_c|addclass:'form-control'}}
+                            </div>
+                        </div>
+                        <div class="row ">
+                            <div class="col-md-3">
+                                <label class="col-sm font-weight-bolder text-dark text-left">ii. Expressive
+                                speech: </label>
+                            </div>
+                        </div>
+                        <div class="row ">
+                            <div class="col-md-3">
+                                <label class="col-sm font-weight-bolder text-dark text-left">Babbling:</label>
+                                {{form3.DevelopmentalHistory_Communication_Expressivespeech_Babbling|addclass:'form-control'}}
+                            </div>
+                            <div class="col-md-3">
+                                <label class="col-sm font-weight-bolder text-dark text-left">One-word
+                                speech: </label>
+                                {{form3.DevelopmentalHistory_Communication_Expressivespeech_Onewordspeech|addclass:'form-control'}}
+                            </div>
+                            <div class="col-md-3">
+                                <label class="col-sm font-weight-bolder text-dark text-left">Need based
+                                functional speech: </label>
+                                {{form3.DevelopmentalHistory_Communication_Expressivespeech_Needbasedfunctionalspeech|addclass:'form-control'}}
+                            </div>
+                            <div class="col-md-3">
+                                <label class="col-sm font-weight-bolder text-dark text-left">Interactive and
+                                narrative speech: </label>
+                                {{form3.DevelopmentalHistory_Communication_Expressivespeech_Interactiveandnarrativespeech|addclass:'form-control'}}
+                            </div>
+                        </div>
+                        <div class="row ">
+                            <div class="col-md-3">
+                                <label class="col-sm font-weight-bolder text-dark text-left">Clarity of
+                                Speech:</label>
+                                {{form3.DevelopmentalHistory_Communication_Expressivespeech_Babbling|addclass:'form-control'}}
+                            </div>
+                            <div class="col-md-3">
+                                <label class="col-sm font-weight-bolder text-dark text-left">Echolalia: </label>
+                                {{form3.DevelopmentalHistory_Communication_Expressivespeech_Echolalia|addclass:'form-control'}}
+                            </div>
+                            <div class="col-md-3">
+                                <label class="col-sm font-weight-bolder text-dark text-left">Concept of
+                                what, who, when, where, why: </label>
+                                {{form3.DevelopmentalHistory_Communication_Expressivespeech_Conceptofwhat|addclass:'form-control'}}
+                            </div>
+                        </div>
+                        <div class="row ">
+                            <div class="col-md-3">
+                                <label class="col-sm font-weight-bolder text-dark text-left">c. Cognitive /
+                                Intellectual: </label>
+                            </div>
+                        </div>
+                        <div class="row ">
+                            <div class="col-md-3">
+                                <label class="col-sm font-weight-bolder text-dark text-left">Pre-concept
+                                maturation :</label>
+                                {{form3.DevelopmentalHistory_Cognitive_Preconceptmaturation|addclass:'form-control'}}
+                            </div>
+                            <div class="col-md-3">
+                                <label class="col-sm font-weight-bolder text-dark text-left">Number
+                                concepts: </label>
+                                {{form3.DevelopmentalHistory_Cognitive_Numberconcepts|addclass:'form-control'}}
+                            </div>
+                            <div class="col-md-3">
+                                <label class="col-sm font-weight-bolder text-dark text-left">Pre-academic
+                                Skills: </label>
+                                {{form3.DevelopmentalHistory_Cognitive_PreacademicSkills|addclass:'form-control'}}
+                            </div>
+                            <div class="col-md-3">
+                                <label class="col-sm font-weight-bolder text-dark text-left">Age level/Grade
+                                level Reading: </label>
+                                {{form3.DevelopmentalHistory_Cognitive_Reading|addclass:'form-control'}}
+                            </div>
+                        </div>
+                        <div class="row ">
+                            <div class="col-md-3">
+                                <label class="col-sm font-weight-bolder text-dark text-left">Age level/Grade
+                                level Writing:</label>
+                                {{form3.DevelopmentalHistory_Cognitive_Writing|addclass:'form-control'}}
+                            </div>
+                            <div class="col-md-3">
+                                <label class="col-sm font-weight-bolder text-dark text-left">Concept
+                                Generalization: </label>
+                                {{form3.DevelopmentalHistory_Cognitive_ConceptGeneralization|addclass:'form-control'}}
+                            </div>
+                            <div class="col-md-3">
+                                <label class="col-sm font-weight-bolder text-dark text-left">General
+                                awareness: </label>
+                                {{form3.DevelopmentalHistory_Cognitive_Generalawareness|addclass:'form-control'}}
+                            </div>
+                        </div>
+                        <div class="row ">
+                            <div class="col-md-3">
+                                <label class="col-sm font-weight-bolder text-dark text-left">d. Social /
+                                Emotional / Temperament: </label>
+                            </div>
+                        </div>
+                        <div class="row ">
+                            <div class="col-md-3">
+                                <label class="col-sm font-weight-bolder text-dark text-left">Eye contact
+                                :</label>
+                                {{form3.DevelopmentalHistory_Social_Eyecontact|addclass:'form-control'}}
+                            </div>
+                            <div class="col-md-3">
+                                <label class="col-sm font-weight-bolder text-dark text-left">Responds to
+                                name: </label>
+                                {{form3.DevelopmentalHistory_Social_Respondstoname|addclass:'form-control'}}
+                            </div>
+                            <div class="col-md-3">
+                                <label class="col-sm font-weight-bolder text-dark text-left">Responds to
+                                non-verbal cues: </label>
+                                {{form3.DevelopmentalHistory_Social_Respondstonon|addclass:'form-control'}}
+                            </div>
+                            <div class="col-md-3">
+                                <label class="col-sm font-weight-bolder text-dark text-left">Play
+                                pattern: </label>
+                                {{form3.DevelopmentalHistory_Social_Playpattern|addclass:'form-control'}}
+                            </div>
+                        </div>
+                        <div class="row ">
+                            <div class="col-md-3">
+                                <label class="col-sm font-weight-bolder text-dark text-left">e.
+                                Temperament: </label>
+                            </div>
+                        </div>
+                        <div class="row ">
+                            <div class="col-md-3">
+                                <label class="col-sm font-weight-bolder text-dark text-left"></label>
+                                {{form3.DevelopmentalHistory_Temperament|addclass:'form-control'}}
+                            </div>
+                        </div>
+                        <!-- /.box-body -->
+                    </div>
+                    <!---- box end ----->
+                    <br>
+                </div>
+            </div>
+        </div>
+        <!---- box start ----->
+        <div class="box box-info box-solid">
+            <div class="box-header with-border">
+                <h3 class="box-title">PERSONAL HISTORY ADULT</h3>
+                <div class="box-tools pull-right">
+                    <button type="button" class="btn btn-box-tool" data-widget="collapse"><i
+                        class="fa fa-minus"></i>
+                    </button>
+                </div>
+                <!-- /.box-tools -->
+            </div>
+            <!-- /.box-header -->
+            <div class="box-body" style="">
+                <div class="row ">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">DEVELOPMENTAL
+                        HISTORY:</label>
+                        {{form4.Personalhistory_DEVELOPMENTALHISTORY|addclass:'form-control'}}
+                    </div>
+                </div>
+                <br>
+                <div class="row ">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">EDUCATIONAL
+                        HISTORY:</label>
+                    </div>
+                </div>
+                <div class="row ">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">OCCUPATIONAL
+                        HISTORY:</label>
+                    </div>
+                </div>
+                <div class="row ">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">MARITAL HISTORY
+                        :</label>
+                        {{form4.Personalhistory_DEVELOPMENTALHISTORY|addclass:'form-control'}}
+                    </div>
+                </div>
+                <div class="row ">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">PRE-MORBID
+                        PERSONALITY:</label>
+                    </div>
+                </div>
+                <div class="row ">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">Interpersonal
+                        relationship</label>
+                        {{form4.Personalhistory_PREMORBIDPERSONALITY_1|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">Use of leisure
+                        time</label>
+                        {{form4.Personalhistory_PREMORBIDPERSONALITY_2|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">Predominant
+                        mood</label>
+                        {{form4.Personalhistory_PREMORBIDPERSONALITY_3|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">Attitude to self
+                        and others</label>
+                        {{form4.Personalhistory_PREMORBIDPERSONALITY_4|addclass:'form-control'}}
+                    </div>
+                </div>
+                <div class="row ">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">Attitude to work
+                        and responsibility</label>
+                        {{form4.Personalhistory_PREMORBIDPERSONALITY_5|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">Religious beliefs
+                        and moral attitudes</label>
+                        {{form4.Personalhistory_PREMORBIDPERSONALITY_6|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">Fantasy
+                        life</label>
+                        {{form4.Personalhistory_PREMORBIDPERSONALITY_7|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">Habits</label>
+                        {{form4.Personalhistory_PREMORBIDPERSONALITY_8|addclass:'form-control'}}
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="box box-info box-solid">
+            <div class="box-header with-border">
+                <h3 class="box-title">FAMILY MEDICAL HISTORY:</h3>
+                <div class="box-tools pull-right">
+                    <button type="button" class="btn btn-box-tool" data-widget="collapse"><i
+                        class="fa fa-minus"></i>
+                    </button>
+                </div>
+                <!-- /.box-tools -->
+            </div>
+            <!-- /.box-header -->
+            <div class="box-body" style="">
+                <div class="row ">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left"><h3>FAMILY DYNAMICS
+                        (CHILD):</h3></label>
+                    </div>
+                </div>
+                <br>
+                <div class="row ">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">a. Family</label>
+                    </div>
+                </div>
+                <div class="row ">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">i. Family
+                        type:</label>
+                        {{form4.familymedicalHistory_Familytype|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">ii. Languages Spoken at home</label>
+                        {{form4.familymedicalHistory_LanguagesSpoken|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">Specify
+                        type:</label>
+                        {{form4.familymedicalHistory_LanguagesSpoken_other|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">iii. Is he / she 1st Born
+                        type:</label>
+                        {{form4.familymedicalHistory_FirstBorn|addclass:'form-control'}}
+                    </div>
+                </div>
+                <div class="row ">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">iv. Brothers</label>
+                        {{form4.familymedicalHistory_Familytype|addclass:'form-control'}}
+                    </div>
+                </div>
+                <div class="row ">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">Age</label>
+                        {{form4.familymedicalHistory_brother_Age|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">Sex</label>
+                        {{form4.familymedicalHistory_brother_Sex|addclass:'form-control'}}
+                    </div>
+                </div>
+                <div class="row ">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left"> Sisters</label>
+                        {{form4.familymedicalHistory_Familytype|addclass:'form-control'}}
+                    </div>
+                </div>
+                <div class="row ">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">Age</label>
+                        {{form4.familymedicalHistory_Sister_Age|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">Sex</label>
+                        {{form4.familymedicalHistory_Sister_Sex|addclass:'form-control'}}
+                    </div>
+                </div>
+                <br>
+                <div class="row ">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">b.	How does he/she get along with his/her sibling</label>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left"></label>
+                        {{form4.familymedicalHistory_getalongwithsibling|addclass:'form-control'}}
+                    </div>
+                </div>
+                <br>
+                <div class="row ">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">c.	Child Care</label>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">i.	Who takes care of the child after school?</label>
+                        {{form4.familymedicalHistory_ChildCare|addclass:'form-control'}}
+                    </div>
+                </div>
+                <br>
+                <div class="row ">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">d.	Discipline Patterns</label>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">i.	Who is mainly in charge of discipline at home?</label>
+                        {{form4.familymedicalHistory_DisciplinePatterns_1|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">ii. Is there a consensus among all caregivers on discipline issues?</label>
+                        {{form4.familymedicalHistory_DisciplinePatterns_2|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">iii. Describe discipline Techniques </label>
+                        {{form4.familymedicalHistory_DisciplinePatterns_3|addclass:'form-control'}}
+                    </div>
+                </div>
+                <br>
+                <div class="row ">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">e.	Leisure Activity with family</label>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">i.	Tick the activities in which the child participates with the family.</label>
+                        {{form4.familymedicalHistory_LeisureActivity1}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">ii. How frequently does this child see grandparents? </label>
+                        {{form4.familymedicalHistory_LeisureActivity2|addclass:'form-control'}}
+                    </div>
+                </div>
+                <br>
+                <div class="row ">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">f.	What do you enjoy most about this child? </label>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left"></label>
+                        {{form4.familymedicalHistory_Whatdoyouenjoy|addclass:'form-control'}}
+                    </div>
+                </div>
+                <br>
+                <div class="row ">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">g.	What do you find most difficult about this raising this child</label>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left"></label>
+                        {{form4.familymedicalHistory_Whatdoyoufindmostdifficult|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">Other </label>
+                        {{form4.familymedicalHistory_Whatdoyoufindmostdifficult_other|addclass:'form-control'}}
+                    </div>
+                </div>
+                <br>
+                <div class="row ">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">g.	What do you find most difficult about this raising this child</label>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left"></label>
+                        {{form4.familymedicalHistory_Whatdoyoufindmostdifficult|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">Other </label>
+                        {{form4.familymedicalHistory_Whatdoyoufindmostdifficult_other|addclass:'form-control'}}
+                    </div>
+                </div>
+                <br>
+                <div class="row ">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">ADEQUACY OF INFORMATION: </label>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left"></label>
+                        {{form4.ADEQUACYOFINFORMATION|addclass:'form-control'}}
+                    </div>
+                </div>
+                <br>
+                <div class="row ">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">RELIABIITY OF INFORMATION: </label>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left"></label>
+                        {{form4.RELIABIITYOFINFORMATION|addclass:'form-control'}}
+                    </div>
+                </div>
+                <br>
+                <div class="row ">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">ANY OTHER RELEVANT/SIGNIFICANT INFORMATION: </label>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left"></label>
+                        {{form4.AnyOther|addclass:'form-control'}}
+                    </div>
+                </div>
+                <br>
+                <div class="row ">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">ANY OTHER RELEVANT/SIGNIFICANT INFORMATION: </label>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left"></label>
+                        {{form4.AnyOther|addclass:'form-control'}}
+                    </div>
+                </div>
+                <br>
+                <div class="row ">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">INTERVIEWER:  </label>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left"></label>
+                        {{form4.INTERVIEWER|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">Others</label>
+                        {{form4.INTERVIEWER_other|addclass:'form-control'}}
+                    </div>
+                </div>
+                <!-- /.box-body -->
+            </div>
+            <!---- box end ----->
+            <br>
+        </div>
+        <!---- box start ----->
+        <div class="box box-info box-solid">
+            <div class="box-header with-border">
+                <h3 class="box-title">MENTAL STATUS EXAMINATION AND CURRENT LEVEL OF FUNCTIONING</h3>
+                <div class="box-tools pull-right">
+                    <button type="button" class="btn btn-box-tool" data-widget="collapse"><i
+                        class="fa fa-minus"></i>
+                    </button>
+                </div>
+                <!-- /.box-tools -->
+            </div>
+            <!-- /.box-header -->
+            <div class="box-body" style="">
+                <div class="row ">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">A.	ACADEMIC PROBLEMS </label>
+                    </div>
+                </div>
+                <div class="row ">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">1.	Do you feel that your child’s overall academic functioning is lower than his age level?</label>
+                        {{form5.acedemic_prob_1|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">2.	One have difficulty in comprehending what he/she reads? </label>
+                        {{form5.acedemic_prob_2|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">3.	One tend to forget easily what he/she has learnt? </label>
+                        {{form5.acedemic_prob_3|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">4.	One have difficulty in completing class work or copying from black board? </label>
+                        {{form5.acedemic_prob_4|addclass:'form-control'}}
+                    </div>
+                </div>
+                <br>
+                <div class="row ">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">5.	One make too many spelling errors white writing?</label>
+                        {{form5.acedemic_prob_5|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">6.	One have tendency to write letters/numbers in reversal? </label>
+                        {{form5.acedemic_prob_6|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">7.	One tend to avoid writing?  </label>
+                        {{form5.acedemic_prob_7|addclass:'form-control'}}
+                    </div>
+                </div>
+                <br>
+                <div class="row ">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">B.	ADHD ISSUES </label>
+                    </div>
+                </div>
+                <div class="row ">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">1.	One fail to finish things he/she starts? </label>
+                        {{form5.adhd_issue_1|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">2.	One have difficulty in concentrating or pay attention to any task/activity for long?  </label>
+                        {{form5.adhd_issue_2|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">3.	Is your child restless, hyperactive not able to sit still? </label>
+                        {{form5.adhd_issue_3|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">4.	One tend to shift from one activity to another rather quickly?  </label>
+                        {{form5.adhd_issue_4|addclass:'form-control'}}
+                    </div>
+                </div>
+                <br>
+                <div class="row ">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">5.	Is your child impulsive or tends to act without thinking? </label>
+                        {{form5.adhd_issue_5|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">6.	One get hurt a lot, accident-prone?  </label>
+                        {{form5.adhd_issue_6|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">7.	Is your child poorly coordinated or clumsy?   </label>
+                        {{form5.adhd_issue_7|addclass:'form-control'}}
+                    </div>
+                </div>
+                <br>
+                <div class="row ">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">C.	AFFECTIVE PROBLEMS </label>
+                    </div>
+                </div>
+                <div class="row ">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">1.	One cry a lot? </label>
+                        {{form5.affect_prob_1|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">2.	One have trouble getting to sleep or gets up tired after good night’s sleep?	 </label>
+                        {{form5.affect_prob_2|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">3.	One generally seem to be lethargic & underactive?  </label>
+                        {{form5.affect_prob_3|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">4.	One seems to be over eating or is not eating well? </label>
+                        {{form5.affect_prob_4|addclass:'form-control'}}
+                    </div>
+                </div>
+                <br>
+                <div class="row ">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">5.	One seem to be irritable most of the time? </label>
+                        {{form5.affect_prob_5|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">6.	One seem generally unhappy, sad or depressed?  </label>
+                        {{form5.affect_prob_6|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">7.	One deliberately harms self or attempts suicide?  </label>
+                        {{form5.affect_prob_7|addclass:'form-control'}}
+                    </div>
+                </div>
+                <br>
+                <div class="row ">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">D.	ANXIETY PROBLEMS </label>
+                    </div>
+                </div>
+                <div class="row ">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">1.	One get too upset when separated from parents? 	</label>
+                        {{form5.anxiety_prob_1|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">2.	One have excessive fear of certain animals, situations or places?  </label>
+                        {{form5.anxiety_prob_2|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">3.	One generally seem nervous, high strung or tense?	 </label>
+                        {{form5.anxiety_prob_3|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">4.	One generally seem to worry a lot?  </label>
+                        {{form5.anxiety_prob_4|addclass:'form-control'}}
+                    </div>
+                </div>
+                <br>
+                <div class="row ">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">5.	One seem to panic for no good reason?  </label>
+                        {{form5.anxiety_prob_5|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">6.	One worries about school performance, marks? </label>
+                        {{form5.anxiety_prob_6|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">7.	Oneget too anxious before exams? </label>
+                        {{form5.anxiety_prob_7|addclass:'form-control'}}
+                    </div>
+                </div>
+                <br>
+                <div class="row ">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">E.	SOMATIC PROBLEMS </label>
+                    </div>
+                </div>
+                <div class="row ">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">1.	One get nightmares?  	</label>
+                        {{form5.somantic_prob_1|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">2.	One have any physical problems without any medical cause:   </label>
+                        {{form5.somantic_prob_2|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">i.	Headaches 	 </label>
+                        {{form5.somantic_prob_2_a|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">ii. Stomachaches	 </label>
+                        {{form5.somantic_prob_2_b|addclass:'form-control'}}
+                    </div>
+                </div>
+                <br>
+                <div class="row ">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">iii. Nausea, vomiting, throwing up 	  </label>
+                        {{form5.somantic_prob_2_c|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">iv. Frequent fainting spells  </label>
+                        {{form5.somantic_prob_2_d|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">v.	Other </label>
+                        {{form5.somantic_prob_other|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">Describe </label>
+                        {{form5.somantic_prob_other_describe|addclass:'form-control'}}
+                    </div>
+                </div>
+                <br>
+                <div class="row ">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">F.	THOUGHT PROBLEMS </label>
+                    </div>
+                </div>
+                <div class="row ">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">1.	One not able to get his/her mind off certain thought; obsessions:	</label>
+                        {{form5.thought_prob_1|addclass:'form-control'}}{{form5.thought_prob_1_describe|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">2.	One repeats certain acts over and over; (compulsions - hand washing, putting things in order, not allowing others too touch belongings  </label>
+                        {{form5.thought_prob_2|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">3.	One hear sound or voices that are not there?	 </label>
+                        {{form5.thought_prob_3|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">4.	One makes nervous movements or twitching :   </label>
+                        {{form5.thought_prob_4|addclass:'form-control'}}{{form5.thought_prob_4_describe|addclass:'form-control'}}
+                    </div>
+                </div>
+                <br>
+                <div class="row ">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">5.	One sees things that are not there :   </label>
+                        {{form5.thought_prob_5|addclass:'form-control'}}{{form5.thought_prob_5_describe|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">6.	One display strange behavior :  </label>
+                        {{form5.thought_prob_6|addclass:'form-control'}}{{form5.thought_prob_6_describe|addclass:'form-control'}}
+                    </div>
+                </div>
+                <br>
+                <div class="row ">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">G.	AGGRESSIVE BEHVIOURS </label>
+                    </div>
+                </div>
+                <div class="row ">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">1.	One argue a lot? 	</label>
+                        {{form5.aggressive_behaviour_1|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">2.	One bullies or is mean to others?  </label>
+                        {{form5.aggressive_behaviour_2|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">3.	One demands a lot of attention?	 </label>
+                        {{form5.aggressive_behaviour_3|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">4.	One destroy his/her own things or things belonging to others?  </label>
+                        {{form5.aggressive_behaviour_4|addclass:'form-control'}}
+                    </div>
+                </div>
+                <br>
+                <div class="row ">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">5.	Is your Child disobedient at homeor at school?	  </label>
+                        {{form5.aggressive_behaviour_5|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">6.	One get in many fights? </label>
+                        {{form5.aggressive_behaviour_6|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">7.	Is your Childstubborn, sullen or irritable? </label>
+                        {{form5.aggressive_behaviour_7|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">8.	One have sudden changes in mood or feelings? </label>
+                        {{form5.aggressive_behaviour_8|addclass:'form-control'}}
+                    </div>
+                </div>
+                <div class="row ">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">9.	One sulks a lot? </label>
+                        {{form5.aggressive_behaviour_9|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">10.	One teases a lot? </label>
+                        {{form5.aggressive_behaviour_10|addclass:'form-control'}}
+                    </div>
+                </div>
+                <br>
+                <div class="row ">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">H.	RULE-BREAKING BEHVIOUR </label>
+                    </div>
+                </div>
+                <div class="row ">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">1.	One not seem to feel guilty after misbehaving? 	</label>
+                        {{form5.rule_behaviour_1|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">2.	Onebreakrules at home, school or elsewhere?  </label>
+                        {{form5.rule_behaviour_2|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">3.	One hang around with others who get in trouble?	 </label>
+                        {{form5.rule_behaviour_3|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">4.	One engage in frequent lying or cheating?  </label>
+                        {{form5.rule_behaviour_4|addclass:'form-control'}}
+                    </div>
+                </div>
+                <br>
+                <div class="row ">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">5.	One prefers being with older kids?  </label>
+                        {{form5.rule_behaviour_5|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">6.	Has your Child run away from homeor schoolmore than once?	 </label>
+                        {{form5.rule_behaviour_6|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">7.	Onesteal at home or outside? </label>
+                        {{form5.rule_behaviour_7|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">8.	Oneuseabusive or obscene language? </label>
+                        {{form5.rule_behaviour_8|addclass:'form-control'}}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">9.	Onehave involved in vandalism? </label>
+                        {{form5.rule_behaviour_9|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">10. One use drugs for nonmedical purposes (do not include alcohol or tobacco) : </label>
+                        {{form5.rule_behaviour_10|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">10. One use drugs for nonmedical purposes (do not include alcohol or tobacco) : </label>
+                        {{form5.rule_behaviour_10_describe|addclass:'form-control'}}
+                    </div>
+                </div>
+                <br>
+                <div class="row ">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">I.	OTHER PROBLEMS </label>
+                    </div>
+                </div>
+                <div class="row ">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">1.	Is your child mostly suspicious? 	</label>
+                        {{form5.others_problem_1|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">2.	One acts too young for his/her thoughts?  </label>
+                        {{form5.others_problem_2|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">3.	One daydreams or gets lost in his /her thoughts?	 </label>
+                        {{form5.others_problem_3|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">4.	One demands a lot of attention?  </label>
+                        {{form5.others_problem_4|addclass:'form-control'}}
+                    </div>
+                </div>
+                <br>
+                <div class="row ">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">5.	One feels or complains that no one loves him/her?  </label>
+                        {{form5.others_problem_5|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">6.	Would your child rather be alone than with others?		 </label>
+                        {{form5.others_problem_6|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">7.	One feels others are out to get him/her? </label>
+                        {{form5.others_problem_7|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">8.	Oneavoid looking others in the eye?	 </label>
+                        {{form5.others_problem_8|addclass:'form-control'}}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">9.	Oneget disturbed by any change in routine?  </label>
+                        {{form5.others_problem_9|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">10. One have difficulty in getting along with peer group? </label>
+                        {{form5.others_problem_10|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">11. One bites fingernails or engage in thumb-sucking?  </label>
+                        {{form5.others_problem_11|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">12. Onethink about sex too much?  </label>
+                        {{form5.others_problem_12|addclass:'form-control'}}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">13. One plays with own sex parts too much?  </label>
+                        {{form5.others_problem_13|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">14. One wishes to be of opposite sex? </label>
+                        {{form5.others_problem_14|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">15. Onestare blankly?  </label>
+                        {{form5.others_problem_15|addclass:'form-control'}}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">16. One wet self during the day?  </label>
+                        {{form5.others_problem_16|addclass:'form-control'}}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-3">
+                        <label class="col-sm font-weight-bolder text-dark text-left">17. Onewet the bed?  </label>
+                        {{form5.others_problem_17|addclass:'form-control'}}
+                    </div>
+                </div>
+                <br>
+                <!-- /.box-body -->
+            </div>
+            <!---- box end ----->
+            <br>
+        </div>
+        <center>
+            <button class="btn btn-primary" type="submit" id="submit1">Submit</button>
+        </center>
+    </form>
+{% endblock %}

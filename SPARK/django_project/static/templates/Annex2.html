@@ -1,0 +1,1503 @@
+{%  extends 'main.html' %} {% load static %} {% block content %} {% load extra %}
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+<script>
+	$(document).ready(function(){
+	$("#id_state").change(function () {
+	const url = $("#personForm").attr("data-districtone-url");
+	const DistrictId = $(this).val();  // get the selected country ID from the HTML input
+	$.ajax({                       // initialize an AJAX request
+	url: url,                    // set the url of the request (= /persons/ajax/load-cities/ )
+	data: {
+	'district_id': DistrictId       // add the town id to the GET parameters
+	},
+	success: function (data) {   // `data` is the return of the `load_cities` view function
+	$("#id_district").html(data);
+	}
+	});
+	});
+	});
+
+
+</script>
+<script>
+	$(document).ready(function(){
+		$("#id_state_clinical").change(function () {
+			const url = $("#personForm").attr("data-districtone-url");
+			const DistrictId = $(this).val();  // get the selected country ID from the HTML input
+			$.ajax({                       // initialize an AJAX request
+				url: url,                    // set the url of the request (= /persons/ajax/load-cities/ )
+				data: {
+					'district_id': DistrictId       // add the town id to the GET parameters
+				},
+				success: function (data) {   // `data` is the return of the `load_cities` view function
+					$("#id_district_clinical").html(data);
+				}
+			});
+		});
+	});
+
+
+</script>
+<script>
+	$(document).ready(function(){
+		$("#id_patient_id").change(function () {
+			var username = $(this).val();
+			$.ajax({
+				url: '/validate_username/',
+				data: {
+					'username': username
+				},
+				dataType: 'json',
+				success: function (data) {
+					if (data.is_taken) {
+						alert("A patient with this patient id already exists.");
+					}
+				}
+			});
+		});
+	});
+
+
+</script>
+<script>
+	$("#id_state_clinical").change(function () {
+		const url = $("#personForm").attr("data-districttwo-url");
+		const DistrictId = $(this).val();  // get the selected country ID from the HTML input
+		$.ajax({                       // initialize an AJAX request
+			url: url,                    // set the url of the request (= /persons/ajax/load-cities/ )
+			data: {
+				'district_id': DistrictId       // add the town id to the GET parameters
+			},
+			success: function (data) {   // `data` is the return of the `load_cities` view function
+				$("#id_district_clinical").html(data);
+			}
+		});
+	});
+
+
+</script>
+<script>
+	$(document).ready(function() {
+		const url = $("#personForm").attr("data-district-url");
+		<!--				const DistrictId = $(this).val(); -->
+		$.ajax({                       // initialize an AJAX request
+			url: url,                    // set the url of the request (= /persons/ajax/load-cities/ )
+			data: {
+			},
+			success: function (data) {
+				$("#id_name_of_health_facality").html(data);
+			}
+		});
+	});
+
+
+</script>
+<script>
+	$(document).ready(function() {
+		const url = $("#personForm").attr("data-phc-url");
+		<!--				const DistrictId = $(this).val(); -->
+		$.ajax({                       // initialize an AJAX request
+			url: url,                    // set the url of the request (= /persons/ajax/load-cities/ )
+			data: {
+			},
+			success: function (data) {
+				$("#id_phc_chc").html(data);
+			}
+		});
+	});
+
+
+</script>
+<script>
+	$(document).ready(function(){
+		$('#id_sample_source_0').on('click', function(){
+			var demovalue = $(this).val();
+			if ($(this).is(':checked')){
+				$(".id_sample_source_0").show();
+				$(".id_sample_source_1").hide();
+			}
+			else
+			{
+				$(".id_sample_source_0").hide();
+				$(".id_sample_source_1").hide();
+			}
+		});
+		$(".id_sample_source_0").hide();
+		$(".id_sample_source_1").hide();
+	});
+
+
+</script>
+<script>
+	$(document).ready(function(){
+		$('#id_sample_type').on('click', function(){
+			var demovalue = $(this).val();
+			if (demovalue == 'Other'){
+				$(".id_sample_type").show();
+
+			}
+			else
+			{
+				$(".id_sample_type").hide();
+
+			}
+		});
+		$(".id_sample_type").hide();
+
+	});
+
+
+</script>
+<script>
+	$(document).ready(function(){
+		$('#id_sample_source_1').on('click', function(){
+			var demovalue = $(this).val();
+			if ($(this).is(':checked')){
+				$(".id_sample_source_1").show();
+				$(".id_sample_source_0").hide();
+			}
+			else
+			{
+				$(".id_sample_source_1").hide();
+				$(".id_sample_source_0").hide();
+			}
+		});
+		$(".id_sample_source_1").hide();
+		$(".id_sample_source_0").hide();
+	});
+
+
+</script>
+<script>
+	$(document).ready(function(){
+		$('#id_influenza').on('click', function(){
+			var demovalue = $(this).val();
+			if ($(this).is(':checked')){
+				$(".influenza").show();
+			}
+			else
+			{
+				$(".influenza").hide();
+			}
+		});
+		$(".influenza").hide();
+	});
+
+
+</script>
+<script>
+	$(document).ready(function(){
+		$('#id_tick').on('change', function(){
+			var demovalue = $(this).val();
+			if (demovalue == 'Other'){
+				$("#id_tick_other").show();
+				$("label[for='id_tick_other']").show();
+			}
+			else
+			{
+				$("#id_tick_other").hide();
+				$("label[for='id_tick_other']").hide();
+			}
+		});
+		$("#id_tick_other").hide();
+		$("label[for='id_tick_other']").hide();
+	});
+
+
+</script>
+<script>
+	$(document).ready(function(){
+		$('#id_opd').on('change', function(){
+			var demovalue = $(this).val();
+			if (demovalue == 'Other'){
+				$("#id_opd_other").show();
+				$("label[for='id_opd_other']").show();
+			}
+			else
+			{
+				$("#id_opd_other").hide();
+				$("label[for='id_opd_other']").hide();
+			}
+
+		});
+$("#id_opd_other").hide();
+$("label[for='id_opd_other']").hide();
+	});
+
+
+</script>
+<script>
+	$(document).ready(function(){
+		$('#id_other_symptoms').on('change', function(){
+			var demovalue = $(this).val();
+			if ($(this).is(':checked')){
+				$("#id_other_specify").show();
+			}
+			else
+			{
+				$("#id_other_specify").hide();
+			}
+		});
+		$("#id_other_specify").hide();
+	});
+
+
+</script>
+<script>
+	$(document).ready(function(){
+		$('#id_other_treatment').on('click', function(){
+			var demovalue = $(this).val();
+			if ($(this).is(':checked')){
+				$("#id_other_specify_treatment").show();
+			}
+			else
+			{
+				$("#id_other_specify_treatment").hide();
+			}
+		});
+		$("#id_other_specify_treatment").hide();
+	});
+
+
+</script>
+<script>
+	$(document).ready(function(){
+		$('#id_chest_xray').on('click', function(){
+			var demovalue = $(this).val();
+			if ($(this).is(':checked')){
+				$("#id_xray_findings").show();
+			}
+			else
+			{
+				$("#id_xray_findings").hide();
+			}
+		});
+		$("#id_xray_findings").hide();
+	});
+
+
+</script>
+<script>
+	$(document).ready(function(){
+		$('#id_blood_culture').on('click', function(){
+			var demovalue = $(this).val();
+			if ($(this).is(':checked')){
+				$("#id_blood_culture_findings").show();
+			}
+			else
+			{
+				$("#id_blood_culture_findings").hide();
+			}
+		});
+		$("#id_blood_culture_findings").hide();
+	});
+
+
+</script>
+<script>
+	$(document).ready(function(){
+		$('#id_other_medical').on('click', function(){
+			var demovalue = $(this).val();
+			if ($(this).is(':checked')){
+				$("#id_other_history").show();
+			}
+			else
+			{
+				$("#id_other_history").hide();
+			}
+		});
+		$("#id_other_history").hide();
+	});
+
+
+</script>
+<script>
+	$(document).ready(function(){
+		$('#id_discharged_alive').on('click', function(){
+			var demovalue = $(this).val();
+			if ($(this).is(':checked')){
+				$(".radio91").show();
+			}
+			else
+			{
+				$(".radio91").hide();
+			}
+		});
+		$(".radio91").hide();
+	});
+
+
+</script>
+<script>
+	$(document).ready(function(){
+		$('#id_death').on('click', function(){
+			var demovalue = $(this).val();
+			if ($(this).is(':checked')){
+				$(".radio93").show();
+			}
+			else
+			{
+				$(".radio93").hide();
+			}
+		});
+		$(".radio93").hide();
+	});
+
+
+</script>
+<script>
+	$(document).ready(function(){
+		$('#id_id_amr_27_10').on('change', function(){
+			var demovalue = $(this).val();
+			if ($(this).is(':checked')) {
+				$("#id_id_amr_27_other").show();
+				$("label[for='id_amr_27_other']").show();
+			}
+			else
+			{
+				$("#id_id_amr_27_other").hide();
+				$("label[for='id_amr_27_other']").hide();
+			}
+		});
+		$("#id_id_amr_27_other").hide();
+		$("label[for='id_amr_27_other']").hide();
+	});
+
+
+</script>
+<script>
+	$(document).ready(function(){
+		$('#id_pregnancy').on('change', function(){
+			var demovalue = $(this).val();
+			if(demovalue == 'Yes'){
+				$(".pregnancy").show();
+			}
+			else
+			{
+				$(".pregnancy").hide();
+			}
+		});
+		$(".pregnancy").hide();
+	});
+
+
+</script>
+<script>
+	$(document).ready(function() {
+
+		$('#submit1').click(function(e) {
+			var begD = new Date($('#id_date_of_onset_of_symptoms').val());
+			var endD = new Date($('#id_date_of_sample_collection').val());
+			var hosp = new Date($('#id_date_of_hospitalize').val());
+			var isValid = true;
+			var phc = $("#id_phc_chc").val()
+			var health = $("#id_name_of_health_facality").val()
+			var opd = $("#id_opd").val()
+			var ipd = $("#id_tick").val()
+			var hosp1 = $("#id_patient_hosp").val()
+			var hosp_name = $("#id_hospital_name").val()
+
+			$('.required1').each(function() {
+
+				if ($.trim($(this).val()) == '') {
+					isValid = false;
+					$(this).css({
+						"border": "1px solid red",
+						"background": "#FFCECE"
+					});
+					alert($(this).attr("name") + " " + 'field is empty')
+					$(this).parents('.ttt').css({"color": "red", "border": "2px solid red"});
+
+				}
+				else {
+					$(this).css({
+						"border": "",
+						"background": ""
+					});
+				}
+			});
+			if ($("#id_sample_source_0").is(':checked') && (ipd) == '' && (health) == ''){
+				confirm("Please select IPD and name of health facality")
+				isValid = false;
+				$(id_tick).css({
+					"border": "1px solid red",
+					"background": "#FFCECE"
+				});
+				$(id_name_of_health_facality).css({
+					"border": "1px solid red",
+					"background": "#FFCECE"
+				});
+
+			}
+			if ($("#id_informed_consent_1").is(':checked')  ){
+				confirm("Please get consent from the patient")
+				isValid = false;
+				$(id_informed_consent_1).css({
+					"border": "1px solid red",
+					"background": "#FFCECE"
+				});
+
+			}
+			if ($("#id_sample_source_1").is(':checked') && (phc) == '')
+			{
+				confirm("Please select OPD and name of health facality")
+				$(id_opd).css({
+					"border": "1px solid red",
+					"background": "#FFCECE"
+				});
+				$(id_phc_chc).css({
+					"border": "1px solid red",
+					"background": "#FFCECE"
+				});
+
+				isValid = false;
+			}
+            console.log($("#id_date_of_hospitalize").val())
+
+			if (hosp1 == 'Yes' && ($("#id_date_of_hospitalize").val()) == '')
+			{
+				alert("Please add  Date of hospitalization ")
+				$('#id_date_of_hospitalize').css({
+					"border": "1px solid red",
+					"background": "#FFCECE"
+				});
+
+				$("#id_date_of_hospitalize").parents('.ttt').css({"color": "red", "border": "2px solid red"});
+				isValid = false;
+			}
+			if (Date.parse(begD) > Date.parse(hosp)) {
+				isValid = false;
+				alert('Date of onset of symptom should be less than Date of hospitilization');
+				$('#id_date_of_hospitalize').css({
+					"border": "1px solid red",
+					"background": "#FFCECE"
+				});
+
+			}
+			else if (Date.parse(hosp) > Date.parse(endD)){
+				isValid = false;
+				alert('Date of hospitilization should be less than Date of sample collection');
+				$('#id_date_of_onset_of_symptoms').css({
+					"border": "1px solid red",
+					"background": "#FFCECE"
+				});
+
+			}
+			else if (Date.parse(begD) > Date.parse(endD)){
+				isValid = false;
+				alert('Date of onset of symptom should be less than Date of sample collection');
+				$('#id_date_of_onset_of_symptoms').css({
+					"border": "1px solid red",
+					"background": "#FFCECE"
+				});
+
+			}
+			if (isValid == false)
+			e.preventDefault();
+			else
+			alert('Thank you for submitting');
+		});
+	});
+
+
+</script>
+<script>
+	$(document).ready(function(){
+		$('#id_sample_source').on('change', function(){
+			$("#id_tick")[0].selectedIndex = '';
+			$("#id_name_of_health_facality")[0].selectedIndex = '';
+			$("#id_opd")[0].selectedIndex = '';
+			$("#id_phc_chc")[0].selectedIndex = '';
+		});
+	});
+
+
+</script>
+<style>
+	ul,li {
+	list-style-type: none;
+	list-style-position: outside;
+	margin: 4;
+	padding: 0;
+	}
+
+
+</style>
+{% if register1 == 0 %}
+<br>
+<div class="card col-lg  box-body ">
+    <h4>Hello {{user}}</h4>
+    <br>
+    <h4>Your Profile has not been saved successfully. Please go to add profile.
+    </h4>
+</div>
+{% else %}
+<form method="POST" data-district-url="{% url 'load_hospital' %}" data-phc-url="{% url 'load_phc'%}"
+      data-districtone-url="{% url 'load_district' %}" data-districttwo-url="{% url 'load_district' %}"
+      id="personForm" action="">
+    {% csrf_token %}
+    {% if form1.errors %}
+    {% for field in form1 %}
+    {% for error in field.errors %}
+    <div class="alert alert-danger">
+        <strong>{{field.label}} --------- {{ error|escape }}</strong>
+    </div>
+    {% endfor %}
+    {% endfor %}
+    {% endif %}
+    <br>
+    <div class="box-body">
+        <div class="box-group" id="accordion">
+            <div class="panel box box-primary ttt">
+                <div class="box-header with-border">
+                    <a class="card-link" data-toggle="collapse" href="#collapseOne">
+                        <h4> Patient information</h4>
+                    </a>
+                </div>
+                <div class="collapse  " data-parent="#accordion" id="collapseOne">
+                    <div class="box-body">
+                        <div class="row ">
+                            <div class="col-md-3">
+                                {{form1.sample_source}}
+                            </div>
+                            <div class="col-md-3 id_sample_source_0">
+                                <label class="col-md font-weight-bolder text-dark text-left">Admitted
+                                    patient(IPD)</label>
+                                {{form1.tick|addclass:'form-control '}}
+                            </div>
+                            <div class="col-md-3 id_sample_source_0 id_tick_other">
+                                <label class="col-md font-weight-bolder text-dark text-left" for="id_tick_other">Other
+                                    specify</label>
+                                {{form1.tick_other|addclass:'form-control '}}
+                            </div>
+                            <div class="col-md-3 id_sample_source_0 ">
+                                <label class="col-md font-weight-bolder text-dark text-left">Name of Health
+                                    Facility </label>
+                                {{form1.name_of_health_facality|addclass:'form-control '}}
+                            </div>
+                            <div class="col-md-3 id_sample_source_1">
+                                <label class="col-md font-weight-bolder text-dark text-left">(OPD)</label>
+                                {{form1.opd|addclass:'form-control '}}
+                            </div>
+                            <div class="col-md-3 id_sample_source_1 id_opd_other" id="opdother">
+                                <label class="col-md font-weight-bolder text-dark text-left" for="id_opd_other">Other
+                                    specify</label>
+                                {{form1.opd_other|addclass:'form-control '}}
+                            </div>
+                            <div class="col-md-3 id_sample_source_1">
+                                <label class="col-md font-weight-bolder text-dark text-left">Name of Health
+                                    Facility </label>
+                                {{form1.phc_chc|addclass:'form-control '}}
+                            </div>
+                            <div class="col-md-3 id_sample_source_1">
+                                <label class="col-md font-weight-bolder text-dark text-left">Informed consent </label>
+                                {{form1.informed_consent}}
+                            </div>
+                        </div>
+                        <br>
+                        <div class="row">
+                            <div class="col-md-3">
+                                <label class="col-md font-weight-bolder text-dark text-left">Patient ID (from health
+                                    facality) </label>
+                                {{form1.patient_id|addclass:'form-control required1'}}
+                            </div>
+                            <div class="col-md-3">
+                                <label class="col-md font-weight-bolder text-dark text-left">Patient Name </label>
+                                {{form1.patient_name|addclass:'form-control required1'}}
+                            </div>
+                            <div class="col-md-3">
+                                <label class="col-md font-weight-bolder text-dark text-left">Age</label>
+                                <div class="row">
+
+                                    <div class="col-sm-5">{{form1.ymd|addclass:'form-control '}}</div>
+                                    <div class="col-sm-5">{{form1.age|addclass:'form-control '}}</div>
+<!--                                     <div class="col-sm-4">{{form1.age|addclass:'form-control '}}</div>-->
+                                </div>
+
+
+                            </div>
+                            <div class="col-md-3">
+                                <label class="col-md font-weight-bolder text-dark text-left">Gender</label>
+                                {{form1.gender|addclass:'form-control'}}
+                            </div>
+                        </div>
+                        <br>
+                        <div class="row">
+                            <div class="col-md-3">
+                                <label class="col-md font-weight-bolder text-dark text-left">Mobile No.</label>
+                                {{form1.contact_number|addclass:'form-control'}}
+                            </div>
+                            <div class="col-md-3">
+                                <label class="col-md font-weight-bolder text-dark text-left">Pregnancy </label>
+                                {{form1.pregnancy|addclass:'form-control'}}
+                            </div>
+                            <div class="pregnancy">
+                                <div class="col-md-3">
+                                    <label class="col-md font-weight-bolder text-dark text-left">if Yes, Gestational age
+                                        in months</label>
+                                    {{form1.gestational_age_in_months|addclass:'form-control'}}
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="col-md font-weight-bolder text-dark text-left">Nationality</label>
+                                {{form1.nationality|addclass:'form-control'}}
+                            </div>
+                        </div>
+                        <br>
+                        <div class="row">
+                            <div class="col-md-3">
+                                <label class="col-md font-weight-bolder text-dark text-left">State</label>
+                                {{form1.state|addclass:'form-control'}}
+                            </div>
+                            <div class="col-md-3">
+                                <label class="col-md font-weight-bolder text-dark text-left">District</label>
+                                {{form1.district|addclass:'form-control'}}
+                            </div>
+                            <div class="col-md-3">
+                                <label class="col-md font-weight-bolder text-dark text-left">Pincode</label>
+                                {{form1.pincode|addclass:'form-control'}}
+                            </div>
+                        </div>
+                        <br>
+                        <div class="row">
+                            <div class="col-md-9">
+                                <label class="col-md font-weight-bolder text-dark text-left">Complete address</label>
+                                {{form1.complete_address|addclass:'form-control'}}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="panel box box-primary">
+                <div class="box-header with-border">
+                    <a class="collapsed card-link" data-toggle="collapse" href="#collapseTwo">
+                        <h4> Exposure History</h4>
+                    </a>
+                </div>
+                <div class="collapse" data-parent="#accordion" id="collapseTwo">
+                    <div class="box-body">
+                        <div class="row">
+                            <div class="col-md-4">
+                                {{form2.similar_illness_family}}
+                                <label class="font-weight-bolder " for="checkbox21">Similar illness in
+                                    family/neighbor</label>
+                            </div>
+                            <div class="col-md-4">
+                                {{form2.exposure_to_bird}}
+                                <label class="font-weight-bolder " for="checkbox22">Exposure to poultry/dead
+                                    bird</label>
+                            </div>
+                            <div class="col-md-4">
+                                {{form2.travel_abroad_in_past}}
+                                <label class="font-weight-bolder " for="checkbox26">H/o travel abroad in past 14
+                                    days prior to onset</label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-4">
+                                {{form2.smoker_in_family}}
+                                <label class="font-weight-bolder " for="checkbox24">Smoking (self)/ Smoker in
+                                    family</label>
+                            </div>
+                            <div class="col-md-4">
+                                {{form2.exposure_farm_animals}}
+                                <label class="font-weight-bolder " for="checkbox25">Exposure to farm animals</label>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="font-weight-bolder " for="checkbox23">No. of family members sleeping in
+                                    same room</label>
+                                {{form2.family_members_sleeping|addclass:'form-control'}}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel box box-primary ttt">
+                <div class="box-header with-border uu">
+                    <a class="collapsed card-link" data-toggle="collapse" href="#collapseThirteen">
+                        <h4> Clinical Data</h4>
+                    </a>
+                </div>
+                <div class="collapse" data-parent="#accordion" id="collapseThirteen">
+                    <div class="box-body">
+                        <div class="row">
+                            <div class="col-md-3">
+                                <label class="col-md font-weight-bolder text-dark text-left">Type of Sample</label>
+                                {{form4.sample_type|addclass:'form-control required1'}}
+                            </div>
+                            <div class="col-md-3 id_sample_type">
+                                <label class="col-md font-weight-bolder text-dark text-left">Other specify</label>
+                                {{form4.other_sample|addclass:'form-control '}}
+                            </div>
+                            <div class="col-md-3">
+                                <label class="col-md font-weight-bolder text-dark text-left">Sample ID (from
+                                    ICMR)</label>
+                                {{form4.sample_id|addclass:'form-control required1'}}
+                            </div>
+                            <div class="col-md-3">
+                                <label class="col-md font-weight-bolder text-dark text-left">Date of Onset of
+                                    Symptoms </label>
+                                {{form4.date_of_onset_of_symptoms|addclass:'form-control required1'}}
+                            </div>
+                            <div class="col-md-3 ">
+                                <label class="col-md font-weight-bolder text-dark text-left">Date of Sample
+                                    Collection</label>
+                                {{form4.date_of_sample_collection|addclass:'form-control required1'}}
+                            </div>
+                        </div>
+                        <br>
+                        <div class="row">
+                            <div class="col-md-3 id_sample_source_0">
+                                <label class="col-md font-weight-bolder text-dark text-left">Date of
+                                    Hospitalization</label>
+                                {{form4.date_of_hospitalize|addclass:'form-control'}}
+                            </div>
+                            <div class="col-md-3 id_sample_source_0">
+                                <label class="col-md font-weight-bolder text-dark text-left">Is Patient
+                                    hospitilized?</label>
+                                {{form4.patient_hosp|addclass:'form-control'}}
+                            </div>
+                            <div class="col-md-3 id_sample_source_0">
+                                <label class="col-md font-weight-bolder text-dark text-left">Hospital State</label>
+                                {{form4.state_clinical|addclass:'form-control'}}
+                            </div>
+                            <div class="col-md-3 id_sample_source_0">
+                                <label class="col-md font-weight-bolder text-dark text-left">Hospital District</label>
+                                {{form4.district_clinical|addclass:'form-control'}}
+                            </div>
+                        </div>
+                        <br>
+                    </div>
+                </div>
+            </div>
+            <div class="panel box box-primary">
+                <div class="box-header with-border">
+                    <a class="collapsed card-link" data-toggle="collapse" href="#collapseThree">
+                        <h4> Symptoms </h4>
+                    </a>
+                </div>
+                <div class="collapse" data-parent="#accordion" id="collapseThree">
+                    <div class="box-body">
+                        <div class="row">
+                            <div class="col-md-3">
+                                {{form3.fever}}
+                                <label class="font-weight-bolder " for="checkbox1">
+                                    Fever/History of fever
+                                </label>
+                            </div>
+                            <div class="col-md-3">
+                                {{form3.rigors}}
+                                <label class="font-weight-bolder " for="checkbox2">
+                                    Rigors
+                                </label>
+                            </div>
+                            <div class="col-md-3">
+                                {{form3.sputum}}
+                                <label class="font-weight-bolder " for="checkbox3">
+                                    Sputum Production
+                                </label>
+                            </div>
+                            <div class="col-md-3">
+                                {{form3.sore_throat}}
+                                <label class="font-weight-bolder " for="checkbox4">
+                                    Sore throat
+                                </label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-3">
+                                {{form3.ear_discharge}}
+                                <label class="font-weight-bolder " for="checkbox5">
+                                    Ear ache/ discharge
+                                </label>
+                            </div>
+                            <div class="col-md-3">
+                                {{form3.body_ache}}
+                                <label class="font-weight-bolder " for="checkbox6">
+                                    Body-ache
+                                </label>
+                            </div>
+                            <div class="col-md-3">
+                                {{form3.chest_pain}}
+                                <label class="font-weight-bolder " for="checkbox7">
+                                    Chest Pain
+                                </label>
+                            </div>
+                            <div class="col-md-3">
+                                {{form3.vomiting_nausea}}
+                                <label class="font-weight-bolder " for="checkbox8">
+                                    Vomiting/nausea
+                                </label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-3">
+                                {{form3.breathlessness_difficulty}}
+                                <label class="font-weight-bolder " for="checkbox9">
+                                    Breathlessness/ difficulty breathing
+                                </label>
+                            </div>
+                            <div class="col-md-3">
+                                {{form3.chills}}
+                                <label class="font-weight-bolder " for="checkbox10">
+                                    Chills
+                                </label>
+                            </div>
+                            <div class="col-md-3">
+                                {{form3.cough}}
+                                <label class="font-weight-bolder " for="checkbox11">
+                                    Cough
+                                </label>
+                            </div>
+                            <div class="col-md-3">
+                                {{form3.haemoptysis}}
+                                <label class="font-weight-bolder " for="checkbox12">
+                                    Haemoptysis
+                                </label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-3">
+                                {{form3.nasal_discharge}}
+                                <label class="font-weight-bolder " for="checkbox13">
+                                    Nasal Discharge/stuffiness
+                                </label>
+                            </div>
+                            <div class="col-md-3">
+                                {{form3.headache}}
+                                <label class="font-weight-bolder " for="checkbox14">
+                                    Headache
+                                </label>
+                            </div>
+                            <div class="col-md-3">
+                                {{form3.malaise_fatigue}}
+                                <label class="font-weight-bolder " for="checkbox15">
+                                    Malaise/Fatigue
+                                </label>
+                            </div>
+                            <div class="col-md-3">
+                                {{form3.abdominal_pain}}
+                                <label class="font-weight-bolder " for="checkbox16">
+                                    Abdominal pain
+                                </label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-3">
+                                {{form3.diarrhea}}
+                                <label class="font-weight-bolder " for="checkbox17">
+                                    Diarrhea
+                                </label>
+                            </div>
+                            <div class="col-md-3">
+                                {{form3.seizures}}
+                                <label class="font-weight-bolder " for="checkbox18">
+                                    Seizures
+                                </label>
+                            </div>
+                            <div class="col-md-3">
+                                {{form3.taste}}
+                                <label class="font-weight-bolder " for="checkbox18">
+                                    Loss of taste
+                                </label>
+                            </div>
+                            <div class="col-md-3">
+                                {{form3.smell}}
+                                <label class="font-weight-bolder " for="checkbox18">
+                                    Loss of Smell
+                                </label>
+                            </div>
+                        </div>
+                        <br>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <label class="font-weight-bolder " for="checkbox20">
+                                    Other Symptoms
+                                </label>
+                                {{form3.other_symptoms}}
+                            </div>
+                            <div class="col-md-6">
+                                {{form3.other_specify|addclass:'form-control'}}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="panel box box-primary">
+                <div class="box-header with-border">
+                    <a class="collapsed card-link" data-toggle="collapse" href="#collapsefour">
+                        <h4> For Children Under 5 Years</h4>
+                    </a>
+                </div>
+                <div class="collapse" data-parent="#accordion" id="collapsefour">
+                    <div class="box-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                {{form3.decreased_feeding}}
+                                <label class="font-weight-bolder " for="checkbox18">
+                                    Decreased feeding
+                                </label>
+                            </div>
+                            <div class="col-md-6">
+                                {{form3.lethargy_unconscious}}
+                                <label class="font-weight-bolder " for="checkbox18">
+                                    Lethargy/unconscious
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="panel box box-primary id_sample_source_0">
+                <div class="box-header with-border">
+                    <a class="collapsed card-link" data-toggle="collapse" href="#collapseseven">
+                        <h4> Clinical Signs</h4>
+                    </a>
+                </div>
+                <div class="collapse" data-parent="#accordion" id="collapseseven">
+                    <div class="box-body">
+                        <div class="row">
+                            <div class="col-md-3">
+                                <label class="col-md font-weight-bolder text-dark text-left">Respiratory
+                                    rate/minute</label>
+                                {{form4.respiratory|addclass:'form-control'}}
+                            </div>
+                            <div class="col-md-3">
+                                <label class="col-md font-weight-bolder text-dark text-left">Pulse rate/minute</label>
+                                {{form4.pulse|addclass:'form-control'}}
+                            </div>
+                            <div class="col-md-3">
+                                <label class="col-md font-weight-bolder text-dark text-left">O2 saturation (%):</label>
+                                {{form4.o2_saturation|addclass:'form-control'}}
+                            </div>
+                            <div class="col-md-3">
+                                <label class="col-md font-weight-bolder text-dark text-left">Axillary temperature
+                                    (°C):</label>
+                                {{form4.axillary_temperature|addclass:'form-control'}}
+                            </div>
+                        </div>
+                        <br>
+                        <div class="row">
+                            <div class="col-md-3">
+                                <label class="col-md font-weight-bolder text-dark text-left">BP systolic</label>
+                                {{form4.bp_systolic|addclass:'form-control'}}
+                            </div>
+                            <div class="col-md-3">
+                                <label class="col-md font-weight-bolder text-dark text-left">BP diastolic</label>
+                                {{form4.bp_diastolic|addclass:'form-control'}}
+                            </div>
+                            <div class="col-md-3">
+                                {{form4.wheeze}}
+                                <label class="font-weight-bolder " for="checkbox7">
+                                    Wheeze
+                                </label>
+                            </div>
+                            <div class="col-md-3">
+                                {{form4.nasal_flaring}}
+                                <label class="font-weight-bolder " for="checkbox7">
+                                    Nasal flaring
+                                </label>
+                            </div>
+                        </div>
+                        <br>
+                        <div class="row">
+                            <div class="col-md-3">
+                                {{form4.stridor_in_calm_patient}}
+                                <label class="font-weight-bolder " for="checkbox7">
+                                    Stridor in calm
+                                    patient
+                                </label>
+                            </div>
+                            <div class="col-md-3">
+                                {{form4.crepitation}}
+                                <label class="font-weight-bolder " for="checkbox7">
+                                    Crepitation
+                                </label>
+                            </div>
+                            <div class="col-md-3">
+                                {{form4.lower_chest_in_drawing}}
+                                <label class="font-weight-bolder " for="checkbox7">
+                                    Lower chest
+                                    in-drawing
+                                </label>
+                            </div>
+                            <div class="col-md-3">
+                                {{form4.grunting}}
+                                <label class="font-weight-bolder " for="checkbox7">
+                                    Grunting
+                                </label>
+                            </div>
+                        </div>
+                        <br>
+                        <div class="row">
+                            <div class="col-md-3">
+                                {{form4.apnea}}
+                                <label class="font-weight-bolder " for="checkbox7">
+                                    Apnea
+                                </label>
+                            </div>
+                            <div class="col-md-3">
+                                {{form4.accessory}}
+                                <label class="font-weight-bolder " for="checkbox7">
+                                    Accessory muscles use for
+                                    breathing
+                                </label>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="col-md font-weight-bolder text-dark text-left">Other</label>
+                                {{form4.other_clinical|addclass:'form-control'}}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="panel box box-primary">
+                <div class="box-header with-border">
+                    <a class="collapsed card-link" data-toggle="collapse" href="#collapsefive">
+                        <h4> Medical History</h4>
+                    </a>
+                </div>
+                <div class="collapse" data-parent="#accordion" id="collapsefive">
+                    <div class="box-body">
+                        <div class="row">
+                            <div class="col-md-4">
+                                {{form5.chronic_lung_disease}}
+                                <label class="font-weight-bolder " for="checkbox7">
+                                    Chronic lung disease(COPD/Bronchitis)
+                                </label>
+                            </div>
+                            <div class="col-md-4">
+                                {{form5.asthma}}
+                                <label class="font-weight-bolder " for="checkbox7">
+                                    Asthma
+                                </label>
+                            </div>
+                            <div class="col-md-4">
+                                {{form5.immunocompromised_state}}
+                                <label class="font-weight-bolder " for="checkbox7">
+                                    Immunocompromised state/ steroid therapy
+                                </label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-4">
+                                {{form5.tuberculosis}}
+                                <label class="font-weight-bolder " for="checkbox7">
+                                    Tuberculosis
+                                </label>
+                            </div>
+                            <div class="col-md-4">
+                                {{form5.heart_diseases}}
+                                <label class="font-weight-bolder " for="checkbox7">
+                                    Heart Diseases
+                                </label>
+                            </div>
+                            <div class="col-md-4">
+                                {{form5.malignancy_cancer}}
+                                <label class="font-weight-bolder " for="checkbox7">
+                                    Malignancy /Cancer
+                                </label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-4">
+                                {{form5.chronic_diarrhea_in_children}}
+                                <label class="font-weight-bolder " for="checkbox7">
+                                    Chronic diarrhea in children under 5 year
+                                </label>
+                            </div>
+                            <div class="col-md-4">
+                                {{form5.diabetes}}
+                                <label class="font-weight-bolder " for="checkbox7">
+                                    Diabetes
+                                </label>
+                            </div>
+                            <div class="col-md-4">
+                                {{form5.diabetes}}
+                                <label class="font-weight-bolder " for="checkbox7">
+                                    Diabetes
+                                </label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-4">
+                                {{form5.chronic_liver_disease}}
+                                <label class="font-weight-bolder " for="checkbox7">
+                                    Chronic liver disease
+                                </label>
+                            </div>
+                            <div class="col-md-4">
+                                {{form5.chronic_renal_disease}}
+                                <label class="font-weight-bolder " for="checkbox7">
+                                    Chronic renal disease
+                                </label>
+                            </div>
+                            <div class="col-md-4">
+                                {{form5.chronic_neurological}}
+                                <label class="font-weight-bolder " for="checkbox7">
+                                    Chronic neurological disease
+                                </label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-4">
+                                {{form5.hematologic_disorders}}
+                                <label class="font-weight-bolder " for="checkbox7">
+                                    Hematologic disorders e.g. Thalassemia
+                                </label>
+                            </div>
+                            <div class="col-md-4">
+                                {{form5.hypertension}}
+                                <label class="font-weight-bolder " for="checkbox7">
+                                    Hypertension
+                                </label>
+                            </div>
+                            <div class="col-md-4">
+                                {{form5.obesity}}
+                                <label class="font-weight-bolder " for="checkbox7">
+                                    Obesity
+                                </label>
+                            </div>
+                        </div>
+                        <br>
+                        <div class="row">
+                            <div class="col-md-3">
+                                {{form5.other_medical}}
+                                <label class="font-weight-bolder " for="checkbox7">
+                                    Other (specify)
+                                </label>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="font-weight-bolder " for="checkbox7">
+                                    Other (specify)
+                                </label>
+                            </div>
+                            <div class="col-md-3">
+                                {{form5.other_history|addclass:'form-control'}}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="panel box box-primary id_sample_source_0">
+                <div class="box-header with-border">
+                    <a class="collapsed card-link" data-toggle="collapse" href="#collapseeight">
+                        <h4> Treatment</h4>
+                    </a>
+                </div>
+                <div class="collapse" data-parent="#accordion" id="collapseeight">
+                    <div class="box-body">
+                        <div class="row">
+                            <div class="col-md-4">
+                                {{form6.antibiotics}}
+                                <label class="font-weight-bolder " for="checkbox7">
+                                    Antibiotics
+                                </label>
+                            </div>
+                            <div class="col-md-4">
+                                {{form6.oxygen}}
+                                <label class="font-weight-bolder " for="checkbox7">
+                                    Oxygen
+                                </label>
+                            </div>
+                            <div class="col-md-4">
+                                {{form6.steroid}}
+                                <label class="font-weight-bolder " for="checkbox7">
+                                    Steroid
+                                </label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-4">
+                                {{form6.antivirals}}
+                                <label class="font-weight-bolder " for="checkbox7">
+                                    Antivirals (Tamiflu/ Zanamavir/ Peramivir) in past 2 weeks
+                                </label>
+                            </div>
+                            <div class="col-md-4">
+                                {{form6.bronchodilators}}
+                                <label class="font-weight-bolder " for="checkbox7">
+                                    Bronchodilators
+                                </label>
+                            </div>
+                            <div class="col-md-4">
+                                {{form6.ventilation}}
+                                <label class="font-weight-bolder " for="checkbox7">
+                                    Mechanical ventilation (intubation)
+                                </label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-4">
+                                {{form6.cpap}}
+                                <label class="font-weight-bolder " for="checkbox7">
+                                    CPAP (Continuous positive airway pressure
+                                </label>
+                            </div>
+                            <div class="col-md-4">
+                                {{form6.other_treatment}}
+                                <label class="font-weight-bolder " for="checkbox7">
+                                    Other (specify)
+                                </label>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="font-weight-bolder " for="checkbox7">
+                                    Other (specify)
+                                </label>
+                                {{form6.other_specify_treatment|addclass:'form-control'}}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel box box-primary id_sample_source_0">
+                <div class="box-header with-border">
+                    <a class="collapsed card-link" data-toggle="collapse" href="#collapsenine">
+                        <h4> Investigations</h4>
+                    </a>
+                </div>
+                <div class="collapse" data-parent="#accordion" id="collapsenine">
+                    <div class="box-body">
+                        <div class="row">
+                            <div class="col-md-3">
+                                <label class="col-md font-weight-bolder text-dark text-left">Hematocrit</label>
+                                {{form7.hematocrit|addclass:'form-control'}}
+                            </div>
+                            <div class="col-md-3">
+                                <label class="col-md font-weight-bolder text-dark text-left">Hb</label>
+                                {{form7.hb|addclass:'form-control'}}
+                            </div>
+                            <div class="col-md-3">
+                                <label class="col-md font-weight-bolder text-dark text-left">WBC (leukocytes)
+                                    count</label>
+                                {{form7.wbc|addclass:'form-control'}}
+                            </div>
+                        </div>
+                        <br>
+                        <label class="col-md font-weight-bolder text-dark text-left">Differential leukocytes
+                            count</label>
+                        <br>
+                        <div class="row">
+                            <div class="col-md-3">
+                                <label class="col-md font-weight-bolder text-dark text-left">Lymphocytes (%)</label>
+                                {{form7.lymphocytes|addclass:'form-control'}}
+                            </div>
+                            <div class="col-md-3">
+                                <label class="col-md font-weight-bolder text-dark text-left">Monocytes (%)</label>
+                                {{form7.monocytes|addclass:'form-control'}}
+                            </div>
+                            <div class="col-md-3">
+                                <label class="col-md font-weight-bolder text-dark text-left">Neutrophil (%)</label>
+                                {{form7.neutrophil|addclass:'form-control'}}
+                            </div>
+                            <div class="col-md-3">
+                                <label class="col-md font-weight-bolder text-dark text-left">Basophil (%)</label>
+                                {{form7.basophil|addclass:'form-control'}}
+                            </div>
+                        </div>
+                        <br>
+                        <div class="row">
+                            <div class="col-md-3">
+                                <label class="col-md font-weight-bolder text-dark text-left">Eosinophil (%)</label>
+                                {{form7.eosinophil|addclass:'form-control'}}
+                            </div>
+                            <div class="col-md-3">
+                                <label class="col-md font-weight-bolder text-dark text-left">Platelet (Thrombocytes)
+                                    Count </label>
+                                {{form7.platelet|addclass:'form-control'}}
+                            </div>
+                            <div class="col-md-3">
+                                {{form7.chest_xray}}
+                                <label class="font-weight-bolder " for="checkbox7">
+                                    Chest X-ray
+                                </label>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="col-md font-weight-bolder text-dark text-left">Findings by
+                                    radiologist</label>
+                                {{form7.xray_findings|addclass:'form-control'}}
+                            </div>
+                        </div>
+                        <br>
+                        <div class="row">
+                            <div class="col-md-3">
+                                {{form7.sepsis}}
+                                <label class="font-weight-bolder " for="checkbox7">
+                                    Sepsis
+                                </label>
+                            </div>
+                            <div class="col-md-3">
+                                {{form7.blood_culture}}
+                                <label class="font-weight-bolder " for="checkbox7">
+                                    Blood Culture
+                                </label>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="col-md font-weight-bolder text-dark text-left">Findings if any</label>
+                                {{form7.blood_culture_findings|addclass:'form-control'}}
+                            </div>
+                            <div class="col-md-3">
+                                <label class="col-md font-weight-bolder text-dark text-left">ESR </label>
+                                {{form7.esr|addclass:'form-control'}}
+                            </div>
+                        </div>
+                        <br>
+                        <div class="row">
+                            <div class="col-md-3">
+                                {{form7.admitted_in_icu}}
+                                <label class="font-weight-bolder " for="checkbox7">
+                                    Admitted in ICU
+                                </label>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="col-md font-weight-bolder text-dark text-left">Date of ICU
+                                    admission</label>
+                                {{form7.date_of_icu_admission|addclass:'form-control'}}
+                            </div>
+                            <div class="col-md-3">
+                                <label class="col-md font-weight-bolder text-dark text-left">Physician clinical
+                                    diagnosis</label>
+                                {{form7.physician_clinical_diagnosis|addclass:'form-control'}}
+                                <br>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="panel box box-primary id_sample_source_0">
+                <div class="box-header with-border">
+                    <a class="collapsed card-link" data-toggle="collapse" href="#collapseten">
+                        <h4> Final Outcome</h4>
+                    </a>
+                </div>
+                <div class="collapse" data-parent="#accordion" id="collapseten">
+                    <div class="box-body">
+                        <div class="row">
+                            <div class="col-md-3">
+                                {{form7.discharged_alive}}
+                                <label class="font-weight-bolder " for="checkbox7">
+                                    Discharged alive
+                                </label>
+                            </div>
+                            <div class="radio91 col-md-3">
+                                <label class="col-md font-weight-bolder text-dark text-left">Date of discharge</label>
+                                {{form7.date_of_discharge|addclass:'form-control'}}
+                            </div>
+                            <div class="col-md-3">
+                                {{form7.death}}
+                                <label class="font-weight-bolder " for="checkbox7">
+                                    Death/Died
+                                </label>
+                            </div>
+                            <div class="radio93 col-md-3">
+                                <label class="col-md font-weight-bolder text-dark text-left">Date of death</label>
+                                {{form7.date_of_death|addclass:'form-control'}}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="panel box  box-primary">
+                <div class="box-header with-border">
+                    <a class="collapsed card-link" data-toggle="collapse" href="#collapseeleven">
+                        <h4> Vaccination History</h4>
+
+                    </a>
+                </div>
+                <div class="collapse" data-parent="#accordion" id="collapseeleven">
+                    <div class="box-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                {{form8.influenza}}
+                                <label class="font-weight-bolder " for="checkbox7">
+                                    H/o influenza vaccination within last
+                                    1yr
+                                </label>
+                            </div>
+                            <div class="col-md-6">
+                                {{form8.antivirals}}
+                                <label class="font-weight-bolder " for="checkbox7">
+                                    Antivirals (Tamiflu) in past 2 weeks
+                                </label>
+                            </div>
+                        </div>
+                        <br>
+                        <div class="influenza">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <label class="col-md font-weight-bolder text-dark text-left">Flu vaccine - Name of
+                                        vaccine</label>
+                                    {{form8.flu_vac_name1|addclass:'form-control'}}
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="col-md font-weight-bolder text-dark text-left">Date of
+                                        vaccination</label>
+                                    {{form8.flu_vac_date1|addclass:'form-control'}}
+                                </div>
+                            </div>
+                            <br>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <label class="col-md font-weight-bolder text-dark text-left">Flu vaccine - Name of
+                                        vaccine</label>
+                                    {{form8.flu_vac_name2|addclass:'form-control'}}
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="col-md font-weight-bolder text-dark text-left">Date of
+                                        vaccination</label>
+                                    {{form8.flu_vac_date2|addclass:'form-control'}}
+                                </div>
+                            </div>
+                            <br>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <label class="col-md font-weight-bolder text-dark text-left">SARS-CoV-2 vaccine - Name
+                                    of vaccine (Dose-1) </label>
+                                {{form8.sar_vac_name1|addclass:'form-control'}}
+                            </div>
+                            <div class="col-md-6">
+                                <label class="col-md font-weight-bolder text-dark text-left">Date of vaccination
+                                    (Dose-1) </label>
+                                {{form8.sar_vac_date1|addclass:'form-control'}}
+                            </div>
+                        </div>
+                        <br>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <label class="col-md font-weight-bolder text-dark text-left">SARS-CoV-2 vaccine - Name
+                                    of vaccine
+                                    (Dose-2) </label>
+                                {{form8.sar_vac_name2|addclass:'form-control'}}
+                            </div>
+                            <div class="col-md-6">
+                                <label class="col-md font-weight-bolder text-dark text-left">Date of vaccination
+                                    (Dose-2) </label>
+                                {{form8.sar_vac_date2|addclass:'form-control'}}
+                            </div>
+                        </div>
+                        <br>
+
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6">
+                    <label class="col-md font-weight-bolder text-dark text-left">Name of interviewer</label>
+                </div>
+                <div class="col-md-6">
+                    {{form1.name_of_interviewer|addclass:'form-control '}}
+                </div>
+            </div>
+
+            <br>
+            <center>
+                <button class="btn btn-primary" type="submit" id="submit1">Submit</button>
+            </center>
+            <br>
+        </div>
+    </div>
+</form>
+{% endif %}{% endblock %}

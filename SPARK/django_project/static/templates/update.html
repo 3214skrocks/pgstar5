@@ -1,0 +1,252 @@
+{%  extends 'main.html' %}
+{% block content %}
+{% load static %}
+{% load extra %}
+{% load custom_tags %}
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<script>
+	$(document).ready(function(){
+	$('#id_iec_clearance').on('change', function(){
+	var demovalue = $(this).val();
+	if(demovalue == 'Yes'){
+	$(".id_iec_clearance").show();
+	}
+	else
+	{
+	$(".id_iec_clearance").hide();
+	}
+	});
+	$(".id_iec_clearance").hide();
+	});
+
+</script>
+<script>
+	$(document).ready(function(){
+		$("#id_state").on('change',function () {
+			const url = $("#personForm").attr("data-district-url");
+			const DistrictId = $(this).val();  // get the selected country ID from the HTML input
+			console.log(DistrictId);
+			$.ajax({                       // initialize an AJAX request
+				url: url,                    // set the url of the request (= /persons/ajax/load-cities/ )
+				data: {
+					'district_id': DistrictId       // add the town id to the GET parameters
+				},
+				success: function (data) {   // `data` is the return of the `load_cities` view function
+					$("#id_district").html(data);
+				}
+			});
+		});
+	});
+
+</script>
+<body>
+<form method="POST" data-district-url="{% url 'load_district' %}" id="personForm" action=""
+      enctype="multipart/form-data">
+    <section class="content">
+        <div class="row">
+            <div class="col-xs-12">
+                <div class="box box-primary">
+                    <div class="box-header">
+                        <!--                    <h3 class="box-title">Total  Record</h3>-->
+                    </div>
+                    <div class="box-body">
+                        {% csrf_token %}
+                        <div class="container">
+                            <br>
+                            <center><h3>Update your profile</h3></center>
+                            <br>
+                            {{form.media}}
+                            <!--    {{form.user}}-->
+                            <!-- <div class="row"> -->
+                            <div class="container">
+                                <br>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <label class="col-sm font-weight-bolder text-dark text-left">Name of the
+                                            Principal
+                                            Investigator</label>
+                                        <!-- <div class="col-md-6"> -->
+                                        {{form.principal_invest_name|addclass:'form-control'}}
+                                        <!-- </div> -->
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="col-sm font-weight-bolder text-dark text-left">Department
+                                            name</label>
+                                        <!-- <div class="col-md-6"> -->
+                                        {{form.dept_name|addclass:'form-control'}}
+                                        <!-- </div> -->
+                                    </div>
+                                </div>
+                                <br>
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <label class="col-sm font-weight-bolder text-dark text-left">Name of
+                                            institute</label>
+                                        <!-- <div class="col-md-6"> -->
+                                        {{form.institute_name|addclass:'form-control'}}
+                                        <!-- </div> -->
+                                    </div>
+                                </div>
+                                <br>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <label class="col-sm font-weight-bolder text-dark text-left">E-mail</label>
+                                        <!-- <div class="col-md-6"> -->
+                                        {{form.email|addclass:'form-control'}}
+                                        <!-- </div> -->
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="col-sm font-weight-bolder text-dark text-left">Mobile</label>
+                                        <!-- <div class="col-md-6"> -->
+                                        {{form.mobile|addclass:'form-control'}}
+                                        <!-- </div> -->
+                                    </div>
+                                </div>
+                                <br>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <label class="col-sm font-weight-bolder text-dark text-left">Staff
+                                            detail</label>
+                                        <!-- <div class="col-md-6"> -->
+                                        {{form.staff_det1|addclass:'form-control'}}
+                                        <!-- </div> -->
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="col-sm font-weight-bolder text-dark text-left">Date of
+                                            joining</label>
+                                        <!-- <div class="col-md-6"> -->
+                                        {{form.staff_det1_date|addclass:'form-control'}}
+                                        <!-- </div> -->
+                                    </div>
+                                </div>
+                                <br>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <label class="col-sm font-weight-bolder text-dark text-left">Staff
+                                            detail</label>
+                                        <!-- <div class="col-md-6"> -->
+                                        {{form.staff_det2|addclass:'form-control'}}
+                                        <!-- </div> -->
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="col-sm font-weight-bolder text-dark text-left">Date of
+                                            joining</label>
+                                        <!-- <div class="col-md-6"> -->
+                                        {{form.staff_det2_date|addclass:'form-control'}}
+                                        <!-- </div> -->
+                                    </div>
+                                </div>
+                                <br>
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <label class="col-sm font-weight-bolder text-dark text-left">Address</label>
+                                        <!-- <div class="col-md-6"> -->
+                                        {{form.address|addclass:'form-control'}}
+                                        <!-- </div> -->
+                                    </div>
+                                </div>
+                                <br>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <label class="col-sm font-weight-bolder text-dark text-left">State</label>
+                                        <!-- <div class="col-md-6"> -->
+                                        {{form.state|addclass:'form-control'}}
+                                        <!-- </div> -->
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="col-sm font-weight-bolder text-dark text-left">District</label>
+                                        <!-- <div class="col-md-6"> -->
+                                        {{form.district|addclass:'form-control'}}
+                                        <!-- </div> -->
+                                    </div>
+                                </div>
+                                <br>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <label class="col-sm font-weight-bolder text-dark text-left">Fund recieve
+                                            date</label>
+                                        <!-- <div class="col-md-6"> -->
+                                        {{form.fund_recieve_date|addclass:'form-control'}}
+                                        <!-- </div> -->
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="col-sm font-weight-bolder text-dark text-left">Institutional
+                                            Ethical Clearance</label>
+                                        <!-- <div class="col-md-6"> -->
+                                        {{form.iec_clearance|addclass:'form-control'}}
+                                        <!-- </div> -->
+                                    </div>
+                                </div>
+                                <br>
+                                <div class="id_iec_clearance">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <label class="col-sm font-weight-bolder text-dark text-left">Upload
+                                                file</label>
+                                            <!-- <div class="col-md-6"> -->
+                                            {{form.upload_clearance}}
+                                            <!-- </div> -->
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="col-sm font-weight-bolder text-dark text-left">If no
+                                                when</label>
+                                            <!-- <div class="col-md-6"> -->
+                                            {{form.no_when|addclass:'form-control'}}
+                                            <!-- </div> -->
+                                        </div>
+                                    </div>
+                                </div>
+                                <br>
+                            </div>
+                            <br>
+                        </div>
+                        <br>
+                        <div class="container">
+                            <h3>Name of CHC/PHC</h3>
+                            <br>
+                            <div class="container">
+                                {{ formset1.management_form }}
+                                <table class="table-sm  table-bordered table">
+                                    <tbody>
+                                    {% for i in formset1 %}
+                                    <tr>
+                                        <td>{{i}}</td>
+                                    </tr>
+                                    {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <br>
+                        <div class="container">
+                            <h3>Name of Hospital</h3>
+                            <br>
+                            <div class="container">
+                                {{ formset3.management_form }}
+                                <table class="table-sm  table-bordered table">
+                                    <tbody>
+                                    {% for i in formset3 %}
+                                    <tr>
+                                        <td>{{i}}</td>
+                                    </tr>
+                                    {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <center>
+                            <button class="btn btn-primary" type="submit">Submit</button>
+                        </center>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+</form>
+
+</body>
+</html>
+
+
+{% endblock %}

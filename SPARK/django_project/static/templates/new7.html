@@ -1,0 +1,239 @@
+{% load static %}
+<!--[if lt IE 7 ]>
+<html class="ie ie6" lang="en"> <![endif]-->
+<!--[if IE 7 ]>
+<html class="ie ie7" lang="en"> <![endif]-->
+<!--[if IE 8 ]>
+<html class="ie ie8" lang="en"> <![endif]-->
+<!--[if (gte IE 9)|!(IE)]><!-->
+<html lang="en"> <!--<![endif]-->
+<head>
+    <!-- Basic Page Needs -->
+    <meta charset="utf-8">
+    <title>RDRDB</title>
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <!-- Mobile Specific Metas -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <!-- CSS Style -->
+    <link rel="stylesheet" href="{% static 'static1/css/style.css' %}">
+    <!-- Color Skins -->
+    <link rel="stylesheet" href="{% static 'static1/css/skins/blue.css' %}" name="skins">
+    <!-- Layout Style -->
+    <link rel="stylesheet" href="{% static 'static1/css/layout/wide.css' %}" name="layout">
+    <!-- Style Switcher Box -->
+    <link rel="stylesheet" href="{% static 'static1/css/layout/switcher.css' %}">
+    <!-- Small Icons -->
+    <link rel="stylesheet" href="{% static 'static1/css/icons.css' %}">
+    <!-- Start JavaScript -->
+    <script src="{% static 'static1/js/jquery-1.7.2.min.js' %}"></script> <!-- jQuery library -->
+    <script src="{% static 'static1/js/jquery.easing.1.3.min.js' %}"></script> <!-- jQuery Easing -->
+    <script src="{% static 'static1/js/jquery-ui.min.js' %}"></script> <!-- jQuery Ui -->
+    <script src="{% static 'static1/js/jquery.cookie.js' %}"></script> <!-- jQuery cookie -->
+    <script src="{% static 'static1/js/jquery.uniform.min.js' %}"></script> <!-- jQuery Uniform -->
+    <script src="{% static 'static1/js/ddsmoothmenu.js' %}"></script> <!-- Nav Menu ddsmoothmenu -->
+    <script src="{% static 'static1/js/jquery.flexslider.js' %}"></script> <!-- Flex Slider  -->
+    <script src="{% static 'static1/js/jquery.eislideshow.js' %}"></script> <!-- Elastic Slider  -->
+    <script src="{% static 'static1/js/jquery.iconmenu.js' %}"></script> <!-- Sliding Text and Icon Menu Style  -->
+    <script src="{% static 'static1/js/colortip.js' %}"></script> <!-- Colortip Tooltip Plugin  -->
+    <script src="{% static 'static1/js/tytabs.js' %}"></script> <!-- jQuery Plugin tytabs  -->
+    <script src="{% static 'static1/js/carousel.js' %}"></script> <!-- jQuery Carousel  -->
+    <script src="{% static 'static1/js/jquery.prettyPhoto.js' %}"></script> <!-- jQuery Prettyphoto  -->
+    <script src="{% static 'static1/js/jquery.isotope.min.js' %}"></script> <!-- Isotope Filtering  -->
+    <script src="{% static 'static1/js/selectnav.js' %}"></script> <!-- Responsive Navigation Menu by SelectNav -->
+    <script src="{% static 'static1/js/jquery.ui.totop.js' %}"></script> <!-- UItoTop plugin  -->
+    <script src="{% static 'static1/js/custom.js' %}"></script> <!-- Custom Js file for javascript in html -->
+    <script src="{% static 'static1/js/jquery.tweet.js' %}"></script> <!-- jQuery Tweets -->
+    <script src="{% static 'static1/js/jflickrfeed.min.js' %}"></script> <!-- jQuery Flickr -->
+    <script src="{% static 'static1/js/twitter-flickr-options.js' %}"></script> <!-- jQuery Tweets Options -->
+    <!-- <script src="{% static 'static1/js/styleswitch.js' %}"></script>--> <!-- Style Switcher -->
+    <!-- End JavaScript -->
+    <!--[if lt IE 9]>
+    <script src="{% static 'static1/js/html5.js' %}"></script>
+    <![endif]-->
+    <!-- FOR FOOTER SLODER -->
+    <link href="{% static 'static1/hslider/css/style.css' %}" rel="stylesheet" type="text/css"/>
+    <script type="text/javascript" src="{% static 'static1/hslider/js/jquery.flexisel.js' %}"></script>
+    <!-- END OF FOOTER SLIDER -->
+</head>
+<body>
+<div style="background: #007981;">
+    <div class="container" style="background:#007981; padding: 5px 0px 5px 0px;">
+        <div id="wrap" class="boxed">
+            <div class="eight columns">
+                <!--<span class="phone icon white" style="float:left;"></span>--><p class="copyright"
+                                                                                    style="color:#fff; font-size: 15; font-weight: bold; margin:0px;">
+                <!--011 - 26542469 |--> <span class="e-mail icon white"></span></p>
+            </div>
+            <div class="eight columns">
+                <div class="social">
+							<span class="copyright" style="color:#fff; font-weight: bold; font-size: 16;">
+								<a href="{% url 'login' %}" target="_blank"
+                                   style="color:#fff; padding-left:10px; ">Login/Register</a></span>
+                </div>
+            </div>
+        </div>
+    </div><!-- End container -->
+</div>
+<div id="wrap" class="boxed">
+    <header>
+        <div class="container clearfix">
+            <div style="margin-bottom: 10px;">
+                <a href="index.html">
+                    <img src="{% static  'website/header.jpg' %}" alt="indicleft"/>
+                </a>
+            </div>
+        </div>
+        <div class="container clearfix">
+            <div class="sixteen columns" style=" background-color:#70a8d3;">
+                <nav id="menu" class="navigation">
+                    <ul id="nav" style="float:left;">
+								<li><a href="{% url 'home' %}"
+								style="padding: 10px 20px 10px 15px; color: #000;">Home</a></li>
+								<li><a href="{% url 'aboutus' %}" style="padding: 10px 20px 10px 15px; color: #000;">About
+								us</a></li>
+								<li><a href="{% url 'resources' %}"
+								style="padding: 10px 20px 10px 15px; color: #000;">Resources</a></li>
+								<li><a href="{% url 'partner' %}"
+								style="padding: 10px 20px 10px 15px; color: #000;">Partners</a></li>
+
+								<li><a href="{% url 'registry' %}"
+								style="padding: 10px 20px 10px 15px; color: #000;">Rare Disease Registry</a></li>
+								<li><a href="{% url 'keyword' %}"
+								style="padding: 10px 20px 10px 15px; color: #000;">Keword</a></li>
+								<li><a href="{% url 'contact' %}"
+								style="padding: 10px 20px 10px 15px; color: #000;">Contact Us</a></li>
+								<li><a href="{% url 'login' %}" target="_blank"
+								style="padding: 10px 20px 10px 15px; color: #000;">Login</a></li>
+							</ul>
+                </nav>
+            </div><!-- End Menu -->
+            <div class="sixteen columns">
+                <hr/>
+            </div>
+        </div><!-- End Container -->
+    </header><!-- <<< End Header >>> -->
+    <div class="container clearfix">
+        <div class="sixteen columns"><h1 class="page-title">Rare Diseases Registry <span class="line"></span></h1></div>
+        <!-- Page Title -->
+        <div id="description">
+            <div class="sixteen columns">
+                <div class="description" style="background-color: #e4f7ff;">
+                    <p style="font-weight:bold; color:#000; text-align: justify;">
+                         <strong>ICMR National Registry for Rare and other Inherited disorders (NRROID)</strong>
+
+                        More than 70 million people in India suffer from the plethora of rare diseases, manifesting in
+                        childhood, which remains with them throughout their lives. ICMR National Registry for Rare and
+                        other Inherited disorders (NRROID) was initiated in November 2019 in collaboration with AIIMS,
+                        New Delhi to collect useful data on demography, phenotype, natural history, evolution and
+                        outcomes of specific diseases with/ without treatment. Other objectives of the registry are to
+                        support research on genetic, molecular and physiological basis of rare disease, to establish a
+                        patient base for evaluating drugs, medical devices, and orphan products and to connect affected
+                        patient’s families, and clinicians. The disorders on which data is being collected have been
+                        broadly classified under six categories viz. Lysosomal storage disease, Inborn errors of
+                        metabolism, skeletal dysplasias, haematological disorders, primary immune deficiency,
+                        neuromuscular disorders. 19 centres from all over the country are contributing to the registry
+                        at present. Data on over 4000 cases of Rare diseases has been collected till date under the
+                        registry.
+                    </p>
+                </div>
+            </div>
+        </div><!-- End description -->
+
+        <div class="meet-team">
+
+
+            <!-- End team -->
+        </div><!-- End meet team -->
+        <div class="clients clearfix">
+            <div class="sixteen columns">
+                <div class="yui-gc">
+                    <div class="yui-u first">
+                        <ul class="item1" id="flexiselDemo3">
+                            <li><a href="https://www.icmr.org.in/#"><img
+                                    src="{% static 'static1/images/img/clients/client-1.jpg' %}" alt=""/></a></li>
+                            <li><a href="https://www.csir.res.in/"><img
+                                    src="{% static 'static1/images/img/clients/client-2.jpg' %}" alt=""/></a></li>
+                            <li><a href="https://www.bdtindia.gov.in/#"><img
+                                    src="{% static 'static1/images/img/clients/client-3.jpg' %}" alt=""/></a></li>
+                            <li><a href="https://www.dst.gov.in/#"><img
+                                    src="{% static 'static1/images/img/clients/client-4.jpg' %}" alt=""/></a></li>
+                        </ul>   <!--<h2 class="title">Our Clients <span class="line"></span></h2>-->
+                    </div>
+                </div>
+            </div>
+        </div><!-- End clients -->
+    </div><!-- <<< End Container >>> -->
+    <footer>
+        <div class="container">
+            <div class="sixteen columns bottom"></div>
+            <div class="eight columns">
+                <span class="copyright">&copy; Copyright 2020 by RDRDB. All Rights Reserved. Designed by BMI division ICMR.</span>
+            </div>
+            <div class="eight columns">
+                <div class="social">
+                    <a href="#"><img src="{% static 'static1/images/icons/twitter.png' %}" alt=""/></a>
+                    <a href="#"><img src="{% static 'static1/images/icons/facebook.png' %}" alt=""/></a>
+                    <!--<a href="#"><img src="{% static 'static1/images/icons/skype.png' %}" alt="" /></a>
+                        <a href="#"><img src="{% static 'static1/images/icons/digg.png' %}" alt="" /></a>
+                        <a href="#"><img src="{% static 'static1/images/icons/linkedin.png' %}" alt="" /></a>
+                    <a href="#"><img src="{% static 'static1/images/icons/vimeo.png' %}" alt="" /></a>-->
+                </div>
+            </div>
+        </div><!-- End container -->
+    </footer><!-- <<< End Footer >>> -->
+</div><!-- End wrap -->
+<!-- FOR FOOTER SLIDER -->
+<script type="text/javascript">
+	$(window).load(function() {
+		$("#flexiselDemo1").flexisel();
+		$("#flexiselDemo2").flexisel({
+			enableResponsiveBreakpoints: true,
+			responsiveBreakpoints: {
+				portrait: {
+					changePoint:480,
+					visibleItems: 1
+				},
+				landscape: {
+					changePoint:640,
+					visibleItems: 2
+				},
+				tablet: {
+					changePoint:768,
+					visibleItems: 3
+				}
+			}
+		});
+		$("#flexiselDemo3").flexisel({
+			visibleItems: 5,
+			animationSpeed: 1000,
+			autoPlay: true,
+			autoPlaySpeed: 3000,
+			pauseOnHover: true,
+			enableResponsiveBreakpoints: true,
+			responsiveBreakpoints: {
+				portrait: {
+					changePoint:480,
+					visibleItems: 1
+				},
+				landscape: {
+					changePoint:640,
+					visibleItems: 2
+				},
+				tablet: {
+					changePoint:768,
+					visibleItems: 3
+				}
+			}
+		});
+		$("#flexiselDemo4").flexisel({
+			clone:false
+		});
+	});
+
+
+</script>
+<!-- END OF FOOTER SLIDER -->
+</body>
+<!-- Mirrored from themes.jozoor.com/crevision-html/white/about.html by HTTrack Website Copier/3.x [XR&CO'2014], Tue, 29 Jan 2019 05:31:40 GMT -->
+</html>

@@ -1,0 +1,2708 @@
+{%  extends 'main.html' %} {% load static %} {% block content %} {% load extra %}
+<br>
+<center>
+
+  <a class="btn btn-danger" href="{% url 'update_dataentry' profile.id %}">Update form </a>
+  <a class="btn btn-warning" href="{% url 'view_followup' profile.id %}">View followup form</a>
+			</center>
+
+<form action="" class="post-form" method="POST">
+	{% csrf_token %}
+	<div class="container">
+		<br>
+		<div id="accordion">
+			<div class="card">
+				<div class="card-header">
+					<a class="card-link" data-toggle="collapse" href="#collapseOne">
+						<h5>Symptom details</h5>
+					</a>
+				</div>
+				<div class="collapse show " data-parent="#accordion" id="collapseOne">
+					<div class="card-body">
+						<div class="form-row  no-gutters">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">a. SOB</label>
+								{{form1.sob}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Year</label>
+								{{form1.sob_year}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Month</label>
+								{{form1.sob_month}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Days</label>
+								{{form1.sob_days}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">b. Cough</label>
+								{{form1.cough}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Year</label>
+								{{form1.cough_year}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Month</label>
+								{{form1.cough_month}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Days</label>
+								{{form1.cough_days}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">c. Sputum</label>
+								{{form1.sputum}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Year</label>
+								{{form1.sputum_year}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Month</label>
+								{{form1.sputum_month}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Days</label>
+								{{form1.sputum_days}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">d. Chest Pain</label>
+								{{form1.chest_pain}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Year</label>
+								{{form1.chest_pain_year}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Month</label>
+								{{form1.chest_pain_month}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Days</label>
+								{{form1.chest_pain_days}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">e. Wheeze</label>
+								{{form1.wheeze}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Year</label>
+								{{form1.wheeze_year}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Month</label>
+								{{form1.wheeze_month}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Days</label>
+								{{form1.wheeze_days}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">f. Hematuria</label>
+								{{form1.hematuria}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Year</label>
+								{{form1.hematuria_year}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Month</label>
+								{{form1.hematuria_month}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Days</label>
+								{{form1.hematuria_days}}
+							</div>
+						</div>
+						<hr>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div id="accordion1">
+			<div class="card">
+				<div class="card-header">
+					<a class="card-link" data-toggle="collapse" href="#collapsetwo">
+						<h5>Extrapulmonary symptoms</h5>
+					</a>
+				</div>
+				<div class="collapse  " data-parent="#accordion" id="collapsetwo">
+					<div class="card-body">
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">a. Reynaud’s phenomenon</label>
+								{{form1.reynauds_phenomenon}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Year</label>
+								{{form1.reynauds_phenomenon_year}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Month</label>
+								{{form1.reynauds_phenomenon_month}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Days</label>
+								{{form1.reynauds_phenomenon_days}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">b. Dry eye/mouth</label>
+								{{form1.dry_eye_mouth}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Year</label>
+								{{form1.dry_eye_mouth_year}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Month</label>
+								{{form1.dry_eye_mouth_month}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Days</label>
+								{{form1.dry_eye_mouth_days}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">c. Skin rash</label>
+								{{form1.skin_rash}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Year</label>
+								{{form1.skin_rash_year}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Month</label>
+								{{form1.skin_rash_month}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Days</label>
+								{{form1.skin_rash_days}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">d. Joint Pain</label>
+								{{form1.joint_pain}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Year</label>
+								{{form1.joint_pain_year}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Month</label>
+								{{form1.joint_pain_month}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Days</label>
+								{{form1.joint_pain_days}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">e. Oral ulcers</label>
+								{{form1.oral_ulcers}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Year</label>
+								{{form1.oral_ulcers_year}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Month</label>
+								{{form1.oral_ulcers_month}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Days</label>
+								{{form1.oral_ulcers_days}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">f. Digital/Hand ulcer</label>
+								{{form1.digital_hand_ulcer}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Year</label>
+								{{form1.digital_hand_ulcer_year}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Month</label>
+								{{form1.digital_hand_ulcer_month}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Days</label>
+								{{form1.digital_hand_ulcer_days}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">g. Difficulty swallowing</label>
+								{{form1.difficulty_swallowing}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Year</label>
+								{{form1.difficulty_swallowing_year}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Month</label>
+								{{form1.difficulty_swallowing_month}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Days</label>
+								{{form1.difficulty_swallowing_days}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">h. Hematuria</label>
+								{{form1.hematuria1}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Year</label>
+								{{form1.hematuria_year1}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Month</label>
+								{{form1.hematuria_month1}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Days</label>
+								{{form1.hematuria_days1}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">i. GERD</label>
+								{{form1.gerd}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Year</label>
+								{{form1.gerd_year}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Month</label>
+								{{form1.gerd_month}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Days</label>
+								{{form1.gerd_days}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">j. Fever</label>
+								{{form1.fever}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Year</label>
+								{{form1.fever_year}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Month</label>
+								{{form1.fever_month}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Days</label>
+								{{form1.fever_days}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">k. Weight loss</label>
+								{{form1.weight_loss}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Year</label>
+								{{form1.weight_loss_year}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Month</label>
+								{{form1.weight_loss_month}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Days</label>
+								{{form1.weight_loss_days}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">l. Pedal Edema</label>
+								{{form1.pedal_edema}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Year</label>
+								{{form1.pedal_edema_year}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Month</label>
+								{{form1.pedal_edema_month}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Days</label>
+								{{form1.pedal_edema_days}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">m. Fatigue</label>
+								{{form1.fatigue}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Year</label>
+								{{form1.fatigue_year}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Month</label>
+								{{form1.fatigue_month}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Days</label>
+								{{form1.fatigue_days}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">n. Myalgia</label>
+								{{form1.myalgia}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Year</label>
+								{{form1.myalgia_year}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Month</label>
+								{{form1.myalgia_month}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Days</label>
+								{{form1.myalgia_days}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">o. Parotid swelling</label>
+								{{form1.parotid_swelling}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Year</label>
+								{{form1.parotid_swelling_year}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Month</label>
+								{{form1.parotid_swelling_month}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Days</label>
+								{{form1.parotid_swelling_days}}
+							</div>
+						</div>
+						<hr>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div id="accordion2">
+			<div class="card">
+				<div class="card-header">
+					<a class="card-link" data-toggle="collapse" href="#collapsethree">
+						<h5>Tobacco</h5>
+					</a>
+				</div>
+				<div class="collapse  " data-parent="#accordion" id="collapsethree">
+					<div class="card-body">
+						<div class="form-row ">
+							<div class="col-md-3">
+								<label class="col-sm font-weight-bolder text-dark text-left">Tobacco use?</label>
+								{{form2.tobacco}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Bidi</label>
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Starting age</label>
+								{{form2.bidi_starting_age}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Stopping age</label>
+								{{form2.bidi_stopping_age}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Still smoking</label>
+								{{form2.bidi_still_smoking}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Quantity/day</label>
+								{{form2.bidi_quantity_day}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Cigarette</label>
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Starting age</label>
+								{{form2.cigarette_starting_age}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Stopping age</label>
+								{{form2.cigarette_stopping_age}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Still smoking</label>
+								{{form2.cigarette_still_smoking}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Quantity/day</label>
+								{{form2.cigarette_quantity_day}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Hookah</label>
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Starting age</label>
+								{{form2.hookah_starting_age}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Stopping age</label>
+								{{form2.hookah_stopping_age}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Still smoking</label>
+								{{form2.hookah_still_smoking}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Quantity/day</label>
+								{{form2.hookah_quantity_day}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Chewing tobacco</label>
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Starting age</label>
+								{{form2.chewing_tobacco_starting_age}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Stopping age</label>
+								{{form2.chewing_tobacco_stopping_age}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Still smoking</label>
+								{{form2.chewing_tobacco_still_smoking}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Quantity/day</label>
+								{{form2.chewing_tobacco_quantity_day}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Ganza, charas</label>
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Starting age</label>
+								{{form2.ganza_charas_starting_age}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Stopping age</label>
+								{{form2.ganza_charas_stopping_age}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Still smoking</label>
+								{{form2.ganza_charas_still_smoking}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Quantity/day</label>
+								{{form2.ganza_charas_quantity_day}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md-3">
+								<label class="col-sm font-weight-bolder text-dark text-left">Smoking Index</label>
+								{{form2.smoking_index}}
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div id="accordion3">
+			<div class="card">
+				<div class="card-header">
+					<a class="card-link" data-toggle="collapse" href="#collapsefour">
+						<h5>Environmental exposure</h5>
+					</a>
+				</div>
+				<div class="collapse  " data-parent="#accordion" id="collapsefour">
+					<div class="card-body">
+						<div class="form-row ">
+							<div class="col-md-3">
+								<label class="col-sm font-weight-bolder text-dark text-left">Environmental exposure</label>
+								{{form3.exposure}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Visible dust</label>
+								{{form3.Visible_dust}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Year</label>
+								{{form3.Visible_dust_year}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Month</label>
+								{{form3.Visible_dust_month}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Days</label>
+								{{form3.Visible_dust_days}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Molds</label>
+								{{form3.Molds}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Year</label>
+								{{form3.Molds_year}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Month</label>
+								{{form3.Molds_month}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Days</label>
+								{{form3.Molds_days}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Birds in home</label>
+								{{form3.Birds}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Year</label>
+								{{form3.Birds_year}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Month</label>
+								{{form3.Birds_month}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Days</label>
+								{{form3.Birds_days}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Cooler</label>
+								{{form3.Cooler}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Year</label>
+								{{form3.Cooler_year}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Month</label>
+								{{form3.Cooler_month}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Days</label>
+								{{form3.Cooler_days}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Air conditioner</label>
+								{{form3.Air_conditioner}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Year</label>
+								{{form3.Air_conditioner_year}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Month</label>
+								{{form3.Air_conditioner_month}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Days</label>
+								{{form3.Air_conditioner_days}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">	Any house renovation</label>
+								{{form3.Any_house_renovation}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Year</label>
+								{{form3.Any_house_renovation_year}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Month</label>
+								{{form3.Any_house_renovation_month}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Days</label>
+								{{form3.Any_house_renovation_days}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Any other exposure (please specify)</label>
+								{{form3.Any_other_exposure}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Year</label>
+								{{form3.Any_other_exposure_year}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Month</label>
+								{{form3.Any_other_exposure_month}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Days</label>
+								{{form3.Any_other_exposure_days}}
+							</div>
+						</div>
+						<hr>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div id="accordion4">
+			<div class="card">
+				<div class="card-header">
+					<a class="card-link" data-toggle="collapse" href="#collapsefive">
+						<h5>Occupational exposure</h5>
+					</a>
+				</div>
+				<div class="collapse " data-parent="#accordion" id="collapsefive">
+					<div class="card-body">
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Occupation 1</label>
+								{{form3.occupation1}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Year from</label>
+								{{form3.occupation1_yearfrom}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Year To</label>
+								{{form3.occupation1_yearto}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Exposure</label>
+								{{form3.occupation1_exposure}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Occupation 2</label>
+								{{form3.occupation2}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Year from</label>
+								{{form3.occupation2_yearfrom}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Year To</label>
+								{{form3.occupation2_yearto}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Exposure</label>
+								{{form3.occupation2_exposure}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Occupation 3</label>
+								{{form3.occupation3}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Year from</label>
+								{{form3.occupation3_yearfrom}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Year To</label>
+								{{form3.occupation3_yearto}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Exposure</label>
+								{{form3.occupation3_exposure}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Use of protective masks while working?</label>
+							</div>
+							<div class="col-md">
+								{{form3.mask}}
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div id="accordion5">
+			<div class="card">
+				<div class="card-header">
+					<a class="card-link" data-toggle="collapse" href="#collapsesix">
+						<h5>Past history</h5>
+					</a>
+				</div>
+				<div class="collapse " data-parent="#accordion" id="collapsesix">
+					<div class="card-body">
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">TB</label>
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left"></label>
+								{{form4.tb_yesno}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">If Yes, Please Specify</label>
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left"></label>
+								{{form4.tb_treatment}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">DM</label>
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left"></label>
+								{{form4.dm_yesno}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">If Yes, Please Specify</label>
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left"></label>
+								{{form4.dm_treatment}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Hypertension</label>
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left"></label>
+								{{form4.hypertension_yesno}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">If Yes, Please Specify</label>
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left"></label>
+								{{form4.hypertension_treatment}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">CKD</label>
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left"></label>
+								{{form4.ckd_yesno}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">If Yes, Please Specify</label>
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left"></label>
+								{{form4.ckd_treatment}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Uveitis</label>
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left"></label>
+								{{form4.uveitis_yesno}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">If Yes, Please Specify</label>
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left"></label>
+								{{form4.uveitis_treatment}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">ARDS</label>
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left"></label>
+								{{form4.ards_yesno}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">If Yes, Please Specify</label>
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left"></label>
+								{{form4.ards_treatment}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Pneumonia</label>
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left"></label>
+								{{form4.pneumonia_yesno}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">If Yes, Please Specify</label>
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left"></label>
+								{{form4.pneumonia_treatment}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Sleep apnoea</label>
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left"></label>
+								{{form4.sleep_apnoea_yesno}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">If Yes, Please Specify</label>
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left"></label>
+								{{form4.sleep_apnoea_treatment}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Hepatitis B</label>
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left"></label>
+								{{form4.hepatitis_b_yesno}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">If Yes, Please Specify</label>
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left"></label>
+								{{form4.hepatitis_b_treatment}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Hepatitis C</label>
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left"></label>
+								{{form4.hepatitis_c_yesno}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">If Yes, Please Specify</label>
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left"></label>
+								{{form4.hepatitis_c_treatment}}
+							</div>
+						</div>
+						<hr>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div id="accordion6">
+			<div class="card">
+				<div class="card-header">
+					<a class="card-link" data-toggle="collapse" href="#collapseseven">
+						<h5>History of connective tissue diseases</h5>
+					</a>
+				</div>
+				<div class="collapse " data-parent="#accordion" id="collapseseven">
+					<div class="card-body">
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Sys. Sclerosis</label>
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left"></label>
+								{{form4.sys_sclerosis_yesno}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">If Yes, Please Specify</label>
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left"></label>
+								{{form4.sys_sclerosis_treatment}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Rheumatoid arthritis</label>
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left"></label>
+								{{form4.rheumatoid_arthritis_yesno}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">If Yes, Please Specify</label>
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left"></label>
+								{{form4.rheumatoid_arthritis_treatment}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">SLE</label>
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left"></label>
+								{{form4.sle_yesno}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">If Yes, Please Specify</label>
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left"></label>
+								{{form4.sle_treatment}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">MCTD</label>
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left"></label>
+								{{form4.mctd_yesno}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">If Yes, Please Specify</label>
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left"></label>
+								{{form4.mctd_treatment}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Wegner’s</label>
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left"></label>
+								{{form4.wegners_yesno}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">If Yes, Please Specify</label>
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left"></label>
+								{{form4.wegners_treatment}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Behcet’s</label>
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left"></label>
+								{{form4.behcets_yesno}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">If Yes, Please Specify</label>
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left"></label>
+								{{form4.behcets_treatment}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Ank Spondylitis</label>
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left"></label>
+								{{form4.ank_spondylitis_yesno}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">If Yes, Please Specify</label>
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left"></label>
+								{{form4.ank_spondylitis_treatment}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Sjogrens</label>
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left"></label>
+								{{form4.sjogrens_yesno}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">If Yes, Please Specify</label>
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left"></label>
+								{{form4.sjogrens_treatment}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Unclassified CTD</label>
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left"></label>
+								{{form4.ckd_yesno1}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">If Yes, Please Specify</label>
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left"></label>
+								{{form4.ckd_treatment1}}
+							</div>
+						</div>
+						<hr>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div id="accordion7">
+			<div class="card">
+				<div class="card-header">
+					<a class="card-link" data-toggle="collapse" href="#collapseeight">
+						<h5>Medications use in past</h5>
+					</a>
+				</div>
+				<div class="collapse " data-parent="#accordion" id="collapseeight">
+					<div class="card-body">
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Steroids</label>
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left"></label>
+								{{form4.Steroids_yesno}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">If Yes, Please Specify</label>
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left"></label>
+								{{form4.Steroids_treatment}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Amiodarone</label>
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left"></label>
+								{{form4.Amiodarone_yesno}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">If Yes, Please Specify</label>
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left"></label>
+								{{form4.Amiodarone_treatment}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Methotrexate</label>
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left"></label>
+								{{form4.Methotrexate_yesno}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">If Yes, Please Specify</label>
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left"></label>
+								{{form4.Methotrexate_treatment}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Nitrofurantoin</label>
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left"></label>
+								{{form4.Nitrofurantoin_yesno}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">If Yes, Please Specify</label>
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left"></label>
+								{{form4.Nitrofurantoin_treatment}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Sulphonamides</label>
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left"></label>
+								{{form4.Sulphonamides_yesno}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">If Yes, Please Specify</label>
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left"></label>
+								{{form4.Sulphonamides_treatment}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Acyclovir</label>
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left"></label>
+								{{form4.Acyclovir_yesno}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">If Yes, Please Specify</label>
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left"></label>
+								{{form4.Acyclovir_treatment}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Bleomycin</label>
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left"></label>
+								{{form4.Bleomycin_yesno}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">If Yes, Please Specify</label>
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left"></label>
+								{{form4.Bleomycin_treatment}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Mitomycin C</label>
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left"></label>
+								{{form4.Mitomycin_C_yesno}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">If Yes, Please Specify</label>
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left"></label>
+								{{form4.Mitomycin_C_treatment}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Any other specific</label>
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left"></label>
+								{{form4.Any_other_specific_yesno}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">If Yes, Please Specify</label>
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left"></label>
+								{{form4.Any_other_specific_treatment}}
+							</div>
+						</div>
+						<hr>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div id="accordion8">
+			<div class="card">
+				<div class="card-header">
+					<a class="card-link" data-toggle="collapse" href="#collapsenine">
+						<h5>Did patients received treatment for ILD</h5>
+					</a>
+				</div>
+				<div class="collapse " data-parent="#accordion" id="collapsenine">
+					<div class="card-body">
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Did patients received treatment for ILD (Prior to coming AIIMS):</label>
+							</div>
+							<div class="col-md">
+								{{form5.treatment_recieved_ild}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Corticosteroids</label>
+								{{form5.corticosteroids}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Year</label>
+								{{form5.corticosteroids_year}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Month</label>
+								{{form5.corticosteroids_month}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Days</label>
+								{{form5.corticosteroids_date}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Azathioprine</label>
+								{{form5.azathioprine}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Year</label>
+								{{form5.azathioprine_year}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Month</label>
+								{{form5.azathioprine_month}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Days</label>
+								{{form5.azathioprine_date}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">NAC</label>
+								{{form5.nac}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Year</label>
+								{{form5.nac_year}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Month</label>
+								{{form5.nac_month}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Days</label>
+								{{form5.nac_date}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Pirfenidone</label>
+								{{form5.pirfenidone}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Year</label>
+								{{form5.pirfenidone_year}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Month</label>
+								{{form5.pirfenidone_month}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Days</label>
+								{{form5.pirfenidone_date}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Nintedanib</label>
+								{{form5.nintedanib}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Year</label>
+								{{form5.nintedanib_year}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Month</label>
+								{{form5.nintedanib_month}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Days</label>
+								{{form5.nintedanib_date}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">MMF</label>
+								{{form5.mmf}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Year</label>
+								{{form5.mmf_year}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Month</label>
+								{{form5.mmf_month}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Days</label>
+								{{form5.mmf_date}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Methotrexate</label>
+								{{form5.methotrexate}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Year</label>
+								{{form5.methotrexate_year}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Month</label>
+								{{form5.methotrexate_month}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Days</label>
+								{{form5.methotrexate_date}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Cyclophosphamide</label>
+								{{form5.cyclophosphamide}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Year</label>
+								{{form5.cyclophosphamide_year}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Month</label>
+								{{form5.cyclophosphamide_month}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Days</label>
+								{{form5.cyclophosphamide_date}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Rituximab</label>
+								{{form5.rituximab}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Year</label>
+								{{form5.rituximab_year}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Month</label>
+								{{form5.rituximab_month}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Days</label>
+								{{form5.rituximab_date}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Oxygen</label>
+								{{form5.oxygen}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Year</label>
+								{{form5.oxygen_year}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Month</label>
+								{{form5.oxygen_month}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Days</label>
+								{{form5.oxygen_date}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">NIV</label>
+								{{form5.niv}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Year</label>
+								{{form5.niv_year}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Month</label>
+								{{form5.niv_month}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Days</label>
+								{{form5.niv_date}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Influenza vaccine</label>
+								{{form5.influenza_vaccine}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Year</label>
+								{{form5.influenza_vaccine_year}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Month</label>
+								{{form5.influenza_vaccine_month}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Days</label>
+								{{form5.influenza_vaccine_date}}
+							</div>
+						</div>
+						<hr>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div id="accordion9">
+			<div class="card">
+				<div class="card-header">
+					<a class="card-link" data-toggle="collapse" href="#collapseten">
+						<h5>Physical Examination</h5>
+					</a>
+				</div>
+				<div class="collapse " data-parent="#accordion" id="collapseten">
+					<div class="card-body">
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Heart Rate</label>
+								{{form5.heart_rate}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Systolic BP</label>
+								{{form5.systolic_bp}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Diastolic BP</label>
+								{{form5.diastolic_bp}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">SPO2</label>
+								{{form5.spo2}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Clinical features of PAH</label>
+								{{form5.clinical_features_of_pah}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Skin lesions</label>
+								{{form5.skin_lesions}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Joints</label>
+								{{form5.joints}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Lymph nodes</label>
+								{{form5.lymph_nodes}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Evidence of uveitis</label>
+								{{form5.evidence_of_uveitis}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Nose/PNS</label>
+								{{form5.nose_pns}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Respiratory rate</label>
+								{{form5.respiratory_rate}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Digital fissure/ulceration</label>
+								{{form5.digital_fissure_ulceration}}
+							</div>
+						</div>
+						<hr>
+					</div>
+				</div>
+			</div>
+		</div>
+				<div id="accordion21">
+			<div class="card">
+				<div class="card-header ">
+					<a class="card-link" data-toggle="collapse" href="#collapsetwentytwo">
+						<h5>HRCT- chest differentials/diagnosis (differentials in chronological order)</h5>
+					</a>
+				</div>
+				<div class="collapse " data-parent="#accordion" id="collapsetwentytwo">
+					<div class="card-body">
+
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">HRCT Diagnosis 1</label>
+
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">DIAGNOSIS</label>
+								{{form7.hrct_diagnosis1}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Other</label>
+								{{form7.hrct_diagnosis1_other}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">LEVEL OF CONFIDENCE </label>
+								{{form7.hrct_diagnosis1_confidence}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">HRCT Diagnosis 2</label>
+
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">DIAGNOSIS</label>
+								{{form7.hrct_diagnosis2}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Other</label>
+								{{form7.hrct_diagnosis2_other}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">LEVEL OF CONFIDENCE </label>
+								{{form7.hrct_diagnosis2_confidence}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">HRCT Diagnosis 3</label>
+
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">DIAGNOSIS</label>
+								{{form7.hrct_diagnosis3}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Other</label>
+								{{form7.hrct_diagnosis3_other}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">LEVEL OF CONFIDENCE </label>
+								{{form7.hrct_diagnosis3_confidence}}
+							</div>
+						</div>
+						<hr>
+
+					</div>
+				</div>
+			</div>
+		</div>
+		<div id="accordion10">
+			<div class="card">
+				<div class="card-header">
+					<a class="card-link" data-toggle="collapse" href="#collapseeleven">
+						<h5>Pulmonary Function Test at the Enrollment</h5>
+					</a>
+				</div>
+				<div class="collapse " data-parent="#accordion" id="collapseeleven">
+					<div class="card-body">
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Age</label>
+								{{form6.age}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Height</label>
+								{{form6.hieght}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Weight</label>
+								{{form6.weight}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">BMI</label>
+								{{form6.bmi}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">FVC</label>
+								{{form6.fvc}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Observed</label>
+								{{form6.fvc_observer}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Percentage</label>
+								{{form6.fvc_percentage}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">FEV1/VC</label>
+								{{form6.fev1_vc}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Observed</label>
+								{{form6.fev1_vc_observer}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Percentage</label>
+								{{form6.fev1_vc_percentage}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">DLCO</label>
+								{{form6.dlco}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Observed</label>
+								{{form6.dlco_observer}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Percentage</label>
+								{{form6.dlco_percentage}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">TLC</label>
+								{{form6.tlc}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Observed</label>
+								{{form6.tlc_observer}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Percentage</label>
+								{{form6.tlc_percentage}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">RV</label>
+								{{form6.rv}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Observed</label>
+								{{form6.rv_observer}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Percentage</label>
+								{{form6.rv_percentage}}
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div id="accordion11">
+			<div class="card">
+				<div class="card-header">
+					<a class="card-link" data-toggle="collapse" href="#collapsetwelve">
+						<h5>Six-minute walk test</h5>
+					</a>
+				</div>
+				<div class="collapse " data-parent="#accordion" id="collapsetwelve">
+					<div class="card-body">
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Six-minute walk test</label>
+								{{form6.sixminute_walk_test}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Total distance covered</label>
+								{{form6.total_distance_covered}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Base line SpO2 (%)</label>
+								{{form6.base_line_spo2}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Lowest SpO2 (%)</label>
+								{{form6.lowest_spo2}}
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div id="accordion13">
+			<div class="card">
+				<div class="card-header">
+					<a class="card-link" data-toggle="collapse" href="#collapsefourteen">
+						<h5>Arterial blood gases</h5>
+					</a>
+				</div>
+				<div class="collapse " data-parent="#accordion" id="collapsefourteen">
+					<div class="card-body">
+						<div class="form-row ">
+							<div class="col-md-3">
+								<label class="col-sm font-weight-bolder text-dark text-left">Arterial blood gases (if available)</label>
+								{{form6.arterial_blood_gases}}
+							</div>
+						</div>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">pH</label>
+								{{form6.ph}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">PaCO2</label>
+								{{form6.paco2}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">PaO2</label>
+								{{form6.pao2}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">HCO3</label>
+								{{form6.hco3}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">FiO2</label>
+								{{form6.fio2}}
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div id="accordion15">
+			<div class="card">
+				<div class="card-header">
+					<a class="card-link" data-toggle="collapse" href="#collapsesixteen">
+						<h5>Urinalysis</h5>
+					</a>
+				</div>
+				<div class="collapse " data-parent="#accordion" id="collapsesixteen">
+					<div class="card-body">
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Protein</label>
+								{{form6.protein}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Albumin</label>
+								{{form6.albumin}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">RBC</label>
+								{{form6.rbc}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Mantoux test</label>
+								{{form6.mantox_test}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">24-hr urine Ca</label>
+								{{form6.urine_24_ca}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">24-hr urine albumin </label>
+								{{form6.urine_24_alb}}
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div id="accordion16">
+			<div class="card">
+				<div class="card-header">
+					<a class="card-link" data-toggle="collapse" href="#collapseseventeen">
+						<h5>Blood investigations</h5>
+					</a>
+				</div>
+				<div class="collapse " data-parent="#accordion" id="collapseseventeen">
+					<div class="card-body">
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Hb</label>
+								{{form6.hb}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">TLC</label>
+								{{form6.tlc1}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Platelet</label>
+								{{form6.platelet}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Blood Glucose</label>
+								{{form6.blood_glucose}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Urea</label>
+								{{form6.urea}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Creatinine</label>
+								{{form6.creatinine}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Ca</label>
+								{{form6.ca}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Phosphate</label>
+								{{form6.phosphate}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Na</label>
+								{{form6.na}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Potassium</label>
+								{{form6.potassium}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Bilrubin</label>
+								{{form6.bilrubin}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">SGOT</label>
+								{{form6.sgot}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">SGPT</label>
+								{{form6.sgpt}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">ALP</label>
+								{{form6.alp}}
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div id="accordion17">
+			<div class="card">
+				<div class="card-header ">
+					<a class="card-link " data-toggle="collapse" href="#collapseeighteen">
+						<h5>Auto-antibodies Tests</h5>
+					</a>
+				</div>
+				<div class="collapse " data-parent="#accordion" id="collapseeighteen">
+					<div class="card-body">
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">RF</label>
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Titre</label>
+								{{form6.rf_titre}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Specify</label>
+								{{form6.rf}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">ANA</label>
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Titre</label>
+								{{form6.ana_titre}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Specify</label>
+								{{form6.ana}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">c-ANCA</label>
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Titre</label>
+								{{form6.c_anca_titre}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Specify</label>
+								{{form6.c_anca}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">p-ANCA</label>
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Titre</label>
+								{{form6.p_anca_titre}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Specify</label>
+								{{form6.p_anca}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Anti-CCP</label>
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Titre</label>
+								{{form6.anti_ccp_titre}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Specify</label>
+								{{form6.anti_ccp}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Anti-dsDNA</label>
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Titre</label>
+								{{form6.anti_ds_dna_titre}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Specify</label>
+								{{form6.anti_ds_dna}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Anti-smith</label>
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Titre</label>
+								{{form6.anti_smith_titre}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Specify</label>
+								{{form6.anti_smith}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Anti Scl-70</label>
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Titre</label>
+								{{form6.anti_scl_70_titre}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Specify</label>
+								{{form6.anti_scl_70}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Anti- centromere</label>
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Titre</label>
+								{{form6.anti_centromere_titre}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Specify</label>
+								{{form6.anti_centromere}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Anti-Ro</label>
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Titre</label>
+								{{form6.anti_ro_titre}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Specify</label>
+								{{form6.anti_ro}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Anti- La</label>
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Titre</label>
+								{{form6.anti_la_titre}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Specify</label>
+								{{form6.anti_la}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">ACE</label>
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Titre</label>
+								{{form6.ace_titre}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Specify</label>
+								{{form6.ace}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">CPK</label>
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Titre</label>
+								{{form6.cpk_titre}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Specify</label>
+								{{form6.cpk}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Anti Jo-1</label>
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Titre</label>
+								{{form6.anti_jo_1_titre}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Specify</label>
+								{{form6.anti_jo_1}}
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div id="accordion18">
+			<div class="card">
+				<div class="card-header">
+					<a class="card-link" data-toggle="collapse" href="#collapseninteen">
+						<h5>Hypersensitivity pneumonitis panel.</h5>
+					</a>
+				</div>
+				<div class="collapse " data-parent="#accordion" id="collapseninteen">
+					<div class="card-body">
+						<div class="form-row ">
+							<div class="col-md-3">
+								<label class="col-sm font-weight-bolder text-dark text-left">Hypersensitivity pneumonitis panel</label>
+								{{form7.hypersensitivity_pneumonitis_panel}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Alternaria alternate</label>
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Titre</label>
+								{{form7.alternaria_alternate_titre}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Specify</label>
+								{{form7.alternaria_alternate}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Cladosporium herbarum</label>
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Titre</label>
+								{{form7.cladosporium_herbarum_titre}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Specify</label>
+								{{form7.cladosporium_herbarum}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Pencillium chrysogenum</label>
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Titre</label>
+								{{form7.pencillium_chrysogenum_titre}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Specify</label>
+								{{form7.pencillium_chrysogenum}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Pigeon serum protein</label>
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Titre</label>
+								{{form7.pigeon_serum_protein_titre}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Specify</label>
+								{{form7.pigeon_serum_protein}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Aspergillus fumigatus</label>
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Titre</label>
+								{{form7.aspergillus_fumigatus_titre}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Specify</label>
+								{{form7.aspergillus_fumigatus}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Mucor racemosus</label>
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Titre</label>
+								{{form7.mucor_racemosus_titre}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Specify</label>
+								{{form7.mucor_racemosus}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">HIV serology</label>
+								{{form7.hiv_serology}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Echocardiography</label>
+								{{form7.echocardiography}}
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div id="accordion19">
+			<div class="card">
+				<div class="card-header ">
+					<a class="card-link" data-toggle="collapse" href="#collapsetwenty">
+						<h5>Bronchoscopy</h5>
+					</a>
+				</div>
+				<div class="collapse " data-parent="#accordion" id="collapsetwenty">
+					<div class="card-body">
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">BAL</label>
+								{{form7.bal}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Culture </label>
+								{{form7.bal_culture}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Fungal </label>
+								{{form7.bal_fungal}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">AFB </label>
+								{{form7.bal_afb}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Cytology </label>
+								{{form7.bal_cytology}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">TBLB</label>
+								{{form7.tblb}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Culture </label>
+								{{form7.tblb_culture}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Fungal </label>
+								{{form7.tblb_fungal}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">AFB </label>
+								{{form7.tblb_afb}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Cytology </label>
+								{{form7.tblb_cytology}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">EBB</label>
+								{{form7.ebb}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Culture </label>
+								{{form7.ebb_culture}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Fungal </label>
+								{{form7.ebb_fungal}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">AFB </label>
+								{{form7.ebb_afb}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Cytology </label>
+								{{form7.ebb_cytology}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">TBNA</label>
+								{{form7.tbna}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Culture </label>
+								{{form7.tbna_culture}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Fungal </label>
+								{{form7.tbna_fungal}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">AFB </label>
+								{{form7.tbna_afb}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Cytology </label>
+								{{form7.tbna_cytology}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">CryoTBLB</label>
+								{{form7.cyro_tblb}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left"></label>
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">VATS/OLB </label>
+								{{form7.vats_olb}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left"></label>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div id="accordion20">
+			<div class="card">
+				<div class="card-header ">
+					<a class="card-link" data-toggle="collapse" href="#collapsetwentyone">
+						<h5>The King’s Brief Interstitial Lung Disease Questionnaire (K-BILD)</h5>
+					</a>
+				</div>
+				<div class="collapse " data-parent="#accordion" id="collapsetwentyone">
+					<div class="card-body">
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">1. In the last 2 weeks, I have been breathless climbing stairs or walking up an incline or hill.</label>
+							</div>
+							<div class="col-md">
+								{{form8.ques1}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">2. In the last 2 weeks, because of my lung condition, my chest has felt tight.</label>
+							</div>
+							<div class="col-md">
+								{{form8.ques2}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">3. In the last 2 weeks have you worried about the seriousness of your lung complaint?</label>
+							</div>
+							<div class="col-md">
+								{{form8.ques3}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">4. In the last 2 weeks have you avoided doing things that make you breathless?.</label>
+							</div>
+							<div class="col-md">
+								{{form8.ques4}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">5. In the last 2 weeks have you felt in control of your lung condition?</label>
+							</div>
+							<div class="col-md">
+								{{form8.ques5}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">6. In the last 2 weeks, has your lung complaint made you feel fed up or down in the dumps?</label>
+							</div>
+							<div class="col-md">
+								{{form8.ques6}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">7. In the last 2 weeks, I have felt the urge to breathe, also known as ‘air hunger’.</label>
+							</div>
+							<div class="col-md">
+								{{form8.ques7}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">8. In the last 2 weeks, my lung condition has made me feel anxious.</label>
+							</div>
+							<div class="col-md">
+								{{form8.ques8}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">9. In the last 2 weeks, how often have you experienced ‘wheeze’ or</label>
+							</div>
+							<div class="col-md">
+								{{form8.ques9}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">10. In the last 2 weeks, how much of the time have you felt your lung disease is getting worse?.</label>
+							</div>
+							<div class="col-md">
+								{{form8.ques10}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">11. In the last 2 weeks has your lung condition interfered with your job or other daily tasks?</label>
+							</div>
+							<div class="col-md">
+								{{form8.ques11}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">12. In the last 2 weeks have you expected your lung complaint to get worse?</label>
+							</div>
+							<div class="col-md">
+								{{form8.ques12}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row sm ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">13. In the last 2 weeks, how much has your lung condition limited you carrying things, for example, groceries?</label>
+							</div>
+							<div class="col-md">
+								{{form8.ques13}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">14. In the last 2 weeks, has your lung condition made you think more about the end of your life?.</label>
+							</div>
+							<div class="col-md">
+								{{form8.ques14}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">15. Are you financially worse off because of your lung condition?</label>
+							</div>
+							<div class="col-md">
+								{{form8.ques15}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row sm ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Total Score</label>
+							</div>
+							<div class="col-md">
+								{{form8.score}}
+							</div>
+						</div>
+						<hr>
+					</div>
+				</div>
+			</div>
+		</div>
+
+							<div id="accordion22">
+			<div class="card">
+				<div class="card-header ">
+					<a class="card-link" data-toggle="collapse" href="#collapsetwentythree">
+						<h5>Diagnosis</h5>
+					</a>
+				</div>
+				<div class="collapse " data-parent="#accordion" id="collapsetwentythree">
+					<div class="card-body">
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Probable Diagnosis 1</label>
+
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">DIAGNOSIS</label>
+								{{form7.diagnosis1}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Other</label>
+								{{form7.diagnosis1_other}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">LEVEL OF CONFIDENCE </label>
+								{{form7.diagnosis1_confidence}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Probable Diagnosis 2</label>
+
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">DIAGNOSIS</label>
+								{{form7.diagnosis2}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Other</label>
+								{{form7.diagnosis2_other}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">LEVEL OF CONFIDENCE </label>
+								{{form7.diagnosis2_confidence}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Probable Diagnosis 3</label>
+
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">DIAGNOSIS</label>
+								{{form7.diagnosis3}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Other</label>
+								{{form7.diagnosis3_other}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">LEVEL OF CONFIDENCE </label>
+								{{form7.diagnosis3_confidence}}
+							</div>
+						</div>
+						<hr>
+						<div class="form-row ">
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Probable Diagnosis 4</label>
+
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">DIAGNOSIS</label>
+								{{form7.diagnosis4}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">Other</label>
+								{{form7.diagnosis4_other}}
+							</div>
+							<div class="col-md">
+								<label class="col-sm font-weight-bolder text-dark text-left">LEVEL OF CONFIDENCE </label>
+								{{form7.diagnosis4_confidence}}
+							</div>
+
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+<br>
+<center>
+				<button class="btn btn-primary" type="submit">Submit</button>
+			</center>
+
+
+	</div>	</form>{% endblock %}

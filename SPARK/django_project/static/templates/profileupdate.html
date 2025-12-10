@@ -1,0 +1,119 @@
+{%  extends 'main.html' %}
+{% block content %}
+{% load extra %}
+
+<br>
+<div class="profile">
+  <div class="col-md">
+    <div class="container-fluid p-1 my border form-row ">
+      <label class="col-md-4 font-weight-bold control-label" for="Address">Username : </label>
+      <div class="col-md">{{user.username}}
+      </div>
+    </div>
+    {% for user in reginfo %}
+    <!-- Text input-->
+
+    <!-- Text input-->
+    <div class="container-fluid p-1 my border form-row ">
+      <label class="col-md-4 font-weight-bold control-label" for="Name">Name :</label>
+      <div class="col-md">{{user.name}}
+      </div>
+    </div>
+    <!-- Text input-->
+    <div class="container-fluid p-1 my border form-row ">
+      <label class="col-md-4 font-weight-bold control-label" for="Date joined">Address :</label>
+      <div class="col-md">{{user.address}}
+      </div>
+    </div>
+    <!-- Text input-->
+
+    <!-- Text input-->
+    <!-- Text input-->
+
+    <!-- Text input-->
+
+    <!-- Text input-->
+    <div class="container-fluid p-1 my border form-row ">
+      <label class="col-md-4 font-weight-bold control-label" for="Last login">Email :</label>
+      <div class="col-md">{{user.email}}
+      </div>
+    </div>
+    <div class="container-fluid p-1 my border form-row ">
+      <label class="col-md-4 font-weight-bold control-label" for="Last login">Designation :</label>
+      <div class="col-md">{{user.designation}}
+      </div>
+    </div>
+    <div class="container-fluid p-1 my border form-row ">
+      <label class="col-md-4 font-weight-bold control-label" for="Last login">Contact No :</label>
+      <div class="col-md">{{user.mobile}}
+      </div>
+    </div>
+
+    <br>
+
+    <div class="container-fluid p-1 my  form-row">
+      <label class="col-md-4 font-weight-bold control-label" for="submit"></label>
+      <div class="col">
+        <div class="col-md justify-content-*-center">
+          <!-- Button to Open the Modal -->
+          <button class="btn btn-success " data-target="#myModal" data-toggle="modal" type="button">
+            <span class="spinner-grow spinner-grow-sm "></span>
+            Edit you contact details
+          </button>
+
+          <!-- The Modal -->
+          <div class="modal fade" id="myModal">
+            <div class="modal-dialog modal-dialog-centered">
+              <div class="modal-content">
+
+                <!-- Modal Header -->
+                <div class="modal-header">
+                  <h4 class="modal-title">Profile</h4>
+                  <button class="close" data-dismiss="modal" type="button">&times;</button>
+                </div>
+
+                <!-- Modal body -->
+                <div class="modal-body">
+                  <div class="container border bg-info">
+
+                    <form action="" method="POST">
+                      {% csrf_token %}
+
+                      {{ form.management_form }}
+                      {% for field in form %}
+                      <hr>
+                      <div class="container-fluid p-1 my  form-row ">
+                        <label class="col-md font-weight-bold control-label" for="label">{{field.label}}</label>
+                        <div class="col-md">{{field|addclass:"form-control"}}
+                        </div>
+                      </div>
+                      {% endfor %}
+                      <br>
+                      <div class="container-fluid p-1 my  form-row">
+                        <label class="col-md-4 font-weight-bold control-label"
+                               for="submit"></label>
+                        <div class="col">
+                          <button class="btn btn-warning" id="submit688" name="submit">
+                            SUBMIT
+                          </button>
+                        </div>
+                      </div>
+
+                    </form>
+
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endfor %}
+
+{% endblock %}
