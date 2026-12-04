@@ -134,10 +134,10 @@
               <ul class="treeview-menu">
                 {% if request.user|has_group:'Student' %}
                 <li>
-                  <a href="{% url 'Project1' %}"
+                   <!-- <a href="{% url 'Project1' %}"
                     ><i class="fa fa-circle-o"></i> Submit Project
                   </a>
-                </li>
+                </li>-->
                 <li>
                   <a href="{% url 'StudentProject1' %}"
                     ><i class="fa fa-circle-o"></i> View Project
@@ -159,7 +159,7 @@
                 <li>
                   <a
                     target="_blank"
-                    href="{% static 'pdf/Guidelines for Evaluation of Proposal-1.pdf' %}"
+                    href="{% static 'pdf/Guidelinesforreviewer2026.pdf' %}"
                     ><i class="fa fa-circle-o"></i> Reviewer Guidelines
                   </a>
                 </li>

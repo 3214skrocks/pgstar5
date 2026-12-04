@@ -31,7 +31,7 @@ $(document).ready(function() {
                         <th>PG Discipline</th>
                         <th>Research Area</th>
                        <!--  <th>Batch</th>  -->
-                        <th>Total Marks</th>
+                        <th>Average Marks</th>
                         <th>Reviewer 1</th>
                         <th>Reviewer 2</th>
                         <th>Reviewer 3</th>
@@ -55,7 +55,7 @@ $(document).ready(function() {
                             <td>{{ item.project.PG_Discipline }}</td>
                             <td>{{ item.project.Research_Area }}</td>
                          <!--    <td>{{ item.project.Registration_ID.Date_Of_Joining_Course }}</td> -->
-                            <td>{{ item.project.Total_Marks }}</td>
+                            <td>{{ item.project.Total_Marks|floatformat:2 }}</td>
                             
 
                             {# Reviewer 1 Info #}

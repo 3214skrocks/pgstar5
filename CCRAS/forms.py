@@ -20,7 +20,13 @@ from django.forms import ModelForm, Textarea, DateInput, Select
 from django.core.exceptions import ValidationError
 import re
 from .models import Registration
-
+from django.forms.widgets import (
+    Textarea,
+    Select,
+    DateInput,
+    SelectDateWidget
+)
+import datetime
 
 
 class ChangepasswordForm(UserCreationForm):
@@ -29,11 +35,13 @@ class ChangepasswordForm(UserCreationForm):
         fields = ['password1', 'password2']
 
 
+
 class RegistrationForm(ModelForm):
+
     mobile = forms.CharField(
         min_length=10,
         max_length=16,
-        required=True,
+        required=False,
         widget=forms.TextInput(attrs={
             'class': 'form-control required1',
             'minlength': '10',
@@ -55,54 +63,65 @@ class RegistrationForm(ModelForm):
             'title': 'Enter 10 to 16 digit number'
         })
     )
+
     
+
     Ncism_Teachers_Code = forms.CharField(
         required=False,
-        max_length=11,
+        max_length=10,   #  form level limit
         widget=forms.TextInput(attrs={
             'class': 'form-control',
-            'pattern': '^[A-Za-z]{4,5}[0-9]{6}$',
-            'title': 'Enter 4–5 letters + 6 digits (Example: ABCD123456)',
-            'placeholder': 'ABCD123456'
+            'pattern': '^[A-Za-z0-9]{1,10}$',
+            'title': 'Enter up to 10 characters (letters and numbers only). Example: ABCD12',
+            'placeholder': 'Example: ABCD12'
         })
     )
 
     def clean_Ncism_Teachers_Code(self):
         code = self.cleaned_data.get('Ncism_Teachers_Code')
-
-        # Allow empty value because field is NOT required
+ # allow empty
         if not code:
             return code
 
-        # Validation
-        pattern = r'^[A-Za-z]{4,5}[0-9]{6}$'
-        if not re.match(pattern, code):
+        # allow only alphanumeric, max 10
+        if not re.match(r'^[A-Za-z0-9]{1,10}$', code):
             raise ValidationError(
-                "Invalid NCISM Teacher Code. It must contain 4–5 letters followed by exactly 6 digits."
+                "NCISM Teacher Code must be alphanumeric and up to 10 characters only (e.g., ABCD12)."
             )
 
         return code
+
+
     DESIGNATION_CHOICES = [
         ('Professor', 'Professor'),
         ('Assistant Professor/Lecturer', 'Assistant Professor/Lecturer'),
         ('Associate Professor/Reader', 'Associate Professor/Reader'),
         ('Additional Professor', 'Additional Professor'),
+         ('Research Officer','Research Officer'),
+        ('Other','Other'),
     ]
 
     Designation = forms.ChoiceField(
         choices=DESIGNATION_CHOICES,
         widget=forms.Select(attrs={'class': 'form-control'})
     )
+
     class Meta:
         model = Registration
         fields = '__all__'
         widgets = {
             'address': Textarea(
-                attrs={'class': 'form-control', 'rows': '2', 'cols': '50', 'placeholder': 'max length 500..'}),
-            'Date_Of_Joining_Course': DateInput(attrs={'type': 'date'}),
-            'Date_Of_Birth': DateInput(attrs={'type': 'date'}),
-            'College_Name': Select(attrs={'style': 'width:100%', 'class': 'form-control select2'}),
+                attrs={'class': 'form-control', 'rows': 2, 'placeholder': 'max length 500..'}),
 
+            'Date_Of_Joining_Course': DateInput(attrs={'type': 'date'}),
+
+            # ✔ FIXED: Date_Of_Birth now SelectDateWidget (NOT type="date")
+            'Date_Of_Birth': SelectDateWidget(
+                years=range(1950, datetime.date.today().year + 1),
+            ),
+
+            'College_Name': Select(
+                attrs={'class': 'form-control select2', 'style': 'width:100%'}),
         }
 
 

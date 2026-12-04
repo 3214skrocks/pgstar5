@@ -27,7 +27,7 @@ class PG_DisciplineAdmin(ImportExportModelAdmin):
 
 
 class Registration1Admin(admin.ModelAdmin):
-    list_display = ('id', 'First_name', 'User_ID', 'Designation', 'Role', 'is_reviewer')
+    list_display = ('id', 'First_name', 'User_ID',  'Role', 'is_reviewer')
 
 
 class RegistrationAdmin(ImportExportModelAdmin,Registration1Admin):

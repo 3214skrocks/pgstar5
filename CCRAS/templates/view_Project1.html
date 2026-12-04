@@ -303,15 +303,15 @@
 		
 		
 										<i class="fa fa-fw fa-square"></i> <label class="col-md font-weight-bolder text-dark text-left">Proof of Synopsis Approval from the university</label>
-										{% if Proof_of_synopsis_approval %}
-											<a class="btn btn btn-success" href="/media/{{form3.Proof_of_synopsis_approval}}" target="_blank">{{form3.Proof_of_synopsis_approval|default_if_none:"nothing" }}</a>
+										{% if Approved_synopsis_from_the_university %}
+											<a class="btn btn btn-success" href="/media/{{form3.Approved_synopsis_from_the_university}}" target="_blank">{{form3.Approved_synopsis_from_the_university|default_if_none:"nothing" }}</a>
 										
-											{{form3.Proof_of_synopsis_approval.errors}}
+											{{form3.Approved_synopsis_from_the_university.errors}}
 											{% endif %}
 		
 										</div>
 										<div class="col-md-3">
-												<div class="col-md"><a class="btn btn-sm btn-success" href="/media/{{form3.Proof_of_synopsis_approval}}" target="_blank"> VIEW </a></div>
+												<div class="col-md"><a class="btn btn-sm btn-success" href="/media/{{form3.Approved_synopsis_from_the_university}}" target="_blank"> VIEW </a></div>
 		
 										</div>
 		
@@ -401,14 +401,14 @@
 
 					<div class="col-md-4">
 							<i class="fa fa-fw fa-square"></i> <label class="col-md font-weight-bolder text-dark text-left">Synopsis submitted in the university(Mandatory)</label>
-							{% if Approved_synopsis_from_the_university %}
-							<a class="btn btn btn-success" href="/media/{{form3.Approved_synopsis_from_the_university}}" target="_blank">{{form3.Approved_synopsis_from_the_university}}</a>
+							{% if Proof_of_synopsis_approval %}
+							<a class="btn btn btn-success" href="/media/{{form3.Proof_of_synopsis_approval}}" target="_blank">{{form3.Approved_synopsis_from_the_university}}</a>
 
-							{{form3.Approved_synopsis_from_the_university.errors|default_if_none:"nothing" }}
+							{{form3.Proof_of_synopsis_approval.errors|default_if_none:"nothing" }}
 							{% endif %}
 					</div>
 					<div class="col-md-3">
-						<div class="col-md"><a class="btn btn-sm btn-success" href="/media/{{form3.Approved_synopsis_from_the_university}}" target="_blank"> VIEW
+						<div class="col-md"><a class="btn btn-sm btn-success" href="/media/{{form3.Proof_of_synopsis_approval}}" target="_blank"> VIEW
 
 						</a>
 					</div>

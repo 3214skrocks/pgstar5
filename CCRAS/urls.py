@@ -27,8 +27,8 @@ urlpatterns = [
 
     path('launch/',views.launch, name="launch"),
     path('curtain/',views.curtain, name="curtain"),
-    
     path('form/', views.form, name="form"),
+    
     
 
 	

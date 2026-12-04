@@ -23,7 +23,7 @@ $(document).ready(function() {
         <div class="col-md-8">
             <i class="fa fa-fw fa-square"></i>
             <label class="col-md font-weight-bolder text-dark text-left">
-                <a target="_blank" href="{% static 'pdf/Guidelines for Evaluation of Proposal-1.pdf' %}">
+                <a target="_blank" href="{% static 'pdf/Guidelinesforreviewer2026.pdf' %}">
                     <h3>REVIEWER GUIDELINES</h3>
                 </a>
             </label>
@@ -42,8 +42,7 @@ $(document).ready(function() {
                     <th>Project Title</th>
                     <th>Project Assigned Date</th>
                     <th>Project Reviewed Date</th>
-                    <th>View</th>
-                    <th>Evaluation Format</th>
+                    <th>Evaluation</th>
                     <th>Total Marks</th>
                 </tr>
             </thead>
@@ -60,12 +59,16 @@ $(document).ready(function() {
                             {% endif %}
                         {% endfor %}
                     </td>
-                    <td>
-                        <a class="btn btn-success" href="{% url 'View_Of_Reviewer' project.id %}">View</a>
-                    </td>
-                    <td>
-                        <a class="btn btn-info" href="{% url 'updateRemarks' project.id %}">Marks</a>
-                    </td>
+                    <!-- Evaluation Button -->
+
+          <td>
+            <a
+              class="btn btn-info"
+              href="{% url 'View_Of_Reviewer' project.id %}"
+            >
+              Evaluation
+            </a>
+          </td>
                    <td>{% for review in form7 %}
                             {% if review.project_id == project.id %}
                                 {{ review.Total_Marks_review }}

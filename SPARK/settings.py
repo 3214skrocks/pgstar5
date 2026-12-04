@@ -28,7 +28,7 @@ SILENCED_SYSTEM_CHECKS = ['captcha.recaptcha_test_key_error']
 DEBUG = True
 
 ALLOWED_HOSTS = ['*']
-CSRF_TRUSTED_ORIGINS = ['https://pgstar2.ccras.org.in']
+CSRF_TRUSTED_ORIGINS = ['https://pgstar4.ccras.org.in']
 
 
 # Application definition
@@ -187,6 +187,6 @@ CKEDITOR_CONFIGS = {
 
 MESSAGE_STORAGE = 'django.contrib.messages.storage.session.SessionStorage'
 
-RECAPTCHA_PUBLIC_KEY = '6LcpvxcsAAAAAEgIZDC8Mc381dN6KBNO3JljZQq-'
-RECAPTCHA_PRIVATE_KEY = '6LcpvxcsAAAAAHdGqYKrOXZdvVtPIiG8OqaHHOoo'
+RECAPTCHA_PUBLIC_KEY = '6LepTCgsAAAAAOG71-NnePYiDyO-VcDHNjgFLT6Y'
+RECAPTCHA_PRIVATE_KEY = '6LepTCgsAAAAABZy_QWQV25YcOmSdXxsm8oP-7M3'
 RECAPTCHA_REQUIRED_SCORE = 0.85

@@ -283,7 +283,7 @@
 Please Upload the Application Attestation form and others documents in Pdf format not exceding than 3mb.
 </div>
 <form method="POST" id="personForm" enctype="multipart/form-data" action="" data-lab-url=""
-      data-lab1-url="" novalidate>
+      data-lab1-url="" novalidate  >
 	{% csrf_token %}
 	{% if form3.errors %}
 	{% for field in form3 %}
@@ -369,19 +369,15 @@ Please Upload the Application Attestation form and others documents in Pdf forma
 							</div>
 						</div><br>
 						<div class="row">
-							<div class="col-md-6">
-								<i class="fa fa-fw fa-square"></i>
-								<label class="col-md font-weight-bolder text-dark text-left">Proof of Synopsis Approval from the university (Mandatory)</label>
-							</div>
-							<div class="col-md-6">
-								<!-- File upload input field with id for JavaScript access -->
-								{{form3.Approved_synopsis_from_the_university|addclass:'form-control required1'}}
-								{{ form3.Proof_of_synopsis_approval.errors }}
-							</div>
-						</div>
+                          <div class="col-md-6">
+                              <label class="col-md font-weight-bolder text-dark text-left">
+                                  {{form3.Approved_synopsis_from_the_university.label}}
+                              </label>
+                              {{form3.Approved_synopsis_from_the_university|addclass:'form-control'}}
+                              {{form3.Approved_synopsis_from_the_university.errors}}
+                          </div>
+                      </div>
 						<br>
-						
-						
 						<div class="row ">
 							<div class="col-md-6  ">
 								<i class="fa fa-fw fa-square"></i><label class="col-md font-weight-bolder text-dark text-left">{{form3.Project_Title.label}}</label>
@@ -513,8 +509,8 @@ Please Upload the Application Attestation form and others documents in Pdf forma
 								<label class="col-md font-weight-bolder text-dark text-left"> Synopsis submitted in the university (Mandatory)</label>
 							</div>
 							<div class="col-md-6">
-								{{form3.Approved_synopsis_from_the_university|addclass:'form-control required1'}}
-								{{ form3.Approved_synopsis_from_the_university.errors }}
+								{{form3.Proof_of_synopsis_approval|addclass:'form-control required1'}}
+								{{ form3.Proof_of_synopsis_approval.errors }}
 							</div>
 						</div>
 						<br>
